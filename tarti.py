@@ -242,7 +242,7 @@ pcb = pcb.cut(kutu(uk_x0 - 3, L, UK_VIDA[0][1] - 7, UK_VIDA[1][1] + 7, 0, 30))  
 PCB_DELIK_KENAR = 4.0
 PCB_BOS_D = 7.0
 PCB_DELIKLER = [(PCB_X0 + PCB_DELIK_KENAR, PCB_Y0 + PCB_DELIK_KENAR), (PCB_X1 - PCB_DELIK_KENAR, PCB_Y0 + PCB_DELIK_KENAR),
-                (PCB_X0 + PCB_DELIK_KENAR, PCB_Y1 - PCB_DELIK_KENAR), (PCB_X1 - PCB_DELIK_KENAR, PCB_Y1 - PCB_DELIK_KENAR)]
+                (PCB_X0 + PCB_DELIK_KENAR, PCB_Y1 - PCB_DELIK_KENAR), (PCB_X1 - PCB_DELIK_KENAR, PCB_Y1 - 9.0)]  # sag-arka delik ESP32 anten bolgesi disinda (pcb_uret.py)
 for px, py_ in PCB_DELIKLER:
     govde = govde.union(cq.Workplane("XY").workplane(offset=PCB_UST).center(px, py_)
                         .circle(PCB_BOS_D / 2).extrude((ANA_Z - TAVAN) - PCB_UST + 0.1))

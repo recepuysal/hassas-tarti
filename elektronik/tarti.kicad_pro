@@ -8,5 +8,12 @@
       "0825a81a-97b2-473f-b49e-475b10e91793",
       "Root"
     ]
-  ]
+  ],
+  "board": {
+    "design_settings": {
+      "rules": {
+        "min_through_hole_diameter": 0.2
+      }
+    }
+  }
 }

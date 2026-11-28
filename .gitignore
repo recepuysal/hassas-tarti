@@ -7,3 +7,4 @@ fp-info-cache
 elektronik/erc.json
 # is yerine ait kaynak semalar repoya girmesin
 elektronik/kaynak/*.kicad_sch
+elektronik/drc.json

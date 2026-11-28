@@ -140,6 +140,13 @@
   #semaImg{position:absolute;left:0;top:0;transform-origin:0 0;user-select:none;max-width:none}
   #semaArac{position:absolute;left:14px;top:14px;display:flex;gap:4px;z-index:2}
   #semaArac .k{background:#fff}
+  #elkGorunum{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:3;display:flex;background:#fff;border:1px solid var(--line);border-radius:11px;padding:3px;gap:2px;box-shadow:var(--gol)}
+  #elkGorunum button{font:inherit;font-weight:600;border:0;background:none;padding:6px 14px;border-radius:8px;cursor:pointer;color:var(--mut)}
+  #elkGorunum button.on{background:var(--ink);color:#fff}
+  #pcbYuz{position:absolute;left:50%;top:60px;transform:translateX(-50%);z-index:3;display:flex;gap:4px}
+  #pcbYuz .k{background:#fff} #pcbYuz .k.on{background:var(--ink);color:#fff}
+  #kart3d{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at center,#f3f2ee,#dcd9d1)}
+  #kart3d canvas{width:100%;height:100%}
   #semaLejant{position:absolute;left:14px;bottom:14px;display:flex;gap:6px;z-index:2;flex-wrap:wrap}
   #semaLejant span{font-size:12px;font-weight:600;padding:4px 10px;border-radius:8px;border:1px solid #0000001a}
   #elkPanel{width:410px;background:#fff;border-left:1px solid var(--line);display:flex;flex-direction:column}
@@ -357,6 +364,11 @@
 <!-- ============ ELEKTRONIK ============ -->
 <main class="sayfa" id="s-elektronik">
   <div id="semaKutu">
+    <div id="elkGorunum">
+      <button data-eg="sema" class="on">Şematik</button><button data-eg="pcb">PCB</button><button data-eg="3d">3B Kart</button>
+    </div>
+    <div id="pcbYuz" style="display:none"><button class="k on" data-py="ust">Üst</button><button class="k" data-py="aci">Açılı</button><button class="k" data-py="alt">Alt</button><button class="k" data-py="yerlesim">Yerleşim çizimi</button></div>
+    <div id="kart3d" style="display:none"></div>
     <div id="semaArac"><button class="k" id="semaSigdir">Sığdır</button><button class="k" id="semaArti">+</button><button class="k" id="semaEksi">−</button><a class="k" href="elektronik/tarti_sema.pdf" target="_blank" style="text-decoration:none">PDF</a></div>
     <div id="semaLejant">
       <span style="background:var(--g-guc)">Güç</span><span style="background:var(--g-isl)">İşlemci</span><span style="background:var(--g-olc)">Ölçüm</span><span style="background:var(--g-kon)">Konnektörler</span>
@@ -376,7 +388,11 @@
       <div class="blok" style="background:var(--g-isl)"><b>İşlemci katı · ESP32-S3-WROOM-1</b>Yerel USB (IO19/20), RESET + BOOT, durum LED'i, buzzer (IO21, 2N7002). Ekran SPI IO7–IO12, AD7193 ayrı SPI IO4/5/6/15, dokunmatik IO17/IO18.<div class="m">+3V3 · GND</div></div>
       <div class="blok" style="background:var(--g-olc)"><b>Ölçüm katı · AD7193</b>4,9152 MHz kristal (2×22 pF), ayrı analog LP2985-3.3, oransal referans REFIN1±. Girişte FB + 10k + 100n. Köprü beslemesi CJ2301 ile P0'dan anahtarlanır. GND–GNDA tek noktada 0R.<div class="m">+3V3A · +3V3D · GNDA</div></div>
       <div class="blok" style="background:var(--g-kon)"><b>Konnektörler · JST-PH 2 mm</b>Yük hücresi 4 pin (E− S+ S− E+), ekran 8 pin, 2× TTP223 3 pin, LiPo 2 pin, USB-C kart 4 pin.</div>
+      <div class="blok" style="background:#eef3ee"><b>PCB · yerleşim taslağı</b>80 × 50 mm, 2 katman, R3 köşe, 4× M3. ESP32 anteni arka kenarda, altı ve çevresi boş (sağ-arka delik bu yüzden 9 mm içeride). Ölçüm katı yük hücresi tarafında, güç katı USB tarafında. DRC: hata yok, yalnızca serigrafi uyarıları. <b style="display:inline">Yollar henüz çizilmedi</b> (hava telleri).<div class="m">tarti.kicad_pcb · pcb_uret.py</div></div>
       <div class="satir" style="gap:6px;margin-top:10px">
+        <a class="btn" href="elektronik/tarti.kicad_pcb" download>.kicad_pcb</a><a class="btn" href="elektronik/pcb/tarti_pcb.glb" download="tarti_pcb.glb">3B kart (.glb)</a>
+      </div>
+      <div class="satir" style="gap:6px;margin-top:6px">
         <a class="btn ana" href="/indir/elektronik.zip">KiCad projesi</a><a class="btn" href="elektronik/tarti_sema.pdf" download="tarti_sema.pdf">PDF</a><a class="btn" href="elektronik/tarti.kicad_sch" download>.kicad_sch</a>
       </div>
     </section>
@@ -951,9 +967,58 @@ function katBul(ref){
   if (/^(U5|U6|Y1|Q2|FB\d|R8|R9|R1[0-3]|C1[0-8])$/.test(ref)) return 'Ölçüm';
   return 'Güç';
 }
+// ---- elektronik gorunum: sematik / pcb / 3B kart ----
+let elkMod = 'sema', pcbYuz = 'ust', kartSahne = null;
+const PCB_KAYNAK = {ust:'elektronik/pcb/ust.png', aci:'elektronik/pcb/aci.png', alt:'elektronik/pcb/alt.png', yerlesim:'elektronik/pcb/yerlesim.svg'};
+function elkGoster(){
+  $$('#elkGorunum button').forEach(b => b.classList.toggle('on', b.dataset.eg === elkMod));
+  $$('#pcbYuz .k').forEach(b => b.classList.toggle('on', b.dataset.py === pcbYuz));
+  $('#pcbYuz').style.display = elkMod === 'pcb' ? 'flex' : 'none';
+  $('#kart3d').style.display = elkMod === '3d' ? 'block' : 'none';
+  $('#semaArac').style.display = $('#semaLejant').style.display = elkMod === 'sema' ? '' : 'none';
+  if (elkMod === 'pcb') $('#semaArac').style.display = '';
+  sImg.style.display = elkMod === '3d' ? 'none' : '';
+  sImg.style.background = elkMod === 'pcb' && pcbYuz === 'yerlesim' ? '#fff' : '';
+  if (elkMod !== '3d') { sImg.onload = sSigdir; sImg.src = (elkMod === 'sema' ? 'elektronik/svg/tarti.svg' : PCB_KAYNAK[pcbYuz]) + '?t=' + elkSurum; }
+  else kart3dAc();
+}
+$$('#elkGorunum button').forEach(b => b.onclick = () => { elkMod = b.dataset.eg; elkGoster(); });
+$$('#pcbYuz .k').forEach(b => b.onclick = () => { pcbYuz = b.dataset.py; elkGoster(); });
+
+async function kart3dAc(){
+  const kap = $('#kart3d');
+  if (!kartSahne) {
+    const {GLTFLoader} = await import('three/addons/loaders/GLTFLoader.js');
+    const r = new THREE.WebGLRenderer({antialias:true, alpha:true});
+    r.setPixelRatio(Math.min(devicePixelRatio, 2)); kap.append(r.domElement);
+    const sc = new THREE.Scene();
+    sc.add(new THREE.HemisphereLight(0xffffff, 0x777788, 1.6));
+    const l1 = new THREE.DirectionalLight(0xffffff, 2.2); l1.position.set(0.1, 0.25, 0.15); sc.add(l1);
+    const l2 = new THREE.DirectionalLight(0xffffff, 0.7); l2.position.set(-0.15, -0.1, -0.2); sc.add(l2);
+    const c = new THREE.PerspectiveCamera(30, 1, 0.001, 10);
+    const oc = new OrbitControls(c, r.domElement); oc.enableDamping = true;
+    kartSahne = {r, sc, c, oc, kok:null, yukle:null};
+    kartSahne.yukle = () => new GLTFLoader().load('elektronik/pcb/tarti_pcb.glb?t=' + elkSurum, g => {
+      if (kartSahne.kok) sc.remove(kartSahne.kok);
+      const kok = g.scene; kartSahne.kok = kok; sc.add(kok);
+      const bb = new THREE.Box3().setFromObject(kok), m = bb.getCenter(new THREE.Vector3()), s = bb.getSize(new THREE.Vector3()).length();
+      oc.target.copy(m); c.position.copy(m).add(new THREE.Vector3(0.35, 0.55, 0.6).normalize().multiplyScalar(s * 1.9)); oc.update();
+    });
+    kartSahne.yukle();
+    r.setAnimationLoop(() => {
+      if (!kap.offsetParent) return;
+      const w = kap.clientWidth, h = kap.clientHeight;
+      if (r.domElement.width !== Math.round(w * r.getPixelRatio())) { r.setSize(w, h, false); c.aspect = w / h; c.updateProjectionMatrix(); }
+      oc.update(); r.render(sc, c);
+    });
+  }
+}
+
 function semaYukle(){
+  if (kartSahne && kartSahne.kok) kartSahne.yukle();
+  if (elkMod !== 'sema') { elkGoster(); } else {
   sImg.onload = sSigdir;
-  sImg.src = 'elektronik/svg/tarti.svg?t=' + Date.now();
+  sImg.src = 'elektronik/svg/tarti.svg?t=' + Date.now(); }
   fetch('elektronik/sema.json?t=' + Date.now()).then(r => r.json()).then(j => { semaVeri = j; elkDoldur(); bomCiz(); }).catch(() => bomCiz());
 }
 function elkGrup(j){
@@ -1138,6 +1203,7 @@ async function kontrol(){
 }
 semaYukle();
 git(); kontrol(); setInterval(kontrol, 1500);
+{ const em = location.search.match(/elk=(sema|pcb|3d)/); if (em) { elkMod = em[1]; setTimeout(elkGoster, 300); } }   // ?elk=pcb / ?elk=3d
 if (/patlat/.test(location.search)) setTimeout(() => { $('#patlatBtn').click(); pT = 1; }, 800);   // ?patlat ile acik baslat
 </script>
 </body>

@@ -17,6 +17,7 @@ CAD'de zorlanıyor → modeli biz kodla üretiyoruz, o STEP'i Shapr3D'de açıyo
 | `goruntule.py` + `viewer.html` | Proje sayfası (http://127.0.0.1:8765). `tarti.py` / `elektronik/sema_uret.py` değişince kendisi yeniden üretir |
 | `Goruntule.bat` / `Kur.bat` | Sayfayı başlat / yeni PC'de kurulum (Python 3.12 + CadQuery) |
 | `elektronik/sema_uret.py` | KiCad şemasını kodla üretir → `tarti.kicad_sch`, `sema.json` |
+| `elektronik/pcb_uret.py` | KiCad python (`C:\Program Files\KiCad\10.0\bin\python.exe`) ile `tarti.net` → `tarti.kicad_pcb` yerleşim taslağı (YER sözlüğü); sunucu render PNG + GLB üretir (`elektronik/pcb/`). Yollar henüz çizilmedi. Sağ-arka M3 delik anten bölgesi yüzünden kenardan 9 mm (tarti.py ile eşleşik) |
 | `elektronik/kontrol.py` | KiCad ERC + netlist'i tasarımla (`sema.json`) karşılaştırır — her şema değişikliğinden sonra çalıştır |
 | `yazilim/yapilacaklar.json` | Yazılım yapılacaklar listesi; sayfadaki "Yazılım" sekmesinden işaretlenir/eklenir (POST /yazilim/kaydet). Yeni yazılım kararı çıkınca buraya madde ekle |
 | `malzeme/fiyatlar.json` | Birim fiyatlar (USD, tahmini) + kur; sayfadaki Malzeme tablosundan düzenlenir (POST /malzeme/kaydet) |
@@ -61,7 +62,7 @@ CAD'de zorlanıyor → modeli biz kodla üretiyoruz, o STEP'i Shapr3D'de açıyo
 - Tuşlar: sol = güç/dara (kısa dara, uzun kapat), sağ = sayaç/mod (kısa başlat/durdur, çift sıfırla, uzun mod).
 
 ## Sıradaki işler
-1. PCB yerleşimi (80×50, 4× M3 köşeden 4 mm; AD7193 yük hücresi tarafında, anten arka köşede).
+1. PCB: yerleşim taslağı hazır (DRC temiz, sadece serigrafi uyarısı) → yerleşimi iyileştir, yolları çiz (Freerouting ya da elle), GND dökümü.
 2. Deneme baskısı (ekran şeridi kesiti + tolerans testi).
 3. ESP32-S3 yazılımı (tartım, sayaç, akış, modlar, uyku, pil göstergesi — demo `viewer.html` ekranCiz()).
 4. Yük hücresi deliklerini ölç, modele işle.

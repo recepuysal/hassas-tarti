@@ -33,7 +33,35 @@ def elk_uret():
     sch = os.path.join(ELK, "tarti.kicad_sch")
     subprocess.run([KCLI, "sch", "export", "pdf", "-o", os.path.join(ELK, "tarti_sema.pdf"), sch], capture_output=True)
     subprocess.run([KCLI, "sch", "export", "svg", "-o", os.path.join(ELK, "svg"), sch], capture_output=True)
+    subprocess.run([KCLI, "sch", "export", "netlist", "--format", "kicadsexpr", "-o", os.path.join(ELK, "tarti.net"), sch],
+                   capture_output=True)
     durum["mesaj"] = "sema: " + r.stdout.strip()
+    durum["elk"] += 1
+    pcb_uret()
+
+
+def pcb_uret():
+    """tarti.net -> pcb_uret.py (KiCad python) -> tarti.kicad_pcb, sonra goruntuler + GLB"""
+    kpy = os.path.join(os.path.dirname(KCLI), "python.exe")
+    if not os.path.exists(kpy):
+        return
+    durum["mesaj"] = "pcb uretiliyor..."
+    r = subprocess.run([kpy, os.path.join(ELK, "pcb_uret.py")], cwd=ELK, capture_output=True, text=True)
+    if r.returncode != 0:
+        durum["mesaj"] = "HATA (pcb): " + (r.stdout + r.stderr).strip().splitlines()[-1]
+        return
+    pcb, cik = os.path.join(ELK, "tarti.kicad_pcb"), os.path.join(ELK, "pcb")
+    os.makedirs(cik, exist_ok=True)
+    ortak = ["--width", "1600", "--height", "1000", "--quality", "high", "--background", "opaque"]
+    subprocess.run([KCLI, "pcb", "render", "-o", os.path.join(cik, "ust.png"), "--side", "top", "--zoom", "0.95", *ortak, pcb], capture_output=True)
+    subprocess.run([KCLI, "pcb", "render", "-o", os.path.join(cik, "alt.png"), "--side", "bottom", "--zoom", "0.95", *ortak, pcb], capture_output=True)
+    subprocess.run([KCLI, "pcb", "render", "-o", os.path.join(cik, "aci.png"), "--side", "top", "--perspective", "--rotate", "-35,0,25",
+                    "--zoom", "0.85", *ortak, pcb], capture_output=True)
+    subprocess.run([KCLI, "pcb", "export", "glb", "-o", os.path.join(cik, "tarti_pcb.glb"), "--subst-models", "--include-pads",
+                    "--include-silkscreen", "--include-soldermask", pcb], capture_output=True)
+    subprocess.run([KCLI, "pcb", "export", "svg", "-o", os.path.join(cik, "yerlesim.svg"), "--layers", "Edge.Cuts,F.Fab,F.Silkscreen,F.Cu",
+                    "--mode-single", "--page-size-mode", "2", "--exclude-drawing-sheet", pcb], capture_output=True)
+    durum["mesaj"] = "pcb: " + r.stdout.strip().splitlines()[0]
     durum["elk"] += 1
 
 
@@ -54,6 +82,7 @@ def uret():
 
 def izle():
     son_sema = mtime(os.path.join("elektronik", "sema_uret.py"))
+    son_pcb = mtime(os.path.join("elektronik", "pcb_uret.py"))
     son_py = mtime("tarti.py")
     son_stl = [mtime(f) for f in STLS]
     if not all(son_stl):
@@ -63,6 +92,10 @@ def izle():
         if mtime(os.path.join("elektronik", "sema_uret.py")) != son_sema:
             son_sema = mtime(os.path.join("elektronik", "sema_uret.py"))
             elk_uret()
+            son_pcb = mtime(os.path.join("elektronik", "pcb_uret.py"))
+        if mtime(os.path.join("elektronik", "pcb_uret.py")) != son_pcb:
+            son_pcb = mtime(os.path.join("elektronik", "pcb_uret.py"))
+            pcb_uret()
         if mtime("tarti.py") != son_py:
             son_py = mtime("tarti.py")
             uret()
@@ -104,7 +137,8 @@ class H(http.server.SimpleHTTPRequestHandler):
             import io, zipfile
             buf = io.BytesIO()
             with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
-                for ad in ["tarti.kicad_sch", "tarti.kicad_pro", "tarti_sema.pdf", "tarti.net", "sema_uret.py", "kontrol.py"]:
+                for ad in ["tarti.kicad_sch", "tarti.kicad_pcb", "tarti.kicad_pro", "tarti_sema.pdf", "tarti.net", "sema_uret.py", "pcb_uret.py",
+                           "kontrol.py", "kaynak/AD7193.kicad_sym", "pcb/tarti_pcb.glb"]:
                     p = os.path.join(ELK, ad)
                     if os.path.exists(p):
                         z.write(p, f"hassas-tarti-elektronik/{ad}")
