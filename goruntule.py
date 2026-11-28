@@ -57,10 +57,25 @@ def pcb_uret():
     subprocess.run([KCLI, "pcb", "render", "-o", os.path.join(cik, "alt.png"), "--side", "bottom", "--zoom", "0.95", *ortak, pcb], capture_output=True)
     subprocess.run([KCLI, "pcb", "render", "-o", os.path.join(cik, "aci.png"), "--side", "top", "--perspective", "--rotate", "-35,0,25",
                     "--zoom", "0.85", *ortak, pcb], capture_output=True)
-    subprocess.run([KCLI, "pcb", "export", "glb", "-o", os.path.join(cik, "tarti_pcb.glb"), "--subst-models", "--include-pads",
+    # hafif GLB: pedler haric (ucgen sayisi ~yariya iner), VRML modeller
+    subprocess.run([KCLI, "pcb", "export", "glb", "-o", os.path.join(cik, "tarti_pcb.glb"),
                     "--include-silkscreen", "--include-soldermask", pcb], capture_output=True)
-    subprocess.run([KCLI, "pcb", "export", "svg", "-o", os.path.join(cik, "yerlesim.svg"), "--layers", "Edge.Cuts,F.Fab,F.Silkscreen,F.Cu",
-                    "--mode-single", "--page-size-mode", "2", "--exclude-drawing-sheet", pcb], capture_output=True)
+    # yerlesim cizimi: PDF -> PNG (SVG cok agir, kaydirirken donuyordu)
+    import glob, shutil, tempfile
+    gecici = tempfile.mkdtemp()
+    subprocess.run([KCLI, "pcb", "export", "pdf", "-o", os.path.join(gecici, "y.pdf"), "--layers", "Edge.Cuts,F.Fab,F.Silkscreen,F.Cu",
+                    "--mode-single", "--sketch-pads-on-fab-layers", pcb], capture_output=True)
+    try:
+        import fitz
+        sayfa = fitz.open((glob.glob(os.path.join(gecici, "*.pdf")) + [os.path.join(gecici, "yok.pdf")])[0])[0]
+        alan = fitz.Rect()
+        for c in sayfa.get_drawings():
+            alan |= c["rect"]
+        alan = (alan + (-8, -8, 8, 8)) & sayfa.rect
+        sayfa.get_pixmap(dpi=300, clip=alan).save(os.path.join(cik, "yerlesim.png"))
+    except Exception as e:
+        print("yerlesim png:", e)
+    shutil.rmtree(gecici, ignore_errors=True)
     durum["mesaj"] = "pcb: " + r.stdout.strip().splitlines()[0]
     durum["elk"] += 1
 

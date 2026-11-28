@@ -137,7 +137,8 @@
   #s-elektronik.on{display:flex}
   #semaKutu{flex:1;position:relative;overflow:hidden;cursor:grab;background:#f5f4ef}
   #semaKutu.surukle{cursor:grabbing}
-  #semaImg{position:absolute;left:0;top:0;transform-origin:0 0;user-select:none;max-width:none}
+  #semaImg{position:absolute;left:0;top:0;transform-origin:0 0;user-select:none;max-width:none;will-change:transform}
+  #kart3dYukleniyor{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:600;color:var(--mut);box-shadow:var(--gol)}
   #semaArac{position:absolute;left:14px;top:14px;display:flex;gap:4px;z-index:2}
   #semaArac .k{background:#fff}
   #elkGorunum{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:3;display:flex;background:#fff;border:1px solid var(--line);border-radius:11px;padding:3px;gap:2px;box-shadow:var(--gol)}
@@ -969,7 +970,7 @@ function katBul(ref){
 }
 // ---- elektronik gorunum: sematik / pcb / 3B kart ----
 let elkMod = 'sema', pcbYuz = 'ust', kartSahne = null;
-const PCB_KAYNAK = {ust:'elektronik/pcb/ust.png', aci:'elektronik/pcb/aci.png', alt:'elektronik/pcb/alt.png', yerlesim:'elektronik/pcb/yerlesim.svg'};
+const PCB_KAYNAK = {ust:'elektronik/pcb/ust.png', aci:'elektronik/pcb/aci.png', alt:'elektronik/pcb/alt.png', yerlesim:'elektronik/pcb/yerlesim.png'};
 function elkGoster(){
   $$('#elkGorunum button').forEach(b => b.classList.toggle('on', b.dataset.eg === elkMod));
   $$('#pcbYuz .k').forEach(b => b.classList.toggle('on', b.dataset.py === pcbYuz));
@@ -980,7 +981,7 @@ function elkGoster(){
   sImg.style.display = elkMod === '3d' ? 'none' : '';
   sImg.style.background = elkMod === 'pcb' && pcbYuz === 'yerlesim' ? '#fff' : '';
   if (elkMod !== '3d') { sImg.onload = sSigdir; sImg.src = (elkMod === 'sema' ? 'elektronik/svg/tarti.svg' : PCB_KAYNAK[pcbYuz]) + '?t=' + elkSurum; }
-  else kart3dAc();
+  else { kart3dAc(); if (kartSahne) kartSahne.ciz(); }
 }
 $$('#elkGorunum button').forEach(b => b.onclick = () => { elkMod = b.dataset.eg; elkGoster(); });
 $$('#pcbYuz .k').forEach(b => b.onclick = () => { pcbYuz = b.dataset.py; elkGoster(); });
@@ -989,27 +990,38 @@ async function kart3dAc(){
   const kap = $('#kart3d');
   if (!kartSahne) {
     const {GLTFLoader} = await import('three/addons/loaders/GLTFLoader.js');
-    const r = new THREE.WebGLRenderer({antialias:true, alpha:true});
-    r.setPixelRatio(Math.min(devicePixelRatio, 2)); kap.append(r.domElement);
+    const r = new THREE.WebGLRenderer({antialias:true, alpha:true, powerPreference:'high-performance'});
+    r.setPixelRatio(Math.min(devicePixelRatio, 1.5)); kap.append(r.domElement);
+    const yuk = document.createElement('div'); yuk.id = 'kart3dYukleniyor'; yuk.textContent = '3B kart yükleniyor…'; kap.append(yuk);
     const sc = new THREE.Scene();
     sc.add(new THREE.HemisphereLight(0xffffff, 0x777788, 1.6));
     const l1 = new THREE.DirectionalLight(0xffffff, 2.2); l1.position.set(0.1, 0.25, 0.15); sc.add(l1);
     const l2 = new THREE.DirectionalLight(0xffffff, 0.7); l2.position.set(-0.15, -0.1, -0.2); sc.add(l2);
     const c = new THREE.PerspectiveCamera(30, 1, 0.001, 10);
     const oc = new OrbitControls(c, r.domElement); oc.enableDamping = true;
-    kartSahne = {r, sc, c, oc, kok:null, yukle:null};
+    // sadece gerektiginde ciz: hareket varken ~1 sn daha (sonumleme), sonra dur
+    let kare = 60; const ciz = () => { kare = 60; };
+    oc.addEventListener('change', ciz);
+    kartSahne = {r, sc, c, oc, kok:null, yukle:null, ciz};
     kartSahne.yukle = () => new GLTFLoader().load('elektronik/pcb/tarti_pcb.glb?t=' + elkSurum, g => {
       if (kartSahne.kok) sc.remove(kartSahne.kok);
       const kok = g.scene; kartSahne.kok = kok; sc.add(kok);
-      const bb = new THREE.Box3().setFromObject(kok), m = bb.getCenter(new THREE.Vector3()), s = bb.getSize(new THREE.Vector3()).length();
-      oc.target.copy(m); c.position.copy(m).add(new THREE.Vector3(0.35, 0.55, 0.6).normalize().multiplyScalar(s * 1.9)); oc.update();
-    });
+      // kurenin tamami gorunecek mesafe (birimden bagimsiz)
+      const kure = new THREE.Box3().setFromObject(kok).getBoundingSphere(new THREE.Sphere());
+      const w = kap.clientWidth || 1, h = kap.clientHeight || 1; c.aspect = w / h;
+      const yfov = THREE.MathUtils.degToRad(c.fov) / 2, xfov = Math.atan(Math.tan(yfov) * c.aspect);
+      const mesafe = kure.radius / Math.sin(Math.min(yfov, xfov)) * 1.08;
+      c.near = mesafe / 100; c.far = mesafe * 20; c.updateProjectionMatrix();
+      oc.target.copy(kure.center); c.position.copy(kure.center).add(new THREE.Vector3(0.35, 0.75, 0.55).normalize().multiplyScalar(mesafe)); oc.update();
+      yuk.remove(); ciz();
+    }, undefined, () => { yuk.textContent = '3B kart yüklenemedi'; });
     kartSahne.yukle();
     r.setAnimationLoop(() => {
       if (!kap.offsetParent) return;
       const w = kap.clientWidth, h = kap.clientHeight;
-      if (r.domElement.width !== Math.round(w * r.getPixelRatio())) { r.setSize(w, h, false); c.aspect = w / h; c.updateProjectionMatrix(); }
-      oc.update(); r.render(sc, c);
+      if (r.domElement.width !== Math.round(w * r.getPixelRatio())) { r.setSize(w, h, false); c.aspect = w / h; c.updateProjectionMatrix(); kare = 60; }
+      oc.update();
+      if (kare > 0) { kare--; r.render(sc, c); }
     });
   }
 }
