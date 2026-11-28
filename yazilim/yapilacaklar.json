@@ -18,6 +18,11 @@
           "metin": "Pin tanımlarını tek dosyada topla (pins.h)",
           "detay": "LCD SCK12 MOSI11 CS10 DC9 RST8 BL7 · AD SCK4 DIN5 DOUT6 CS15 · TOUCH 17/18 · VBAT_ADC 1 · CHG_STAT 2 · AREG_EN 13 · VBUS_DET 14 · LED 16",
           "bitti": false
+        },
+        {
+          "metin": "Yükleme USB-C üzerinden (IO19 D−, IO20 D+, USB-Serial-JTAG) — ilk yükleme kasa kapanmadan BOOT basılı",
+          "detay": "İlk kez boş modüle: BOOT basılı tut + USB tak (ya da RESET). Sonrakiler otomatik. Kablo VERİ kablosu olmalı; bu USB kartında CC direnci yok → USB-A → C kablo kullan (C-C ile bilgisayarın USB-C portu tanımaz). D+/D− kablolarını kısa ve birbirine sarılı tut, yer değiştirme.",
+          "bitti": false
         }
       ]
     },
