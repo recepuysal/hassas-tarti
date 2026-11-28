@@ -131,13 +131,17 @@ class H(http.server.SimpleHTTPRequestHandler):
 
     def do_POST(self):
         # yazilim notlari: sayfadan isaretlenen / eklenen maddeler dosyaya yazilir (repo ile tasinir)
-        if self.path.startswith("/yazilim/kaydet"):
+        hedefler = {"/yazilim/kaydet": ("yazilim", "yapilacaklar.json", "gruplar"),
+                    "/malzeme/kaydet": ("malzeme", "fiyatlar.json", "fiyat")}
+        hedef = next((v for k, v in hedefler.items() if self.path.startswith(k)), None)
+        if hedef:
             try:
                 n = int(self.headers.get("Content-Length", 0))
                 veri = json.loads(self.rfile.read(n).decode("utf-8"))
-                assert isinstance(veri.get("gruplar"), list)
+                assert hedef[2] in veri
                 veri["guncelleme"] = time.strftime("%Y-%m-%d")
-                with open(os.path.join(DIR, "yazilim", "yapilacaklar.json"), "w", encoding="utf-8") as f:
+                os.makedirs(os.path.join(DIR, hedef[0]), exist_ok=True)
+                with open(os.path.join(DIR, hedef[0], hedef[1]), "w", encoding="utf-8") as f:
                     json.dump(veri, f, ensure_ascii=False, indent=2)
                 self.send_response(200)
                 self.end_headers()

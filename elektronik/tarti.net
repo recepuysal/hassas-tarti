@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "C:\\Users\\Uysal\\Desktop\\Claude\\kahve-tarti\\elektronik\\tarti.kicad_sch")
-		(date "2026-11-28T20:19:45")
+		(date "2026-11-28T20:45:36")
 		(tool "Eeschema 10.0.8")
 		(sheet
 			(number "1")
@@ -55,6 +55,60 @@
 	)
 	(components
 		(comp
+			(ref "BZ1")
+			(value "MLT-5020 (3 V manyetik)")
+			(footprint "Buzzer_Beeper:MagneticBuzzer_CUI_CMT-8504-100-SMT")
+			(fields
+				(field
+					(name "Footprint") "Buzzer_Beeper:MagneticBuzzer_CUI_CMT-8504-100-SMT")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "Buzzer")
+				(description "Buzzer, polarized")
+			)
+			(property
+				(name "Sheetname")
+				(value "tarti")
+			)
+			(property
+				(name "Sheetfile")
+				(value "tarti.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "quartz resonator ceramic")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "*Buzzer*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d29c0550-fede-476a-9817-50e64ecde07e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
 			(ref "C1")
 			(value "4.7u")
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
@@ -93,7 +147,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "95664ad8-299b-4bac-a73e-3937adcd273c")
+			(tstamps "a2b79aef-abcc-4919-8676-42400a3ba003")
 			(units
 				(unit
 					(name "A")
@@ -147,7 +201,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "a9ccae1a-3cbe-44f8-8e0b-4590ce8d596a")
+			(tstamps "076b574b-50c5-4983-b3a8-f8be0aeec711")
 			(units
 				(unit
 					(name "A")
@@ -201,7 +255,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "52484f5a-dab9-4344-bd0d-9aa1fccba795")
+			(tstamps "012c2464-8374-4ddd-8d33-b4e6d2de8198")
 			(units
 				(unit
 					(name "A")
@@ -255,7 +309,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "58239b59-b6fd-45f1-977d-658ee8a9e85b")
+			(tstamps "23dd1132-1f7f-48d8-b16b-57b3a03bfd65")
 			(units
 				(unit
 					(name "A")
@@ -309,7 +363,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "67771186-450f-4e3a-86d4-2232bda2b12e")
+			(tstamps "d43c3c61-afd3-4d11-9e70-65548ec14f47")
 			(units
 				(unit
 					(name "A")
@@ -363,7 +417,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "9ee75cc3-17b6-406d-9469-fe1b33b63ef3")
+			(tstamps "274e5e80-938f-4bb2-959b-80fc0def8094")
 			(units
 				(unit
 					(name "A")
@@ -417,7 +471,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c947f89f-66a6-48d2-855a-0a8fd7bfe200")
+			(tstamps "96d6c438-2e3c-4e6f-a9ec-225dfd28f057")
 			(units
 				(unit
 					(name "A")
@@ -471,7 +525,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c03f0260-7daa-4d4d-b976-c5a3d315ff32")
+			(tstamps "9c465463-2375-4fcd-873b-ac8ac224b720")
 			(units
 				(unit
 					(name "A")
@@ -525,7 +579,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "3a32c9b8-e104-4334-872e-60703bbc12eb")
+			(tstamps "42150058-a78c-49e1-99e2-a649d8126d45")
 			(units
 				(unit
 					(name "A")
@@ -579,7 +633,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "399122a1-81c6-497f-8519-52fdf5563c90")
+			(tstamps "ad06bdb1-734b-4f3a-b202-34426280b25c")
 			(units
 				(unit
 					(name "A")
@@ -633,7 +687,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "681874ba-ffa0-4768-9eed-8000480f59cb")
+			(tstamps "667b0821-aace-41ce-b2c7-747a90ab1f78")
 			(units
 				(unit
 					(name "A")
@@ -687,7 +741,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "246dc78f-3170-4c9a-9fce-d919d4bbfc26")
+			(tstamps "266bc467-60f6-4b5b-8e3e-b05f9b21e009")
 			(units
 				(unit
 					(name "A")
@@ -741,7 +795,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "a96feb28-55d7-4495-ae7a-0975721c9808")
+			(tstamps "9bb1270a-e8a6-4112-8ed8-be8d36e52bff")
 			(units
 				(unit
 					(name "A")
@@ -795,7 +849,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "90901f6e-6972-44f1-ac79-ab6692efb202")
+			(tstamps "898709c2-d012-44db-a93b-13b8f248879b")
 			(units
 				(unit
 					(name "A")
@@ -849,7 +903,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "7d433ffa-2791-49ed-a2ce-7b1d3f1f24a7")
+			(tstamps "aa12a6d8-aab2-4219-841c-b8f69a95341b")
 			(units
 				(unit
 					(name "A")
@@ -903,7 +957,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "2d0cae6b-444f-428a-b44f-212694bac74c")
+			(tstamps "3216fb97-f7ab-40a2-9e0c-377f9351b3ea")
 			(units
 				(unit
 					(name "A")
@@ -957,7 +1011,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "db478130-99c5-4868-b82f-c93b48593dec")
+			(tstamps "b0572581-4a69-4cf2-ab03-dc44d23ee0c8")
 			(units
 				(unit
 					(name "A")
@@ -1011,7 +1065,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "22388e72-ae44-451d-8a6e-e71e19b37abc")
+			(tstamps "c592ffae-ecb7-4e67-a76f-7129b80181a1")
 			(units
 				(unit
 					(name "A")
@@ -1065,7 +1119,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "d687f683-7612-4a9d-a9a3-a2b1e661c94d")
+			(tstamps "aa5841a5-7923-4dfa-9342-5dc42d81961b")
 			(units
 				(unit
 					(name "A")
@@ -1119,7 +1173,61 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "72dfbf9e-78d7-40b1-8edd-5ca891fbbf67")
+			(tstamps "1a8fffe1-85b1-4bc8-a3a3-936af32d307c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D3")
+			(value "1N4148W")
+			(footprint "Diode_SMD:D_SOD-123")
+			(fields
+				(field
+					(name "Footprint") "Diode_SMD:D_SOD-123")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "D_Small")
+				(description "Diode, small symbol")
+			)
+			(property
+				(name "Sheetname")
+				(value "tarti")
+			)
+			(property
+				(name "Sheetfile")
+				(value "tarti.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "diode")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "TO-???* *_Diode_* *SingleDiode* D_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e6bb7f3a-efac-41dc-8d8b-50f0b5354a2c")
 			(units
 				(unit
 					(name "A")
@@ -1173,7 +1281,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "597f4dbb-a3f6-464e-88a7-51491255b544")
+			(tstamps "8f2ffb95-645d-4a54-88bc-43137e843901")
 			(units
 				(unit
 					(name "A")
@@ -1227,7 +1335,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "96a3cad3-b818-4c49-8b07-38de9624c183")
+			(tstamps "d2256611-d908-4941-8e4f-74db087e2678")
 			(units
 				(unit
 					(name "A")
@@ -1281,7 +1389,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "82ad3fca-3e31-4e5f-876b-3b5a7eb08dcc")
+			(tstamps "054161bc-6f7f-4798-9793-7d7d465d272f")
 			(units
 				(unit
 					(name "A")
@@ -1335,7 +1443,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "7c0c854a-36d1-4d8e-a3c1-5f72ecddecff")
+			(tstamps "a3f55a0c-8688-405b-8cd3-2de8a845899b")
 			(units
 				(unit
 					(name "A")
@@ -1395,7 +1503,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "47c485fc-a0ed-4962-8ca7-a687761c7602")
+			(tstamps "6263619e-e9a3-4dbe-97f5-9a0192277946")
 			(units
 				(unit
 					(name "A")
@@ -1449,7 +1557,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c4aa5850-c71b-403d-ae20-97edcd7bc8ed")
+			(tstamps "da38ad4c-3ff1-44ef-8673-e7bbee3f9a84")
 			(units
 				(unit
 					(name "A")
@@ -1509,7 +1617,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "9c529b39-7fe9-4898-bc4e-ceb7c07a9c3d")
+			(tstamps "4acf8811-6872-4f28-bfa9-bd99b7be2974")
 			(units
 				(unit
 					(name "A")
@@ -1581,7 +1689,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "7660224f-5244-41f8-99fe-1f57fab96754")
+			(tstamps "b42ea364-dc02-400d-9a2b-5f13ab744a29")
 			(units
 				(unit
 					(name "A")
@@ -1638,7 +1746,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "b11b6216-1a96-4ad5-bd72-e4598236938f")
+			(tstamps "03145497-10e0-4657-bfe3-8ba4e49ca4dc")
 			(units
 				(unit
 					(name "A")
@@ -1695,7 +1803,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c870213d-24f2-4d12-a221-ddfa542e28b5")
+			(tstamps "dd1fa94b-c7e1-431d-8d03-230e4e790071")
 			(units
 				(unit
 					(name "A")
@@ -1752,7 +1860,64 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "1e017c85-960f-4cad-b6de-41e554e66486")
+			(tstamps "ce85110a-ec0c-4dd7-acae-8bc97faec514")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "Q3")
+			(value "2N7002")
+			(footprint "Package_TO_SOT_SMD:SOT-23")
+			(fields
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Transistor_FET")
+				(part "2N7002")
+				(description "0.115A Id, 60V Vds, N-Channel MOSFET, SOT-23")
+			)
+			(property
+				(name "Sheetname")
+				(value "tarti")
+			)
+			(property
+				(name "Sheetfile")
+				(value "tarti.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "N-Channel Switching MOSFET")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SOT?23*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "59df3db2-9601-432b-b34c-503c584e50fd")
 			(units
 				(unit
 					(name "A")
@@ -1809,7 +1974,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "5190e907-7121-461d-ac95-d312c8311d63")
+			(tstamps "137ab153-f826-463e-9a11-0ed2ef36099e")
 			(units
 				(unit
 					(name "A")
@@ -1863,7 +2028,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "2b964894-7935-41b3-9631-006215430841")
+			(tstamps "72365dec-6022-4c63-98e5-14804bbfc113")
 			(units
 				(unit
 					(name "A")
@@ -1917,7 +2082,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "8be8205e-36e5-4483-92b5-ec1fdf245c0f")
+			(tstamps "764333e1-d2b2-4427-85e8-5d19c2927a60")
 			(units
 				(unit
 					(name "A")
@@ -1971,7 +2136,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "f739a213-a288-4e6a-b2c3-1593da0c9750")
+			(tstamps "1fc7690b-9d68-41ed-a0c9-691a3f800033")
 			(units
 				(unit
 					(name "A")
@@ -2025,7 +2190,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "d9e206f1-3c0f-49de-8c2d-75b7dccb1374")
+			(tstamps "e0234d0a-fd1d-4955-860b-4bfb6d2b70fb")
 			(units
 				(unit
 					(name "A")
@@ -2079,7 +2244,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c7459c2e-e2f4-46c1-8f26-6625e0867ba0")
+			(tstamps "cbb8748b-c38a-4a06-a1b2-ea0ecc79d9cf")
 			(units
 				(unit
 					(name "A")
@@ -2133,7 +2298,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "0b405bdb-0895-42e1-b189-c0585a8d1248")
+			(tstamps "08f0028f-0d8d-4b70-853c-5e3d6c3941dc")
 			(units
 				(unit
 					(name "A")
@@ -2187,7 +2352,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c2798e65-e895-4fd9-8e53-26f513d25e80")
+			(tstamps "ffa6b05a-54fc-4fa3-a9f0-8a7c1959bc53")
 			(units
 				(unit
 					(name "A")
@@ -2241,7 +2406,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "0fe56d24-a2a8-4750-8f54-6ab2f8d17f62")
+			(tstamps "952d2605-d4ee-4af3-bc27-f2a5ac081bfe")
 			(units
 				(unit
 					(name "A")
@@ -2295,7 +2460,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "fa03ab69-7b71-4657-85f8-0a9ec36cee7e")
+			(tstamps "c3c62b99-5447-46d9-bcda-17e1d890d47b")
 			(units
 				(unit
 					(name "A")
@@ -2349,7 +2514,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "6699c463-c616-4740-adbe-a9b5021f396b")
+			(tstamps "1991175b-3e38-40f2-aaf1-2f3b2326fd36")
 			(units
 				(unit
 					(name "A")
@@ -2403,7 +2568,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "d9ccf9ea-a094-471e-a094-3c82a9b67b07")
+			(tstamps "536a5751-a713-41cd-a8e3-17d618764839")
 			(units
 				(unit
 					(name "A")
@@ -2457,7 +2622,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "18cead73-a223-458f-be6e-43677c1afddd")
+			(tstamps "ac7b3f21-bfc0-4116-80db-c42a38d630c8")
 			(units
 				(unit
 					(name "A")
@@ -2511,7 +2676,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "d1393c5b-0df3-4a8c-b7e5-453e10d24302")
+			(tstamps "eb3856c7-f0f2-43b0-a4b9-8b330168ca22")
 			(units
 				(unit
 					(name "A")
@@ -2565,7 +2730,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "8094c667-a44a-45cc-aefb-7915d239947d")
+			(tstamps "d5620f13-6f6e-466d-ad1d-bb164b576589")
 			(units
 				(unit
 					(name "A")
@@ -2619,7 +2784,61 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "f00ade65-e2e9-4c85-9056-1c944a0f1706")
+			(tstamps "9ef704fd-7757-4521-9137-dde550384a94")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R17")
+			(value "100k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R_Small")
+				(description "Resistor, small symbol")
+			)
+			(property
+				(name "Sheetname")
+				(value "tarti")
+			)
+			(property
+				(name "Sheetfile")
+				(value "tarti.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "1bcd96a1-5459-4c05-bcc7-255b68cfb53c")
 			(units
 				(unit
 					(name "A")
@@ -2669,7 +2888,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "fbcf50fb-a087-40c2-a1c1-e6cbbe398b5d")
+			(tstamps "c32b0736-7071-4e2c-ae97-8ddbd43838da")
 			(units
 				(unit
 					(name "A")
@@ -2719,7 +2938,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "3cfee2b1-bcd7-428d-addf-c04d6b595eec")
+			(tstamps "8ce064b6-9efe-4c35-a2fe-0f0b385bbb10")
 			(units
 				(unit
 					(name "A")
@@ -2773,7 +2992,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "bbbb53dd-f82f-4840-85a9-de23a4012a59")
+			(tstamps "89e4ba10-7a87-4480-b95d-e671df3c2f5b")
 			(units
 				(unit
 					(name "A")
@@ -2839,7 +3058,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "d5354059-e263-4e7e-b0a7-02b7e95e7bfe")
+			(tstamps "00ba863e-6426-4b1f-9bdd-0002f6b2da2b")
 			(units
 				(unit
 					(name "A")
@@ -2902,7 +3121,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "390d0687-1f9c-4a89-9edd-5015300bd7d7")
+			(tstamps "af0acf1e-796a-47a6-802d-fe9207df7b13")
 			(units
 				(unit
 					(name "A")
@@ -2965,7 +3184,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "5f7ea2e5-f8d5-44a3-ab6e-78a0018baa5e")
+			(tstamps "74f9ac08-f2cc-4f1d-9cc0-6292dc20726a")
 			(units
 				(unit
 					(name "A")
@@ -3136,7 +3355,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "e766c785-d451-4cb5-926e-f88af2b52992")
+			(tstamps "6055e80f-0574-46e9-af1a-57dafdf01353")
 			(units
 				(unit
 					(name "A")
@@ -3268,7 +3487,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "1abeb90a-7198-4915-b3a6-8a9a9419f733")
+			(tstamps "63abbe98-b10f-41c9-8471-3a44705bb513")
 			(units
 				(unit
 					(name "A")
@@ -3331,7 +3550,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "f1b13807-3480-47c0-a2e1-a151f6fabc3b")
+			(tstamps "5aa2c086-5556-4710-8cd1-c280b136435e")
 			(units
 				(unit
 					(name "A")
@@ -3581,6 +3800,40 @@
 		)
 		(libpart
 			(lib "Device")
+			(part "Buzzer")
+			(description "Buzzer, polarized")
+			(footprints
+				(fp "*Buzzer*")
+			)
+			(fields
+				(field
+					(name "Reference") "BZ")
+				(field
+					(name "Value") "Buzzer")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Buzzer, polarized")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "+")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "-")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
 			(part "C_Small")
 			(description "Unpolarized capacitor, small symbol")
 			(footprints
@@ -3670,6 +3923,47 @@
 				)
 				(field
 					(name "Description") "Schottky diode")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "K")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "A")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "D_Small")
+			(description "Diode, small symbol")
+			(footprints
+				(fp "TO-???*")
+				(fp "*_Diode_*")
+				(fp "*SingleDiode*")
+				(fp "D_*")
+			)
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "D_Small")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Diode, small symbol")
+				(field
+					(name "Sim.Device") "D")
+				(field
+					(name "Sim.Pins") "1=K 2=A")
 			)
 			(pins
 				(pin
@@ -4365,6 +4659,44 @@
 		)
 		(libpart
 			(lib "Transistor_FET")
+			(part "2N7002")
+			(description "0.115A Id, 60V Vds, N-Channel MOSFET, SOT-23")
+			(docs "https://www.onsemi.com/pub/Collateral/NDS7002A-D.PDF")
+			(footprints
+				(fp "SOT?23*")
+			)
+			(fields
+				(field
+					(name "Reference") "Q")
+				(field
+					(name "Value") "2N7002")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
+				(field
+					(name "Datasheet") "https://www.onsemi.com/pub/Collateral/NDS7002A-D.PDF")
+				(field
+					(name "Description") "0.115A Id, 60V Vds, N-Channel MOSFET, SOT-23")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "G")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "S")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "D")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Transistor_FET")
 			(part "AO3401A")
 			(description "-4.0A Id, -30V Vds, P-Channel MOSFET, SOT-23")
 			(docs "http://www.aosmd.com/pdfs/datasheet/AO3401A.pdf")
@@ -4409,6 +4741,12 @@
 			(name "/+3V3")
 			(class "Default")
 			(node
+				(ref "BZ1")
+				(pin "1")
+				(pinfunction "+_1")
+				(pintype "passive")
+			)
+			(node
 				(ref "C4")
 				(pin "1")
 				(pintype "passive")
@@ -4426,6 +4764,12 @@
 			(node
 				(ref "C9")
 				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D3")
+				(pin "1")
+				(pinfunction "K_1")
 				(pintype "passive")
 			)
 			(node
@@ -4716,6 +5060,51 @@
 		)
 		(net
 			(code "13")
+			(name "/BUZ")
+			(class "Default")
+			(node
+				(ref "Q3")
+				(pin "1")
+				(pinfunction "G_1")
+				(pintype "input")
+			)
+			(node
+				(ref "R17")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "23")
+				(pinfunction "IO21_23")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "14")
+			(name "/BUZ_N")
+			(class "Default")
+			(node
+				(ref "BZ1")
+				(pin "2")
+				(pinfunction "-_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D3")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q3")
+				(pin "3")
+				(pinfunction "D_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "15")
 			(name "/CHG_PROG")
 			(class "Default")
 			(node
@@ -4731,7 +5120,7 @@
 			)
 		)
 		(net
-			(code "14")
+			(code "16")
 			(name "/CHG_STAT")
 			(class "Default")
 			(node
@@ -4752,7 +5141,7 @@
 			)
 		)
 		(net
-			(code "15")
+			(code "17")
 			(name "/CHG_STAT_5V")
 			(class "Default")
 			(node
@@ -4768,7 +5157,7 @@
 			)
 		)
 		(net
-			(code "16")
+			(code "18")
 			(name "/EN")
 			(class "Default")
 			(node
@@ -4795,7 +5184,7 @@
 			)
 		)
 		(net
-			(code "17")
+			(code "19")
 			(name "/EXC_EN")
 			(class "Default")
 			(node
@@ -4817,7 +5206,7 @@
 			)
 		)
 		(net
-			(code "18")
+			(code "20")
 			(name "/EXC_P")
 			(class "Default")
 			(node
@@ -4834,7 +5223,7 @@
 			)
 		)
 		(net
-			(code "19")
+			(code "21")
 			(name "/GND")
 			(class "Default")
 			(node
@@ -4929,6 +5318,12 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "Q3")
+				(pin "2")
+				(pinfunction "S_2")
+				(pintype "passive")
+			)
+			(node
 				(ref "R1")
 				(pin "2")
 				(pintype "passive")
@@ -4950,6 +5345,11 @@
 			)
 			(node
 				(ref "R16")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R17")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -5019,7 +5419,7 @@
 			)
 		)
 		(net
-			(code "20")
+			(code "22")
 			(name "/GNDA")
 			(class "Default")
 			(node
@@ -5089,7 +5489,7 @@
 			)
 		)
 		(net
-			(code "21")
+			(code "23")
 			(name "/LCD_BL")
 			(class "Default")
 			(node
@@ -5106,7 +5506,7 @@
 			)
 		)
 		(net
-			(code "22")
+			(code "24")
 			(name "/LCD_CS")
 			(class "Default")
 			(node
@@ -5123,7 +5523,7 @@
 			)
 		)
 		(net
-			(code "23")
+			(code "25")
 			(name "/LCD_DC")
 			(class "Default")
 			(node
@@ -5140,7 +5540,7 @@
 			)
 		)
 		(net
-			(code "24")
+			(code "26")
 			(name "/LCD_MOSI")
 			(class "Default")
 			(node
@@ -5157,7 +5557,7 @@
 			)
 		)
 		(net
-			(code "25")
+			(code "27")
 			(name "/LCD_RST")
 			(class "Default")
 			(node
@@ -5174,7 +5574,7 @@
 			)
 		)
 		(net
-			(code "26")
+			(code "28")
 			(name "/LCD_SCK")
 			(class "Default")
 			(node
@@ -5191,7 +5591,7 @@
 			)
 		)
 		(net
-			(code "27")
+			(code "29")
 			(name "/LC_SN")
 			(class "Default")
 			(node
@@ -5207,7 +5607,7 @@
 			)
 		)
 		(net
-			(code "28")
+			(code "30")
 			(name "/LC_SN_F")
 			(class "Default")
 			(node
@@ -5222,7 +5622,7 @@
 			)
 		)
 		(net
-			(code "29")
+			(code "31")
 			(name "/LC_SP")
 			(class "Default")
 			(node
@@ -5238,7 +5638,7 @@
 			)
 		)
 		(net
-			(code "30")
+			(code "32")
 			(name "/LC_SP_F")
 			(class "Default")
 			(node
@@ -5253,7 +5653,7 @@
 			)
 		)
 		(net
-			(code "31")
+			(code "33")
 			(name "/LED")
 			(class "Default")
 			(node
@@ -5269,7 +5669,7 @@
 			)
 		)
 		(net
-			(code "32")
+			(code "34")
 			(name "/LED_A")
 			(class "Default")
 			(node
@@ -5285,7 +5685,7 @@
 			)
 		)
 		(net
-			(code "33")
+			(code "35")
 			(name "/TOUCH1")
 			(class "Default")
 			(node
@@ -5302,7 +5702,7 @@
 			)
 		)
 		(net
-			(code "34")
+			(code "36")
 			(name "/TOUCH2")
 			(class "Default")
 			(node
@@ -5319,7 +5719,7 @@
 			)
 		)
 		(net
-			(code "35")
+			(code "37")
 			(name "/USB_DN")
 			(class "Default")
 			(node
@@ -5348,7 +5748,7 @@
 			)
 		)
 		(net
-			(code "36")
+			(code "38")
 			(name "/USB_DP")
 			(class "Default")
 			(node
@@ -5377,7 +5777,7 @@
 			)
 		)
 		(net
-			(code "37")
+			(code "39")
 			(name "/VBAT")
 			(class "Default")
 			(node
@@ -5410,7 +5810,7 @@
 			)
 		)
 		(net
-			(code "38")
+			(code "40")
 			(name "/VBAT_ADC")
 			(class "Default")
 			(node
@@ -5436,7 +5836,7 @@
 			)
 		)
 		(net
-			(code "39")
+			(code "41")
 			(name "/VBUS")
 			(class "Default")
 			(node
@@ -5486,7 +5886,7 @@
 			)
 		)
 		(net
-			(code "40")
+			(code "42")
 			(name "/VBUS_DET")
 			(class "Default")
 			(node
@@ -5507,7 +5907,7 @@
 			)
 		)
 		(net
-			(code "41")
+			(code "43")
 			(name "/VSYS")
 			(class "Default")
 			(node
@@ -5552,7 +5952,7 @@
 			)
 		)
 		(net
-			(code "42")
+			(code "44")
 			(name "/XTAL1")
 			(class "Default")
 			(node
@@ -5574,7 +5974,7 @@
 			)
 		)
 		(net
-			(code "43")
+			(code "45")
 			(name "/XTAL2")
 			(class "Default")
 			(node
@@ -5596,7 +5996,7 @@
 			)
 		)
 		(net
-			(code "44")
+			(code "46")
 			(name "unconnected-(U3-NC-Pad4)")
 			(class "Default")
 			(node
@@ -5607,7 +6007,7 @@
 			)
 		)
 		(net
-			(code "45")
+			(code "47")
 			(name "unconnected-(U4-IO3-Pad15)")
 			(class "Default")
 			(node
@@ -5618,18 +6018,7 @@
 			)
 		)
 		(net
-			(code "46")
-			(name "unconnected-(U4-IO21-Pad23)")
-			(class "Default")
-			(node
-				(ref "U4")
-				(pin "23")
-				(pinfunction "IO21_23")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "47")
+			(code "48")
 			(name "unconnected-(U4-IO35-Pad28)")
 			(class "Default")
 			(node
@@ -5640,7 +6029,7 @@
 			)
 		)
 		(net
-			(code "48")
+			(code "49")
 			(name "unconnected-(U4-IO36-Pad29)")
 			(class "Default")
 			(node
@@ -5651,7 +6040,7 @@
 			)
 		)
 		(net
-			(code "49")
+			(code "50")
 			(name "unconnected-(U4-IO37-Pad30)")
 			(class "Default")
 			(node
@@ -5662,7 +6051,7 @@
 			)
 		)
 		(net
-			(code "50")
+			(code "51")
 			(name "unconnected-(U4-IO38-Pad31)")
 			(class "Default")
 			(node
@@ -5673,7 +6062,7 @@
 			)
 		)
 		(net
-			(code "51")
+			(code "52")
 			(name "unconnected-(U4-IO39-Pad32)")
 			(class "Default")
 			(node
@@ -5684,7 +6073,7 @@
 			)
 		)
 		(net
-			(code "52")
+			(code "53")
 			(name "unconnected-(U4-IO40-Pad33)")
 			(class "Default")
 			(node
@@ -5695,7 +6084,7 @@
 			)
 		)
 		(net
-			(code "53")
+			(code "54")
 			(name "unconnected-(U4-IO41-Pad34)")
 			(class "Default")
 			(node
@@ -5706,7 +6095,7 @@
 			)
 		)
 		(net
-			(code "54")
+			(code "55")
 			(name "unconnected-(U4-IO42-Pad35)")
 			(class "Default")
 			(node
@@ -5717,7 +6106,7 @@
 			)
 		)
 		(net
-			(code "55")
+			(code "56")
 			(name "unconnected-(U4-IO45-Pad26)")
 			(class "Default")
 			(node
@@ -5728,7 +6117,7 @@
 			)
 		)
 		(net
-			(code "56")
+			(code "57")
 			(name "unconnected-(U4-IO46-Pad16)")
 			(class "Default")
 			(node
@@ -5739,7 +6128,7 @@
 			)
 		)
 		(net
-			(code "57")
+			(code "58")
 			(name "unconnected-(U4-IO47-Pad24)")
 			(class "Default")
 			(node
@@ -5750,7 +6139,7 @@
 			)
 		)
 		(net
-			(code "58")
+			(code "59")
 			(name "unconnected-(U4-IO48-Pad25)")
 			(class "Default")
 			(node
@@ -5761,7 +6150,7 @@
 			)
 		)
 		(net
-			(code "59")
+			(code "60")
 			(name "unconnected-(U4-RXD0-Pad36)")
 			(class "Default")
 			(node
@@ -5772,7 +6161,7 @@
 			)
 		)
 		(net
-			(code "60")
+			(code "61")
 			(name "unconnected-(U4-TXD0-Pad37)")
 			(class "Default")
 			(node
@@ -5783,7 +6172,7 @@
 			)
 		)
 		(net
-			(code "61")
+			(code "62")
 			(name "unconnected-(U5-AIN3-Pad13)")
 			(class "Default")
 			(node
@@ -5794,7 +6183,7 @@
 			)
 		)
 		(net
-			(code "62")
+			(code "63")
 			(name "unconnected-(U5-AIN4-Pad14)")
 			(class "Default")
 			(node
@@ -5805,7 +6194,7 @@
 			)
 		)
 		(net
-			(code "63")
+			(code "64")
 			(name "unconnected-(U5-AIN5-Pad15)")
 			(class "Default")
 			(node
@@ -5816,7 +6205,7 @@
 			)
 		)
 		(net
-			(code "64")
+			(code "65")
 			(name "unconnected-(U5-AIN6-Pad16)")
 			(class "Default")
 			(node
@@ -5827,7 +6216,7 @@
 			)
 		)
 		(net
-			(code "65")
+			(code "66")
 			(name "unconnected-(U5-AIN7-Pad17)")
 			(class "Default")
 			(node
@@ -5838,7 +6227,7 @@
 			)
 		)
 		(net
-			(code "66")
+			(code "67")
 			(name "unconnected-(U5-AIN8-Pad18)")
 			(class "Default")
 			(node
@@ -5849,7 +6238,7 @@
 			)
 		)
 		(net
-			(code "67")
+			(code "68")
 			(name "unconnected-(U5-AINCOM-Pad10)")
 			(class "Default")
 			(node
@@ -5860,7 +6249,7 @@
 			)
 		)
 		(net
-			(code "68")
+			(code "69")
 			(name "unconnected-(U5-NC-Pad9)")
 			(class "Default")
 			(node
@@ -5871,7 +6260,7 @@
 			)
 		)
 		(net
-			(code "69")
+			(code "70")
 			(name "unconnected-(U5-P1{slash}REFIN2+-Pad7)")
 			(class "Default")
 			(node
@@ -5882,7 +6271,7 @@
 			)
 		)
 		(net
-			(code "70")
+			(code "71")
 			(name "unconnected-(U5-P2-Pad6)")
 			(class "Default")
 			(node
@@ -5893,7 +6282,7 @@
 			)
 		)
 		(net
-			(code "71")
+			(code "72")
 			(name "unconnected-(U5-P3-Pad5)")
 			(class "Default")
 			(node
@@ -5904,7 +6293,7 @@
 			)
 		)
 		(net
-			(code "72")
+			(code "73")
 			(name "unconnected-(U5-SYNC-Pad26)")
 			(class "Default")
 			(node

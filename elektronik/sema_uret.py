@@ -216,24 +216,30 @@ R("R14", "100k", "VBUS", "VBUS_DET", s())     # USB algilama: 5 V -> 2,5 V
 R("R15", "100k", "VBUS_DET", "GND", s())
 
 # ===== 2) MCU: ESP32-S3 =====
-kutular.append(("İŞLEMCİ KATI  ·  ESP32-S3, USB, reset/boot", 158, 16, 272, 186, (232, 242, 255)))
+kutular.append(("İŞLEMCİ KATI  ·  ESP32-S3, USB, reset/boot, buzzer", 158, 16, 272, 191, (232, 242, 255)))
 P("U4", "RF_Module:ESP32-S3-WROOM-1", "ESP32-S3-WROOM-1 (N16R8)", "RF_Module:ESP32-S3-WROOM-1",
   {"3V3": "+3V3", "GND": "GND", "EN": "EN", "IO0": "BOOT",
    "USB_D-": "USB_DN", "USB_D+": "USB_DP",
    "IO12": "LCD_SCK", "IO11": "LCD_MOSI", "IO10": "LCD_CS", "IO9": "LCD_DC", "IO8": "LCD_RST", "IO7": "LCD_BL",
    "IO4": "AD_SCK", "IO5": "AD_DIN", "IO6": "AD_DOUT", "IO15": "AD_CS",
    "IO17": "TOUCH1", "IO18": "TOUCH2", "IO1": "VBAT_ADC", "IO2": "CHG_STAT", "IO16": "LED",
-   "IO13": "AREG_EN", "IO14": "VBUS_DET"}, (213.36, 83.82))
-s = sira(180.34, 147.32, 15.24)
+   "IO13": "AREG_EN", "IO14": "VBUS_DET", "IO21": "BUZ"}, (213.36, 83.82))
+s = sira(180.34, 137.16, 15.24)
 R("R6", "10k", "+3V3", "EN", s())
 C("C7", "1u", "EN", "GND", s())
 C("C8", "10u", "+3V3", "GND", s())
 C("C9", "100n", "+3V3", "GND", s())
 R("R7", "1k", "LED", "LED_A", s())
-s = sira(180.34, 172.72, 27.94)
+s = sira(180.34, 157.48, 27.94)
 P("SW1", "Switch:SW_Push", "RESET", "Button_Switch_SMD:SW_SPST_TL3342", {"1": "EN", "2": "GND"}, s())
 P("SW2", "Switch:SW_Push", "BOOT", "Button_Switch_SMD:SW_SPST_TL3342", {"1": "BOOT", "2": "GND"}, s())
 P("D2", "Device:LED", "Durum LED", "LED_SMD:LED_0603_1608Metric", {"A": "LED_A", "K": "GND"}, s())
+# buzzer: dokunmatik tuslara sesli geri bildirim (dara, hedef, mod, dusuk pil). IO21 LEDC PWM ~2-4 kHz
+P("BZ1", "Device:Buzzer", "MLT-5020 (3 V manyetik)", "Buzzer_Beeper:MagneticBuzzer_CUI_CMT-8504-100-SMT",
+  {"+": "+3V3", "-": "BUZ_N"}, (182.88, 177.8))
+P("D3", "Device:D_Small", "1N4148W", "Diode_SMD:D_SOD-123", {"A": "BUZ_N", "K": "+3V3"}, (213.36, 177.8))
+P("Q3", "Transistor_FET:2N7002", "2N7002", "Package_TO_SOT_SMD:SOT-23", {"G": "BUZ", "S": "GND", "D": "BUZ_N"}, (236.22, 177.8))
+R("R17", "100k", "BUZ", "GND", (256.54, 177.8))
 
 # ===== 3) AD7193 olcum =====
 kutular.append(("ÖLÇÜM KATI  ·  AD7193, kristal, analog 3,3 V", 278, 16, 408, 204, (234, 248, 236)))

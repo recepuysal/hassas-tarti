@@ -78,6 +78,11 @@
           "metin": "Kalibrasyon: bilinen ağırlıkla (ör. 500 g), katsayıyı NVS'e kaydet",
           "detay": "İki tuşa 3 sn → ayarlar → kalibrasyon",
           "bitti": false
+        },
+        {
+          "metin": "Sıcaklık telafisi: AD7193 dahili sıcaklık sensörü ile sıfır kaymasını düzelt",
+          "detay": "Arada bir (ör. 30 sn'de) sıcaklık kanalını oku; boşta sıfır kaymasını sıcaklığa karşı kaydet, katsayıyı NVS'e yaz. Kalibrasyon sırasındaki sıcaklığı da sakla. Ek donanım gerekmez.",
+          "bitti": false
         }
       ]
     },
@@ -107,6 +112,11 @@
         {
           "metin": "İki tuş birlikte 3 sn: ayarlar menüsü",
           "detay": "Kalibrasyon, birim g/oz, parlaklık, otomatik kapanma süresi",
+          "bitti": false
+        },
+        {
+          "metin": "Buzzer geri bildirimi (IO21, LEDC PWM ~2,7 kHz, 2N7002 ile)",
+          "detay": "Kısa bip: dokunuş / dara · çift bip: mod değişimi · uzun bip: hedefe ulaşıldı · üçlü bip: düşük pil. Ayarlardan ses kapatılabilsin; uykuda IO21 = 0.",
           "bitti": false
         }
       ]

@@ -187,6 +187,17 @@
   .dosya span{font-weight:600;font-size:13px}
   .dosya small{color:var(--mut);font-variant-numeric:tabular-nums}
 
+  /* kilavuz */
+  .kl{padding:16px 18px;margin-bottom:14px}
+  .kl h3{font-size:16px;margin-bottom:8px}
+  .kl ul,.kl ol{margin:0;padding-left:20px}
+  .kl li{margin-bottom:6px;color:#333}
+  .kl .m{color:var(--mut);font-size:12.5px;margin:8px 0 0}
+  .kl td:first-child{white-space:nowrap}
+  .mod{display:flex;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line)}
+  .mod:last-child{border-bottom:0}
+  .mod b{min-width:88px;font-size:12.5px;letter-spacing:.03em;background:#141518;color:#f2a541;border-radius:7px;padding:3px 8px;align-self:flex-start;text-align:center}
+  .mod span{color:#444;font-size:13.5px}
   /* yazilim */
   .yzIlerleme{height:8px;border-radius:99px;background:#e7e5e0;overflow:hidden;margin:8px 0 2px}
   .yzIlerleme i{display:block;height:100%;background:var(--ok);border-radius:99px;transition:width .3s}
@@ -227,6 +238,7 @@
     <a href="#malzeme" data-s="malzeme">Malzeme</a>
     <a href="#montaj" data-s="montaj">Baskı & Montaj</a>
     <a href="#yazilim" data-s="yazilim">Yazılım</a>
+    <a href="#kilavuz" data-s="kilavuz">Kılavuz</a>
     <a href="#indir" data-s="indir">İndir</a>
   </nav>
   <div class="bosluk"></div>
@@ -276,7 +288,7 @@
       <h3>Elektronik katları</h3>
       <div class="katlar">
         <div class="kat" style="background:var(--g-guc)"><b>Güç katı</b><p>USB-C, ESD, LiPo şarj, yük paylaşımı, XC6220 3,3 V</p></div>
-        <div class="kat" style="background:var(--g-isl)"><b>İşlemci katı</b><p>ESP32-S3-WROOM-1, yerel USB, RESET/BOOT, LED</p></div>
+        <div class="kat" style="background:var(--g-isl)"><b>İşlemci katı</b><p>ESP32-S3-WROOM-1, yerel USB, RESET/BOOT, LED, buzzer</p></div>
         <div class="kat" style="background:var(--g-olc)"><b>Ölçüm katı</b><p>AD7193, kristal, ayrı analog LDO, köprü anahtarı</p></div>
         <div class="kat" style="background:var(--g-kon)"><b>Konnektörler</b><p>Yük hücresi, ekran, 2× TTP223, LiPo, USB-C kart</p></div>
       </div>
@@ -361,7 +373,7 @@
       </div>
       <div class="blok" style="background:var(--g-guc)"><b>Güç katı</b>USB-C kart → USBLC6 ESD → MCP73831 şarj (455 mA). Yük paylaşımı: USB varken B5819W ile VSYS, yokken CJ2301 ile pilden. XC6220B331 (1 A, Iq 8 µA) ESP32 için. Pil gerilimi 1M/1M bölücüyle IO1'den. Şarj durumu: USB algılama IO14 (100k/100k), MCP73831 STAT → 10k/20k bölücü → IO2 (0 = şarj oluyor, 1 = doldu).<div class="m">VBUS · VBAT · VSYS · +3V3 · VBUS_DET · CHG_STAT</div></div>
       <div class="blok" style="background:var(--g-guc)"><b>Güç yönetimi (anahtarsız)</b>Açma: sol TTP223 (IO17, ext1). Kapama: uzun basma / zaman aşımı → derin uyku. Uykuda IO13 = 0 ile LP2985 kapanır; AD7193 ve köprü tamamen susar. Hedef ~15–20 µA.<div class="m">AREG_EN · TOUCH1</div></div>
-      <div class="blok" style="background:var(--g-isl)"><b>İşlemci katı · ESP32-S3-WROOM-1</b>Yerel USB (IO19/20), RESET + BOOT, durum LED'i. Ekran SPI IO7–IO12, AD7193 ayrı SPI IO4/5/6/15, dokunmatik IO17/IO18.<div class="m">+3V3 · GND</div></div>
+      <div class="blok" style="background:var(--g-isl)"><b>İşlemci katı · ESP32-S3-WROOM-1</b>Yerel USB (IO19/20), RESET + BOOT, durum LED'i, buzzer (IO21, 2N7002). Ekran SPI IO7–IO12, AD7193 ayrı SPI IO4/5/6/15, dokunmatik IO17/IO18.<div class="m">+3V3 · GND</div></div>
       <div class="blok" style="background:var(--g-olc)"><b>Ölçüm katı · AD7193</b>4,9152 MHz kristal (2×22 pF), ayrı analog LP2985-3.3, oransal referans REFIN1±. Girişte FB + 10k + 100n. Köprü beslemesi CJ2301 ile P0'dan anahtarlanır. GND–GNDA tek noktada 0R.<div class="m">+3V3A · +3V3D · GNDA</div></div>
       <div class="blok" style="background:var(--g-kon)"><b>Konnektörler · JST-PH 2 mm</b>Yük hücresi 4 pin (E− S+ S− E+), ekran 8 pin, 2× TTP223 3 pin, LiPo 2 pin, USB-C kart 4 pin.</div>
       <div class="satir" style="gap:6px;margin-top:10px">
@@ -448,6 +460,97 @@
   </div>
 </main>
 
+<!-- ============ KILAVUZ ============ -->
+<main class="sayfa" id="s-kilavuz">
+  <div class="kap">
+    <div class="ust-baslik"><div><h2>Kullanım kılavuzu</h2><p>Tartının günlük kullanımı. Yazılım tamamlandıkça güncellenecek.</p></div><span class="etiket sira">taslak · v1</span></div>
+
+    <div class="iki">
+      <div>
+        <div class="kart kl">
+          <h3>1 · Açma, kapama ve şarj</h3>
+          <ul>
+            <li><b>Açmak için</b> sol tuşa dokun. Açılışta dara otomatik alınır, tartının üstü boş olsun.</li>
+            <li><b>Kapatmak için</b> sol tuşa 2 saniye basılı tut. Kullanılmazsa 3 dakika sonra kendiliğinden kapanır.</li>
+            <li><b>Şarj:</b> arkadaki USB-C girişine <b>USB-A → USB-C</b> kablo tak. Tartı uyanıp şarj durumunu gösterir.</li>
+            <li>Şarj olurken tartı kullanılabilir.</li>
+          </ul>
+        </div>
+
+        <div class="kart kl">
+          <h3>2 · Tuşlar</h3>
+          <table>
+            <tr><th>Tuş</th><th>Dokunuş</th><th>Ne yapar</th></tr>
+            <tr><td rowspan="2"><b>Sol</b></td><td>kısa</td><td>Dara (sıfırla) · kapalıyken: aç</td></tr>
+            <tr><td>2 sn</td><td>Kapat</td></tr>
+            <tr><td rowspan="3"><b>Sağ</b></td><td>kısa</td><td>Süre sayacı başlat / durdur</td></tr>
+            <tr><td>çift</td><td>Sayacı sıfırla</td></tr>
+            <tr><td>2 sn</td><td>Mod değiştir</td></tr>
+            <tr><td><b>İkisi</b></td><td>3 sn</td><td>Ayarlar menüsü</td></tr>
+          </table>
+          <p class="m">Her dokunuşta kısa bir bip duyulur; ses ayarlardan kapatılabilir.</p>
+        </div>
+
+        <div class="kart kl">
+          <h3>3 · Ekran</h3>
+          <table>
+            <tr><td><b>Sol üst</b></td><td>Etkin mod (TARTIM, OTOMATİK …)</td></tr>
+            <tr><td><b>Sağ üst</b></td><td>Süre ve pil göstergesi</td></tr>
+            <tr><td><b>Orta</b></td><td>Ağırlık (0,1 g)</td></tr>
+            <tr><td><b>Çubuk</b></td><td>Hedefe göre ilerleme</td></tr>
+            <tr><td><b>Alt</b></td><td>Akış hızı (g/s) ve hedef</td></tr>
+          </table>
+          <div class="satir" style="gap:6px;margin-top:10px">
+            <span class="etiket">%82 · pilde çalışıyor</span><span class="etiket sira">⚡ şarj oluyor</span><span class="etiket ok">✓ doldu</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="kart kl">
+          <h3>4 · Modlar</h3>
+          <div class="mod"><b>TARTIM</b><span>Normal tartı. Süre sayacı elle başlatılır.</span></div>
+          <div class="mod"><b>OTOMATİK</b><span>Ağırlık artmaya başlayınca sayaç kendiliğinden başlar, akış durunca durur.</span></div>
+          <div class="mod"><b>ORAN</b><span>İlk konan miktarı oranla çarpar ve hedef yapar (ör. 15 g × 16 = 240 g). İlerleme çubuğu hedefe göre dolar.</span></div>
+          <div class="mod"><b>ADET</b><span>10 parça koyup sağ tuşa bas; sonra kaç tane olduğunu sayar.</span></div>
+          <div class="mod"><b>TUT</b><span>Ekrandaki değeri dondurur; büyük bir kap ekranı kapattığında işe yarar.</span></div>
+        </div>
+
+        <div class="kart kl">
+          <h3>5 · Kalibrasyon</h3>
+          <ol>
+            <li>İki tuşa 3 sn bas → <b>Ayarlar → Kalibrasyon</b>.</li>
+            <li>Tartı boşken sağ tuşa dokun (sıfır noktası).</li>
+            <li>Bilinen ağırlığı (ör. 500 g) ortaya koy, sağ tuşa dokun.</li>
+            <li>"Tamam" yazısını bekle. Değer kalıcı olarak kaydedilir.</li>
+          </ol>
+          <p class="m">İlk montajdan sonra ve tartı düşerse yapılmalı.</p>
+        </div>
+
+        <div class="kart kl">
+          <h3>6 · Ayarlar ve güncelleme</h3>
+          <ul>
+            <li><b>Birim:</b> g / oz · <b>Parlaklık</b> · <b>Ses</b> açık/kapalı · <b>Otomatik kapanma</b> süresi</li>
+            <li><b>WiFi:</b> ilk kurulumda telefondan "HassasTarti-XXXX" ağına bağlan, ev WiFi'sini gir.</li>
+            <li><b>Güncelleme:</b> Ayarlar → Güncellemeyi denetle. Pil %30'un altındaysa USB'ye tak. Güncelleme yarıda kesilirse tartı eski sürümle açılır.</li>
+          </ul>
+        </div>
+
+        <div class="kart kl">
+          <h3>7 · Bakım ve sorun giderme</h3>
+          <table>
+            <tr><td><b>Değer kayıyor</b></td><td>Tartıyı düz bir yere koy, darayı yeniden al. Sürerse kalibre et.</td></tr>
+            <tr><td><b>Yanlış ölçüyor</b></td><td>Gövdenin alt kapağa ya da bir yere değmediğinden emin ol.</td></tr>
+            <tr><td><b>Şarj olmuyor</b></td><td>USB-A → USB-C kablo kullan; C-C kablo bu sürümde çalışmaz.</td></tr>
+            <tr><td><b>Açılmıyor</b></td><td>USB'ye tak, 10 dk bekle, sol tuşa dokun.</td></tr>
+            <tr><td><b>Temizlik</b></td><td>Nemli bezle sil; suya batırma. Silikon ped çıkarılıp yıkanabilir.</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
 <!-- ============ INDIR ============ -->
 <main class="sayfa" id="s-indir">
   <div class="kap">
@@ -493,6 +596,7 @@ const MEKANIK = [
   ['Lastik ayak', 'Ø10 × 1 mm', 4, 'Malzeme'],
   ['EVA / sünger', '1 mm, pil altı', 1, 'Malzeme'],
   ['Filament', 'PETG ya da PLA · yaklaşık 180 g', 1, 'Malzeme'],
+  ['PCB üretimi (5 adet, JLCPCB)', '80 × 50 mm, 2 katman, 1,6 mm · fiyat 5 adetlik toplam', 5, 'Malzeme'],
 ];
 // is yerindeki AmplifierBoard'dan elde olan parcalar
 const ELDE = [/AD7193/i, /4\.9152/, /^22p$/, /LP2985/, /CJ2301/, /^FB$/, /^10k$/, /^100n$/, /^1u$/, /^0R$/i];
@@ -890,20 +994,45 @@ function bomSatirlar(){
   }
   return rows;
 }
+// ---- fiyatlar (malzeme/fiyatlar.json, sayfadan duzenlenir) ----
+let fiyatlar = {fiyat:{}, kur:0};
+fetch('malzeme/fiyatlar.json?t=' + Date.now()).then(r => r.json()).then(j => { fiyatlar = j; bomCiz(); }).catch(() => {});
+let fiyatZaman = null;
+function fiyatKaydet(){
+  clearTimeout(fiyatZaman);
+  fiyatZaman = setTimeout(() => fetch('/malzeme/kaydet', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(fiyatlar)}).catch(() => {}), 600);
+}
+function fiyatAnahtar(r){
+  if (r.ad in fiyatlar.fiyat) return r.ad;
+  if (r.ad.startsWith('JST-PH')) return 'JST-PH';
+  if (/^R_/.test(r.acik)) return '_direnc';
+  if (/^C_/.test(r.acik)) return /^(4\.7u|10u)$/.test(r.ad) ? '_kondansator_buyuk' : '_kondansator';
+  return r.ad;
+}
+const para = v => '$' + v.toFixed(2);
+const tl = v => fiyatlar.kur > 0 ? ' · ₺' + Math.round(v * fiyatlar.kur).toLocaleString('tr-TR') : '';
 function bomCiz(){
   const rows = bomSatirlar();
+  for (const r of rows) { r.fk = fiyatAnahtar(r); r.birim = +(fiyatlar.fiyat[r.fk] ?? 0); r.tutar = r.birim * (r.ad.startsWith('PCB üretimi') || r.ad === 'Filament' ? 1 : r.adet); }
   const goster = rows.filter(r => bomFiltre === 'hepsi' || r.tur === bomFiltre || (bomFiltre === 'al' && !r.elde && !alinan[r.id]));
   const elde = rows.filter(r => r.elde).length, al = rows.filter(r => alinan[r.id]).length;
-  $('#bomOzet').innerHTML = `<span class="etiket">${rows.length} kalem</span><span class="etiket ok">${elde} kalem elde (iş yeri kartı)</span><span class="etiket sira">${al} kalem işaretlendi</span>`;
-  $('#bomTablo').innerHTML = '<tr><th></th><th>Parça</th><th>Kat</th><th>Durum</th><th style="text-align:right">Adet</th></tr>' + goster.map(r => `
+  const top = rows.reduce((a, r) => a + r.tutar, 0), alTop = rows.filter(r => !r.elde).reduce((a, r) => a + r.tutar, 0);
+  $('#bomOzet').innerHTML = `<span class="etiket">${rows.length} kalem</span><span class="etiket ok">${elde} kalem elde (iş yeri kartı)</span><span class="etiket sira">${al} kalem işaretlendi</span>
+    <span class="etiket" style="margin-left:auto">Toplam ≈ <b>${para(top)}</b>${tl(top)}</span><span class="etiket sira">Alınacaklar ≈ <b>${para(alTop)}</b>${tl(alTop)}</span>
+    <label class="etiket" title="1 USD kaç TL? 0 = gizle">Kur ₺/$ <input id="kurInput" type="number" min="0" step="0.1" value="${fiyatlar.kur || ''}" style="width:64px;font:inherit;border:1px solid var(--line);border-radius:6px;padding:1px 4px"></label>`;
+  $('#bomTablo').innerHTML = '<tr><th></th><th>Parça</th><th>Kat</th><th>Durum</th><th style="text-align:right">Adet</th><th style="text-align:right">Birim $</th><th style="text-align:right">Tutar</th></tr>' + goster.map(r => `
     <tr class="${alinan[r.id] ? 'alindi' : ''}">
       <td><input type="checkbox" data-id="${r.id}" ${alinan[r.id] ? 'checked' : ''} title="Alındı / hazır"></td>
       <td><b style="font-weight:600">${r.ad}</b><div class="m">${r.acik}</div></td>
       <td><span class="kat-et" style="background:${KATRENK[r.kat]}">${r.kat}</span></td>
       <td>${r.elde ? '<span class="etiket ok">elde</span>' : '<span class="etiket bekle">alınacak</span>'}</td>
       <td class="n">${r.adet}</td>
+      <td class="n"><input class="fiyatIn" data-k="${r.fk}" type="number" min="0" step="0.01" value="${r.birim || ''}" placeholder="—" style="width:64px;text-align:right;font:inherit;border:1px solid var(--line);border-radius:6px;padding:2px 5px"></td>
+      <td class="n" style="${r.elde ? 'color:#9a978f' : ''}">${r.tutar ? para(r.tutar) : '—'}</td>
     </tr>`).join('');
-  $$('#bomTablo input').forEach(i => i.onchange = () => {
+  $$('#bomTablo .fiyatIn').forEach(i => i.onchange = () => { fiyatlar.fiyat[i.dataset.k] = i.value === '' ? 0 : +i.value; fiyatKaydet(); bomCiz(); });
+  const ki = $('#kurInput'); if (ki) ki.onchange = () => { fiyatlar.kur = +ki.value || 0; fiyatKaydet(); bomCiz(); };
+  $$('#bomTablo input[type=checkbox]').forEach(i => i.onchange = () => {
     if (i.checked) alinan[i.dataset.id] = true; else delete alinan[i.dataset.id];
     try { localStorage.setItem('tarti_alinan', JSON.stringify(alinan)); } catch {}
     bomCiz();
@@ -981,7 +1110,7 @@ setInterval(() => { if ($('#s-yazilim').classList.contains('on')) yzPinCiz(); },
 // ================= sayfa yonlendirme =================
 function git(){
   const s = (location.hash || '#genel').slice(1);
-  const ad = ['genel','model','elektronik','malzeme','montaj','yazilim','indir'].includes(s) ? s : 'genel';
+  const ad = ['genel','model','elektronik','malzeme','montaj','yazilim','kilavuz','indir'].includes(s) ? s : 'genel';
   if (ad === 'yazilim') { yzYukle(); yzPinCiz(); }
   $$('.sayfa').forEach(e => e.classList.toggle('on', e.id === 's-' + ad));
   $$('#sekmeler a').forEach(a => a.classList.toggle('on', a.dataset.s === ad));

@@ -19,6 +19,7 @@ CAD'de zorlanıyor → modeli biz kodla üretiyoruz, o STEP'i Shapr3D'de açıyo
 | `elektronik/sema_uret.py` | KiCad şemasını kodla üretir → `tarti.kicad_sch`, `sema.json` |
 | `elektronik/kontrol.py` | KiCad ERC + netlist'i tasarımla (`sema.json`) karşılaştırır — her şema değişikliğinden sonra çalıştır |
 | `yazilim/yapilacaklar.json` | Yazılım yapılacaklar listesi; sayfadaki "Yazılım" sekmesinden işaretlenir/eklenir (POST /yazilim/kaydet). Yeni yazılım kararı çıkınca buraya madde ekle |
+| `malzeme/fiyatlar.json` | Birim fiyatlar (USD, tahmini) + kur; sayfadaki Malzeme tablosundan düzenlenir (POST /malzeme/kaydet) |
 | `elektronik/kaynak/AD7193.kicad_sym` | AD7193 sembolü (iş yeri kartından alınmış; iş yeri şeması repoda YOK) |
 
 ## Doğrulama alışkanlıkları
@@ -55,6 +56,8 @@ CAD'de zorlanıyor → modeli biz kodla üretiyoruz, o STEP'i Shapr3D'de açıyo
 - **Dil kararı AÇIK:** Rust (esp-idf-svc, std — no_std esp-hal değil) mi Arduino/C++ mı, kullanıcı kararsız. Karşılaştırma yazilim/yapilacaklar.json Kurulum'da.
 - OTA güç kesintisi: A/B yuva + otadata çift kopya → eski sürüm korunur; brownout açık; USB-Serial-JTAG (OTG değil) ile her zaman USB kurtarma; isteğe bağlı factory bölümü; iki test maddesi var.
 - **OTA zorunlu** (kullanıcı kararı): iki OTA yuvalı bölüm tablosu + rollback ilk günden; geliştirmede espota, kullanıcıda GitHub Releases + HTTPS; pil <%30 ve USB yoksa güncelleme yok.
+- Buzzer: MLT-5020 (3 V manyetik) + 2N7002 + 1N4148W, IO21 LEDC PWM. Sıcaklık telafisi AD7193 dahili sensörüyle (yazılım).
+- Proje sayfasında Kılavuz sekmesi (taslak) var; yazılım davranışı değişince orayı da güncelle.
 - Tuşlar: sol = güç/dara (kısa dara, uzun kapat), sağ = sayaç/mod (kısa başlat/durdur, çift sıfırla, uzun mod).
 
 ## Sıradaki işler

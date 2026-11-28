@@ -181,6 +181,30 @@
    "lib": "Device:LED"
   },
   {
+   "ref": "BZ1",
+   "deger": "MLT-5020 (3 V manyetik)",
+   "kilif": "MagneticBuzzer_CUI_CMT-8504-100-SMT",
+   "lib": "Device:Buzzer"
+  },
+  {
+   "ref": "D3",
+   "deger": "1N4148W",
+   "kilif": "D_SOD-123",
+   "lib": "Device:D_Small"
+  },
+  {
+   "ref": "Q3",
+   "deger": "2N7002",
+   "kilif": "SOT-23",
+   "lib": "Transistor_FET:2N7002"
+  },
+  {
+   "ref": "R17",
+   "deger": "100k",
+   "kilif": "R_0603_1608Metric",
+   "lib": "Device:R_Small"
+  },
+  {
    "ref": "U5",
    "deger": "AD7193",
    "kilif": "TSSOP-28_4.4x9.7mm_P0.65mm",
@@ -384,6 +408,8 @@
    "SW1.2",
    "SW2.2",
    "D2.K",
+   "Q3.S",
+   "R17.2",
    "U5.DGND",
    "C13.2",
    "C14.2",
@@ -425,6 +451,8 @@
    "R6.1",
    "C8.1",
    "C9.1",
+   "BZ1.+",
+   "D3.K",
    "FB1.1",
    "R10.1",
    "J4.2",
@@ -515,9 +543,19 @@
    "U6.ON/~{OFF}",
    "R13.1"
   ],
+  "BUZ": [
+   "U4.IO21",
+   "Q3.G",
+   "R17.1"
+  ],
   "LED_A": [
    "R7.2",
    "D2.A"
+  ],
+  "BUZ_N": [
+   "BZ1.-",
+   "D3.A",
+   "Q3.D"
   ],
   "XTAL1": [
    "U5.MCLK1",
