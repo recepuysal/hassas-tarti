@@ -1,0 +1,60 @@
+# Hassas Tartı — Claude için proje notları
+
+Bu dosya, projeye başka bir bilgisayarda / yeni bir Claude oturumunda devam edebilmek için tutulur.
+Yeni oturumda önce bunu oku; önemli bir karar alınınca **bu dosyayı güncelle** ve commit'le.
+
+## Proje
+Timemore Basic 2 boyutunda (152 × 130 × 26 mm) kendi tasarımımız masaüstü tartı. Kasa CadQuery ile
+parametrik, elektronik KiCad 10 ile. Ürün adı **genel** tutulur: "Hassas Tartı" — "kahve" kelimesi
+ürün/sayfa/yazılarda geçmesin (kullanıcı isteği; klasör adı tarihsel olarak `kahve-tarti`).
+Kullanıcı Türkçe konuşur; kısa, öz cevap ve az token tercih eder. Shapr3D (ücretsiz) kullanıyor,
+CAD'de zorlanıyor → modeli biz kodla üretiyoruz, o STEP'i Shapr3D'de açıyor.
+
+## Dosyalar
+| Yol | Ne |
+|---|---|
+| `tarti.py` | CadQuery modeli → `*.step`, `*.stl`, `montaj.step`, `sahne.json` |
+| `goruntule.py` + `viewer.html` | Proje sayfası (http://127.0.0.1:8765). `tarti.py` / `elektronik/sema_uret.py` değişince kendisi yeniden üretir |
+| `Goruntule.bat` / `Kur.bat` | Sayfayı başlat / yeni PC'de kurulum (Python 3.12 + CadQuery) |
+| `elektronik/sema_uret.py` | KiCad şemasını kodla üretir → `tarti.kicad_sch`, `sema.json` |
+| `elektronik/kontrol.py` | KiCad ERC + netlist'i tasarımla (`sema.json`) karşılaştırır — her şema değişikliğinden sonra çalıştır |
+| `elektronik/kaynak/AD7193.kicad_sym` | AD7193 sembolü (iş yeri kartından alınmış; iş yeri şeması repoda YOK) |
+
+## Doğrulama alışkanlıkları
+- Model değişince: tüm parçalar arası çakışma hacmi kontrolü (`intersect().Volume()`), `isValid()`.
+- Şema değişince: `python elektronik/sema_uret.py && python elektronik/kontrol.py` → "0 hata" olmalı.
+  ERC'deki `lib_symbol_issues` / `footprint_link_issues` uyarıları kicad-cli'nin kütüphane tablosu
+  bulamamasından, gerçek hata değil.
+- Sayfa JS'i değişince: `node --check` ile sözdizimi; mümkünse headless Edge ekran görüntüsü.
+
+## Mekanik kararlar
+- **Tek parça üst gövde** (üstü düz, ekran şeridi +2 mm) + **alt kapak**; ikisi YALNIZCA yük hücresi
+  üzerinden bağlı (yanlarda 1 mm, altta 1,5 mm boşluk). Kullanıcı aşırı yük stopu / kapak vidası İSTEMEDİ.
+- Ekran şeridi X=0 tarafı (ön), USB-C X=L duvarı (arka) tam ortada, yük hücresi ekseninde; dikeyde duvar ortası.
+- Ekran GMT147-01M (üretici çizimi: PCB 20,96×44×1,2; cam 19,39×36,28×1,54; AA 17,39×32,35 kart merkezinde;
+  cam 0,94 mm pin tarafına kayık; 2× Ø3,5 delik → gövdede hizalama pimleri). Pencere 17,6×32,55.
+- Pleksi 24×39×**1 mm** R3, cebinde üst yüzeyle aynı hizada; altında 0,7 mm dudak.
+- 2× TTP223 (15×11) ekranın iki yanında, tavanda 0,9 mm plastik kalacak cep; üstte eğimli kavisli kare oyuk.
+- Pil PX505060, vidalı tutucu (2× M3), ana bölmede ortalı (önde). Ana PCB 80×50 R3, yük hücresinin arkasında,
+  4× M3 tavandan sarkan bos (üst yüz tavana bakar, 8 mm bileşen payı).
+- USB-C: ayrı 12×15 mm 4P kart (robiz RBZ.100.026: V D− D+ G, **CC dirençleri yok**), raf + kelepçe 2× M3.
+- Yük hücresi motorobit 5 kg 80×12,7×12,7, 1 mV/V — **delik ölçüleri doğrulanmadı** (M4, uçtan 5/20 mm varsayım).
+- Su: etek altında damlama oluğu, tartma yüzeyinde 0,5 mm silikon ped cebi; alt kapakta "HASSAS TARTI" yazısı.
+
+## Elektronik kararlar
+- ESP32-S3-WROOM-1; AD7193 + 4,9152 MHz kristal (2×22 pF) — parçaların çoğu iş yerindeki AmplifierBoard'dan elde.
+- Ayrı analog LDO LP2985-3.3 (+3V3A); oransal referans REFIN1± = köprü beslemesi; köprü CJ2301 ile P0'dan anahtarlı.
+  LP2985-4.5 pille çalışmadığı için kullanılmadı.
+- Güç: USBLC6 ESD → MCP73831 (455 mA) → yük paylaşımı (B5819W + CJ2301) → XC6220B331 (Iq 8 µA).
+- **Açma/kapama anahtarı YOK**: sol TTP223 (IO17) derin uykudan uyandırır; uyku öncesi AD7193 power-down,
+  IO13 = AREG_EN ile LP2985 kapatılır. Hedef uyku 15–20 µA.
+- Pil/şarj: IO1 = VBAT/2 (1M/1M), IO14 = VBUS_DET (100k/100k), IO2 = STAT (10k/20k bölücü — STAT doluyken
+  5 V verir, doğrudan GPIO'ya bağlanmaz). USB yok → %, USB + STAT 0 → şarj, USB + STAT 1 → doldu.
+- Pinler: LCD SCK12 MOSI11 CS10 DC9 RST8 BL7 · AD SCK4 DIN5 DOUT6 CS15 · TOUCH 17/18 · LED16 · USB 19/20.
+- Tuşlar: sol = güç/dara (kısa dara, uzun kapat), sağ = sayaç/mod (kısa başlat/durdur, çift sıfırla, uzun mod).
+
+## Sıradaki işler
+1. PCB yerleşimi (80×50, 4× M3 köşeden 4 mm; AD7193 yük hücresi tarafında, anten arka köşede).
+2. Deneme baskısı (ekran şeridi kesiti + tolerans testi).
+3. ESP32-S3 yazılımı (tartım, sayaç, akış, modlar, uyku, pil göstergesi — demo `viewer.html` ekranCiz()).
+4. Yük hücresi deliklerini ölç, modele işle.

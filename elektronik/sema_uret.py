@@ -1,0 +1,401 @@
+"""Hassas Tarti - KiCad semasi ureteci.
+Semboller KiCad kutuphanelerinden (AD7193 is yerindeki AmplifierBoard'dan) alinir,
+her pine net etiketi konur. Cikti: tarti.kicad_sch (+ tarti.kicad_pro).
+Calistir: python sema_uret.py
+"""
+import os, re, sys, uuid, json, copy
+
+DIR = os.path.dirname(os.path.abspath(__file__))
+def _kicad_bul():
+    """KiCad kurulumunu bul (C:\\Program Files\\KiCad\\<surum>), en yeni surumu sec; KICAD_DIR ile ezilebilir."""
+    import glob
+    if os.environ.get("KICAD_DIR"):
+        return os.environ["KICAD_DIR"]
+    adaylar = sorted(glob.glob(r"C:\Program Files\KiCad\*\share\kicad\symbols"), key=lambda p: float(re.findall(r"KiCad\\([\d.]+)", p)[0]) if re.findall(r"KiCad\\([\d.]+)", p) else 0)
+    if not adaylar:
+        sys.exit("KiCad bulunamadi (C:\\Program Files\\KiCad\\...). KICAD_DIR ortam degiskeniyle yol verilebilir.")
+    return os.path.dirname(os.path.dirname(os.path.dirname(adaylar[-1])))
+
+
+KICAD = _kicad_bul()
+KLIB = os.path.join(KICAD, "share", "kicad", "symbols")
+AD7193_LIB = os.path.join(DIR, "kaynak", "AD7193.kicad_sym")   # AD7193 sembolu (kendi kutuphanemiz)
+PROJE = "tarti"
+VERSION = "20260306"
+
+
+# ---------------- s-ifade ----------------
+class Q(str):
+    """tirnakli dize"""
+
+
+TOK = re.compile(r'\(|\)|"(?:\\.|[^"\\])*"|[^\s()]+')
+
+
+def parse(t):
+    st = [[]]
+    for m in TOK.finditer(t):
+        x = m.group(0)
+        if x == "(":
+            st.append([])
+        elif x == ")":
+            v = st.pop()
+            st[-1].append(v)
+        elif x[0] == '"':
+            st[-1].append(Q(x[1:-1].replace('\\"', '"').replace("\\\\", "\\")))
+        else:
+            st[-1].append(x)
+    return st[0]
+
+
+def esc(s):
+    return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+
+def ser(x, ind=0):
+    if not isinstance(x, list):
+        return esc(x) if isinstance(x, Q) else str(x)
+    if not any(isinstance(c, list) for c in x):
+        return "(" + " ".join(ser(c) for c in x) + ")"
+    t = "\t" * (ind + 1)
+    out = "("
+    first = True
+    for c in x:
+        if isinstance(c, list):
+            out += "\n" + t + ser(c, ind + 1)
+        else:
+            out += ("" if first else " ") + ser(c)
+        first = False
+    return out + "\n" + "\t" * ind + ")"
+
+
+def find(lst, key):
+    return [c for c in lst if isinstance(c, list) and c and c[0] == key]
+
+
+def U():
+    return Q(str(uuid.uuid4()))
+
+
+# ---------------- semboller ----------------
+_libcache = {}
+
+
+def lib_load(lib):
+    if lib not in _libcache:
+        _libcache[lib] = parse(open(os.path.join(KLIB, lib + ".kicad_sym"), encoding="utf-8").read())[0]
+    return _libcache[lib]
+
+
+def lib_symbol(lib, name):
+    root = lib_load(lib)
+    for s in find(root, "symbol"):
+        if s[1] == name:
+            ext = find(s, "extends")
+            if not ext:
+                return copy.deepcopy(s)
+            par = lib_symbol(lib, ext[0][1])
+            out = [c for c in par if not (isinstance(c, list) and c[0] == "property")]
+            out[1] = Q(name)
+            props = {p[1]: p for p in find(par, "property")}
+            for p in find(s, "property"):
+                props[p[1]] = p
+            # alt birimlerin adini cocuga gore degistir
+            for c in out:
+                if isinstance(c, list) and c[0] == "symbol":
+                    c[1] = Q(re.sub("^" + re.escape(ext[0][1]) + "_", name + "_", c[1]))
+            idx = 2
+            while idx < len(out) and not (isinstance(out[idx], list) and out[idx][0] == "symbol"):
+                idx += 1
+            out[idx:idx] = list(props.values())
+            return copy.deepcopy(out)
+    raise KeyError(f"{lib}:{name}")
+
+
+def ad7193_symbol():
+    root = parse(open(AD7193_LIB, encoding="utf-8").read())[0]
+    return copy.deepcopy(find(root, "symbol")[0])
+
+
+LIBSYM = {}   # lib_id -> sembol
+
+
+def sym(lib_id):
+    if lib_id not in LIBSYM:
+        lib, name = lib_id.split(":")
+        s = ad7193_symbol() if lib_id == "Tarti:AD7193" else lib_symbol(lib, name)
+        s[1] = Q(lib_id)
+        if lib_id == "Tarti:AD7193":   # is yeri sembolunde pin tipleri bidirectional; ERC icin duzelt
+            tip = {"AVDD": "power_in", "DVDD": "power_in", "AGND": "power_in", "DGND": "power_in",
+                   "REFIN1+": "input", "REFIN1-": "input", "BPDSW": "passive"}
+            for sub in find(s, "symbol"):
+                for p in find(sub, "pin"):
+                    n = str(find(p, "name")[0][1])
+                    if n in tip:
+                        p[1] = tip[n]
+        LIBSYM[lib_id] = s
+    return LIBSYM[lib_id]
+
+
+def pins(lib_id):
+    s = sym(lib_id)
+    out = []
+    for sub in find(s, "symbol"):
+        m = re.search(r"_(\d+)_(\d+)$", sub[1])
+        if m and m.group(2) == "2":
+            continue
+        for p in find(sub, "pin"):
+            at = find(p, "at")[0]
+            out.append(dict(type=p[1], x=float(at[1]), y=float(at[2]), a=int(float(at[3])) if len(at) > 3 else 0,
+                            name=str(find(p, "name")[0][1]), num=str(find(p, "number")[0][1])))
+    return out
+
+
+# ---------------- devre ----------------
+R_FP = "Resistor_SMD:R_0603_1608Metric"
+C_FP = "Capacitor_SMD:C_0603_1608Metric"
+PH = lambda n: f"Connector_JST:JST_PH_B{n}B-PH-K_1x{n:02d}_P2.00mm_Vertical"
+
+parcalar = []   # (ref, lib_id, deger, footprint, {pin: net}, (x, y))
+yazilar = []    # (metin, x, y, boyut)
+kutular = []    # (baslik, x0, y0, x1, y1, (r, g, b))
+
+
+def P(ref, lib_id, val, fp, nets, xy):
+    parcalar.append((ref, lib_id, val, fp, nets, xy))
+
+
+def R(ref, val, a, b, xy, fp=R_FP):
+    P(ref, "Device:R_Small", val, fp, {"1": a, "2": b}, xy)
+
+
+def C(ref, val, a, b, xy, fp=C_FP):
+    P(ref, "Device:C_Small", val, fp, {"1": a, "2": b}, xy)
+
+
+def sira(x0, y, dx=12.7):
+    i = [0]
+
+    def nxt():
+        p = (x0 + i[0] * dx, y)
+        i[0] += 1
+        return p
+    return nxt
+
+
+# ===== 1) GUC: USB, sarj, yuk paylasimi, 3V3 =====
+kutular.append(("GÜÇ KATI  ·  USB-C, LiPo şarj, yük paylaşımı, 3,3 V", 14, 16, 152, 158, (255, 244, 230)))
+P("J1", "Connector_Generic:Conn_01x04", "USB-C kart (V D- D+ G)", PH(4),
+  {"1": "VBUS", "2": "USB_DN", "3": "USB_DP", "4": "GND"}, (27.94, 45.72))
+P("U1", "Power_Protection:USBLC6-2SC6", "USBLC6-2SC6", "Package_TO_SOT_SMD:SOT-23-6",
+  {"1": "USB_DN", "6": "USB_DN", "3": "USB_DP", "4": "USB_DP", "2": "GND", "5": "VBUS"}, (60.96, 45.72))
+P("U2", "Battery_Management:MCP73831-2-OT", "MCP73831 (455 mA)", "Package_TO_SOT_SMD:SOT-23-5",
+  {"V_{DD}": "VBUS", "V_{SS}": "GND", "V_{BAT}": "VBAT", "PROG": "CHG_PROG", "STAT": "CHG_STAT_5V"}, (104.14, 45.72))
+P("J2", "Connector_Generic:Conn_01x02", "LiPo PX505060", PH(2), {"1": "VBAT", "2": "GND"}, (139.7, 45.72))
+P("D1", "Device:D_Schottky", "B5819W", "Diode_SMD:D_SOD-123", {"A": "VBUS", "K": "VSYS"}, (40.64, 76.2))
+P("Q1", "Transistor_FET:AO3401A", "CJ2301 (yük paylaşımı)", "Package_TO_SOT_SMD:SOT-23",
+  {"G": "VBUS", "S": "VSYS", "D": "VBAT"}, (71.12, 78.74))
+# dusuk Iq (8 uA) regulator: anahtarsiz tasarimda uyku tuketimi icin (AP2112K ~55 uA idi)
+P("U3", "Regulator_Linear:XC6220B331MR", "XC6220B331MR (1 A, Iq 8 uA)", "Package_TO_SOT_SMD:SOT-23-5",
+  {"VIN": "VSYS", "CE": "VSYS", "GND": "GND", "VOUT": "+3V3"}, (111.76, 78.74))
+s = sira(25.4, 106.68, 11.43)
+C("C1", "4.7u", "VBUS", "GND", s())
+C("C2", "4.7u", "VBAT", "GND", s())
+R("R1", "2.2k", "CHG_PROG", "GND", s())
+R("R2", "10k", "CHG_STAT_5V", "CHG_STAT", s())   # STAT tam dolu = VBUS (5 V)! bolucu ile 3,3 V
+R("R3", "100k", "VBUS", "GND", s())
+C("C3", "1u", "VSYS", "GND", s())
+C("C4", "1u", "+3V3", "GND", s())
+C("C5", "10u", "+3V3", "GND", s())
+R("R4", "1M", "VBAT", "VBAT_ADC", s())    # 1M/1M: bolucu surekli ~2 uA ceker
+R("R5", "1M", "VBAT_ADC", "GND", s())
+C("C6", "100n", "VBAT_ADC", "GND", s())
+s = sira(25.4, 140.97, 11.43)
+R("R16", "20k", "CHG_STAT", "GND", s())       # STAT bolucu alt direnci (Hi-Z -> 0)
+R("R14", "100k", "VBUS", "VBUS_DET", s())     # USB algilama: 5 V -> 2,5 V
+R("R15", "100k", "VBUS_DET", "GND", s())
+
+# ===== 2) MCU: ESP32-S3 =====
+kutular.append(("İŞLEMCİ KATI  ·  ESP32-S3, USB, reset/boot", 158, 16, 272, 186, (232, 242, 255)))
+P("U4", "RF_Module:ESP32-S3-WROOM-1", "ESP32-S3-WROOM-1 (N16R8)", "RF_Module:ESP32-S3-WROOM-1",
+  {"3V3": "+3V3", "GND": "GND", "EN": "EN", "IO0": "BOOT",
+   "USB_D-": "USB_DN", "USB_D+": "USB_DP",
+   "IO12": "LCD_SCK", "IO11": "LCD_MOSI", "IO10": "LCD_CS", "IO9": "LCD_DC", "IO8": "LCD_RST", "IO7": "LCD_BL",
+   "IO4": "AD_SCK", "IO5": "AD_DIN", "IO6": "AD_DOUT", "IO15": "AD_CS",
+   "IO17": "TOUCH1", "IO18": "TOUCH2", "IO1": "VBAT_ADC", "IO2": "CHG_STAT", "IO16": "LED",
+   "IO13": "AREG_EN", "IO14": "VBUS_DET"}, (213.36, 83.82))
+s = sira(180.34, 147.32, 15.24)
+R("R6", "10k", "+3V3", "EN", s())
+C("C7", "1u", "EN", "GND", s())
+C("C8", "10u", "+3V3", "GND", s())
+C("C9", "100n", "+3V3", "GND", s())
+R("R7", "1k", "LED", "LED_A", s())
+s = sira(180.34, 172.72, 27.94)
+P("SW1", "Switch:SW_Push", "RESET", "Button_Switch_SMD:SW_SPST_TL3342", {"1": "EN", "2": "GND"}, s())
+P("SW2", "Switch:SW_Push", "BOOT", "Button_Switch_SMD:SW_SPST_TL3342", {"1": "BOOT", "2": "GND"}, s())
+P("D2", "Device:LED", "Durum LED", "LED_SMD:LED_0603_1608Metric", {"A": "LED_A", "K": "GND"}, s())
+
+# ===== 3) AD7193 olcum =====
+kutular.append(("ÖLÇÜM KATI  ·  AD7193, kristal, analog 3,3 V", 278, 16, 408, 204, (234, 248, 236)))
+P("U5", "Tarti:AD7193", "AD7193", "Package_SO:TSSOP-28_4.4x9.7mm_P0.65mm",
+  {"MCLK1": "XTAL1", "MCLK2": "XTAL2", "SCLK": "AD_SCK", "CS": "AD_CS", "DIN": "AD_DIN", "DOUT/RDY": "AD_DOUT",
+   "DVDD": "+3V3D", "DGND": "GND", "AVDD": "+3V3A", "AGND": "GNDA",
+   "REFIN1+": "+3V3A", "REFIN1-": "GNDA", "BPDSW": "GNDA",
+   "AIN1": "AIN_P", "AIN2": "AIN_N", "P0/REFIN2-": "EXC_EN"}, (337.82, 76.2))
+P("Y1", "Device:Crystal", "4.9152MHz", "Crystal:Crystal_SMD_HC49-SD", {"1": "XTAL1", "2": "XTAL2"}, (297.18, 121.92))
+P("U6", "Regulator_Linear:LP2985-3.3", "LP2985-3.3 (analog)", "Package_TO_SOT_SMD:SOT-23-5",
+  {"VIN": "VSYS", "ON/~{OFF}": "AREG_EN", "GND": "GNDA", "BP": "AREG_BP", "VOUT": "+3V3A"}, (383.54, 121.92))
+P("Q2", "Transistor_FET:AO3401A", "CJ2301 (köprü besleme)", "Package_TO_SOT_SMD:SOT-23",
+  {"G": "EXC_EN", "S": "+3V3A", "D": "EXC_P"}, (342.9, 124.46))
+P("FB1", "Device:FerriteBead_Small", "FB", "Inductor_SMD:L_0603_1608Metric", {"1": "+3V3", "2": "+3V3D"}, (289.56, 147.32))
+P("FB2", "Device:FerriteBead_Small", "FB", "Inductor_SMD:L_0603_1608Metric", {"1": "LC_SP", "2": "LC_SP_F"}, (302.26, 147.32))
+P("FB3", "Device:FerriteBead_Small", "FB", "Inductor_SMD:L_0603_1608Metric", {"1": "LC_SN", "2": "LC_SN_F"}, (314.96, 147.32))
+s = sira(292.1, 167.64, 15.24)
+R("R8", "10k", "LC_SP_F", "AIN_P", s())
+R("R9", "10k", "LC_SN_F", "AIN_N", s())
+C("C10", "100n", "AIN_P", "AIN_N", s())
+C("C11", "22p", "XTAL1", "GNDA", s())
+C("C12", "22p", "XTAL2", "GNDA", s())
+R("R10", "10k", "+3V3", "AD_CS", s())
+R("R11", "10k", "+3V3A", "EXC_EN", s())
+s = sira(292.1, 190.5, 15.24)
+C("C13", "100n", "+3V3D", "GND", s())
+C("C14", "1u", "+3V3D", "GND", s())
+C("C15", "100n", "+3V3A", "GNDA", s())
+C("C16", "1u", "+3V3A", "GNDA", s())
+C("C17", "10n", "AREG_BP", "GNDA", s())
+C("C18", "1u", "VSYS", "GNDA", s())
+R("R12", "0R", "GND", "GNDA", s())
+R("R13", "100k", "AREG_EN", "GND", s())   # acilista analog besleme kapali kalsin
+
+# ===== 4) Konnektorler =====
+kutular.append(("KONNEKTÖRLER  ·  yük hücresi, ekran, dokunmatik", 14, 194, 272, 240, (243, 240, 250)))
+kutular.append(("NOTLAR", 14, 246, 272, 282, (245, 245, 245)))
+P("J3", "Connector_Generic:Conn_01x04", "Yük hücresi (E- S+ S- E+)", PH(4),
+  {"1": "GNDA", "2": "LC_SP", "3": "LC_SN", "4": "EXC_P"}, (33.02, 215.9))
+P("J4", "Connector_Generic:Conn_01x08", "GMT147-01M ekran", PH(8),
+  {"1": "GND", "2": "+3V3", "3": "LCD_SCK", "4": "LCD_MOSI", "5": "LCD_RST", "6": "LCD_DC", "7": "LCD_CS", "8": "LCD_BL"},
+  (88.9, 220.98))
+P("J5", "Connector_Generic:Conn_01x03", "TTP223 sol", PH(3), {"1": "+3V3", "2": "TOUCH1", "3": "GND"}, (139.7, 215.9))
+P("J6", "Connector_Generic:Conn_01x03", "TTP223 sağ", PH(3), {"1": "+3V3", "2": "TOUCH2", "3": "GND"}, (180.34, 215.9))
+
+# guc bayraklari (ERC: bu netleri pasif parcalar suruyor)
+for i, net in enumerate(["VBUS", "VSYS", "GND", "GNDA", "+3V3D"]):
+    P(f"#FLG0{i + 1}", "power:PWR_FLAG", "PWR_FLAG", "", {"1": net}, (215.9 + i * 11.43, 220.98))
+yazilar.append(("Tüm bağlantılar net etiketleriyle yapılmıştır; aynı adı taşıyan etiketler birbirine bağlıdır.", 20, 280, 1.5))
+yazilar.append(("Güç yönetimi (anahtarsız): Açma = TTP223 sol (IO17, ext1 uyandırma). Kapama = uzun basma / zaman aşımı -> derin uyku.", 20, 259, 1.5))
+yazilar.append(("Uykuda: AREG_EN (IO13) = 0 -> LP2985 kapalı (AD7193 + köprü susar; önce AD7193 power-down komutu). XC6220 Iq 8 uA, bölücü 1M/1M ~2 uA.", 20, 264, 1.5))
+yazilar.append(("Şarj durumu: IO14 (VBUS_DET) USB var mı; IO2 (STAT, 10k/20k bölücü) 0 = şarj oluyor, 1 = doldu. Pil: IO1 = VBAT/2.", 20, 274, 1.5))
+yazilar.append(("Hedef uyku tüketimi ~15-20 uA (ESP32-S3 derin uyku ~8 uA + 2x TTP223 düşük güç modu + regülatör + bölücü).", 20, 269, 1.5))
+
+
+# ---------------- yazdir ----------------
+def snap(v):
+    return round(round(v / 0.635) * 0.635, 4)
+
+
+def prop(name, val, x, y, hide=False, size=1.27):
+    p = [ "property", Q(name), Q(val), ["at", round(x, 3), round(y, 3), 0]]
+    if hide:
+        p.append(["hide", "yes"])
+    ef = ["effects", ["font", ["size", size, size]]]
+    if size < 1.2:
+        ef.append(["justify", "left"])
+    p += [["show_name", "no"], ["do_not_autoplace", "no"], ef]
+    return p
+
+
+def ref_val(ref, val, X, Y, xs, ys, gizli):
+    # iki pinli dikey parcalarda (R, C, FB) yazilar saga; digerlerinde ust/alt
+    if len(set(round(x, 2) for x in xs)) == 1 and len(xs) == 2:
+        return [prop("Reference", ref, X + 2.0, Y - 0.9, hide=gizli, size=1.1),
+                prop("Value", val, X + 2.0, Y + 1.6, hide=gizli, size=1.1)]
+    return [prop("Reference", ref, X, min(ys) - 3.2, hide=gizli), prop("Value", val, X, max(ys) + 3.2, hide=gizli)]
+
+
+def etiket(net, x, y, a):
+    la = {0: 180, 180: 0, 90: 270, 270: 90}[a % 360]
+    j = ["justify", "left", "bottom"] if la in (0, 90) else ["justify", "right", "bottom"]
+    return ["label", Q(net), ["at", snap(x), snap(y), la], ["effects", ["font", ["size", 1.27, 1.27]], j], ["uuid", U()]]
+
+
+root_uuid = U()
+govde = []
+hatalar = []
+kullanilan = set()
+for ref, lib_id, val, fp, nets, (X, Y) in parcalar:
+    kullanilan.add(lib_id)
+    ps = pins(lib_id)
+    eslesen = set()
+    for key in nets:
+        hit = [p for p in ps if p["num"] == key or p["name"] == key]
+        if not hit:
+            hatalar.append(f"{ref} ({lib_id}): '{key}' yok. Pinler: " + ", ".join(sorted({p['name'] for p in ps})))
+        eslesen.update(id(p) for p in hit)
+    xs = [X + p["x"] for p in ps]
+    ys = [Y - p["y"] for p in ps]
+    is_flag = lib_id.startswith("power:")
+    inst = ["symbol", ["lib_id", Q(lib_id)], ["at", snap(X), snap(Y), 0], ["unit", 1], ["body_style", 1],
+            ["exclude_from_sim", "no"], ["in_bom", "no" if is_flag else "yes"], ["on_board", "no" if is_flag else "yes"],
+            ["in_pos_files", "yes"], ["dnp", "no"], ["uuid", U()],
+            *ref_val(ref, val, X, Y, xs, ys, is_flag),
+            prop("Footprint", fp, X, Y, hide=True),
+            prop("Datasheet", "", X, Y, hide=True),
+            prop("Description", "", X, Y, hide=True)]
+    for p in {p["num"]: p for p in ps}.values():
+        inst.append(["pin", Q(p["num"]), ["uuid", U()]])
+    inst.append(["instances", ["project", Q(PROJE), ["path", Q("/" + root_uuid), ["reference", Q(ref)], ["unit", 1]]]])
+    govde.append(inst)
+    gor = set()
+    for p in ps:
+        px, py = snap(X + p["x"]), snap(Y - p["y"])
+        if (px, py) in gor:
+            continue
+        gor.add((px, py))
+        net = next((nets[k] for k in nets if k == p["num"] or k == p["name"]), None)
+        if net:
+            govde.append(etiket(net, px, py, p["a"]))
+        elif p["type"] != "no_connect":
+            govde.append(["no_connect", ["at", px, py], ["uuid", U()]])
+
+for baslik, x0, y0, x1, y1, (cr, cg, cb) in kutular:
+    govde.append(["rectangle", ["start", x0, y0], ["end", x1, y1],
+                  ["stroke", ["width", 0.35], ["type", "solid"], ["color", 120, 120, 130, 1]],
+                  ["fill", ["type", "color"], ["color", cr, cg, cb, 0.55]], ["uuid", U()]])
+    govde.append(["text", Q(baslik), ["exclude_from_sim", "no"], ["at", x0 + 3, y0 + 6, 0],
+                  ["effects", ["font", ["size", 2.4, 2.4], ["bold", "yes"], ["color", 40, 40, 60, 1]],
+                   ["justify", "left", "bottom"]], ["uuid", U()]])
+for metin, x, y, boy in yazilar:
+    govde.append(["text", Q(metin), ["exclude_from_sim", "no"], ["at", snap(x), snap(y), 0],
+                  ["effects", ["font", ["size", boy, boy], ["bold", "yes"] if boy > 2 else ["bold", "no"]],
+                   ["justify", "left", "bottom"]], ["uuid", U()]])
+
+if hatalar:
+    print("\n".join(hatalar))
+    sys.exit(1)
+
+doc = ["kicad_sch", ["version", VERSION], ["generator", Q("eeschema")], ["generator_version", Q("10.0")],
+       ["uuid", root_uuid], ["paper", Q("A3")],
+       ["title_block", ["title", Q("Hassas Tartı - Ana Kart")], ["date", Q("2026-11-28")], ["rev", Q("v1")],
+        ["company", Q("")], ["comment", 1, Q("ESP32-S3 + AD7193, 80 x 50 mm")]],
+       ["lib_symbols"] + [LIBSYM[k] for k in sorted(kullanilan)]] + govde + \
+      [["sheet_instances", ["path", Q("/"), ["page", Q("1")]]], ["embedded_fonts", "no"]]
+
+with open(os.path.join(DIR, PROJE + ".kicad_sch"), "w", encoding="utf-8", newline="\n") as f:
+    f.write(ser(doc) + "\n")
+
+pro = os.path.join(DIR, PROJE + ".kicad_pro")
+if not os.path.exists(pro):
+    json.dump({"meta": {"filename": PROJE + ".kicad_pro", "version": 3}, "sheets": [[root_uuid, "Root"]]},
+              open(pro, "w"), indent=2)
+
+# net ozeti (web sayfasi icin)
+ozet = {}
+for ref, lib_id, val, fp, nets, xy in parcalar:
+    if ref.startswith("#"):
+        continue
+    for k, n in nets.items():
+        ozet.setdefault(n, []).append(f"{ref}.{k}")
+json.dump({"parcalar": [dict(ref=r, deger=v, kilif=f.split(":")[-1], lib=l) for r, l, v, f, n, xy in parcalar if not r.startswith("#")],
+           "netler": ozet}, open(os.path.join(DIR, "sema.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+print(f"{len([p for p in parcalar if not p[0].startswith('#')])} parca, {len(ozet)} net -> {PROJE}.kicad_sch")

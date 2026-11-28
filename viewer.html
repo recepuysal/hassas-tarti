@@ -1,0 +1,923 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hassas Tartı · Proje</title>
+<style>
+  :root{
+    --bg:#f3f1ec; --kart:#ffffff; --ink:#1c1d21; --mut:#6c6f78; --line:#e4e1da; --soft:#f7f6f2;
+    --acc:#c8731e; --acc2:#f2a541; --accs:#fbeedd; --ok:#2e9e57; --oks:#e3f4e9; --warn:#b7791f; --warns:#fdf3e1;
+    --g-guc:#fff4e6; --g-isl:#e8f2ff; --g-olc:#eaf8ec; --g-kon:#f3f0fa;
+    --r:14px; --gol:0 1px 2px #0000000d, 0 4px 18px #00000010;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
+  a{color:inherit}
+  h1,h2,h3{letter-spacing:-.015em;margin:0}
+  canvas{display:block}
+
+  /* ---------- ust bar ---------- */
+  #bar{position:fixed;inset:0 0 auto 0;height:60px;display:flex;align-items:center;gap:18px;padding:0 20px;
+       background:#ffffffeb;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:20}
+  #marka{display:flex;align-items:center;gap:10px;text-decoration:none}
+  #logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,#3c3d42,#141518);display:grid;place-items:center;color:var(--acc2);font-weight:800;font-size:15px}
+  #marka b{font-size:15.5px}
+  #marka small{display:block;color:var(--mut);font-size:11.5px;margin-top:-2px}
+  #sekmeler{display:flex;gap:2px;margin-left:8px}
+  #sekmeler a{text-decoration:none;font-weight:600;color:var(--mut);padding:7px 12px;border-radius:9px;font-size:13.5px}
+  #sekmeler a:hover{background:var(--soft);color:var(--ink)}
+  #sekmeler a.on{background:var(--ink);color:#fff}
+  .bosluk{flex:1}
+  #durumChip{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--mut);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 11px;white-space:nowrap}
+  #durumChip i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+  .btn{font:inherit;font-weight:600;font-size:13px;padding:8px 13px;cursor:pointer;border:1px solid #d6d2c9;background:#fff;border-radius:10px;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+  .btn:hover{background:var(--soft)}
+  .btn.ana{background:var(--acc);border-color:var(--acc);color:#fff}
+  .btn.ana:hover{filter:brightness(1.07)}
+  .btn svg{width:15px;height:15px}
+
+  /* ---------- sayfalar ---------- */
+  .sayfa{display:none;position:absolute;inset:60px 0 0 0;overflow:auto}
+  .sayfa.on{display:block}
+  .kap{max-width:1180px;margin:0 auto;padding:28px 24px 60px}
+  .kart{background:var(--kart);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--gol)}
+  .ust-baslik{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:6px 0 18px;flex-wrap:wrap}
+  .ust-baslik h2{font-size:24px}
+  .ust-baslik p{margin:4px 0 0;color:var(--mut)}
+  .etiket{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:#444}
+  .etiket.ok{background:var(--oks);border-color:#bfe3cc;color:#1f6f3d}
+  .etiket.sira{background:var(--accs);border-color:#f0d2ad;color:#8a4b0c}
+  .etiket.bekle{background:#f1f1f3;color:#777}
+
+  /* genel bakis */
+  #hero{display:grid;grid-template-columns:1.35fr 1fr;gap:22px;align-items:stretch}
+  #heroSahne{position:relative;min-height:440px;border-radius:var(--r);overflow:hidden;background:linear-gradient(180deg,#eceae4,#e2dfd7);border:1px solid var(--line)}
+  #heroSahne .rozet{position:absolute;left:14px;top:14px;z-index:2}
+  #heroSahne .alt{position:absolute;left:14px;bottom:12px;right:14px;display:flex;justify-content:space-between;align-items:center;z-index:2;font-size:12px;color:#666}
+  #bilgi{padding:26px 26px 22px;display:flex;flex-direction:column;gap:14px}
+  #bilgi h1{font-size:32px;line-height:1.1}
+  #bilgi .slogan{color:var(--mut);font-size:15px;margin:0}
+  .olcular{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .olcu{background:var(--soft);border:1px solid var(--line);border-radius:11px;padding:10px 12px}
+  .olcu b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+  .olcu span{font-size:12px;color:var(--mut)}
+  .eylem{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+  .bolum{margin-top:34px}
+  .bolum > h3{font-size:18px;margin-bottom:12px}
+  .izgara{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .ozellik{padding:16px 16px 14px}
+  .ozellik .ikon{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--accs);color:var(--acc);margin-bottom:10px}
+  .ozellik .ikon svg{width:19px;height:19px}
+  .ozellik b{display:block;margin-bottom:3px}
+  .ozellik p{margin:0;color:var(--mut);font-size:13px}
+  .katlar{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .kat{border-radius:12px;padding:14px;border:1px solid #0000000f}
+  .kat b{display:block;margin-bottom:4px}
+  .kat p{margin:0;font-size:12.5px;color:#555}
+  .iki{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+  .yol{padding:6px 18px}
+  .adim{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px dashed var(--line)}
+  .adim:last-child{border-bottom:0}
+  .nokta{width:22px;height:22px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:12px;font-weight:700;margin-top:1px}
+  .nokta.ok{background:var(--ok);color:#fff}
+  .nokta.sira{background:var(--acc);color:#fff;box-shadow:0 0 0 4px var(--accs)}
+  .nokta.bekle{background:#e7e5e0;color:#888}
+  .adim b{display:block}
+  .adim span{color:var(--mut);font-size:12.5px}
+  .acik{padding:16px 18px}
+  .acik li{margin:0 0 9px;color:#444}
+  .acik ul{margin:8px 0 0;padding-left:18px}
+
+  /* 3b model */
+  #s-model .alan{position:absolute;inset:0}
+  #modelSahne{position:absolute;inset:0}
+  .yuzen{position:absolute;background:#fffffff2;border:1px solid var(--line);border-radius:12px;box-shadow:var(--gol);z-index:5}
+  #araclar{top:14px;left:14px;width:220px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;max-height:calc(100% - 28px);overflow:auto}
+  #parcaPanel{top:14px;right:14px;width:350px;max-height:calc(100% - 28px);display:flex;flex-direction:column}
+  #parcaPanel .ic{overflow:auto;padding:10px 12px 14px}
+  #parcaPanel header{padding:12px 14px 10px;border-bottom:1px solid var(--line)}
+  h4{margin:6px 0 2px;font-size:11px;text-transform:uppercase;color:#8d8a82;letter-spacing:.06em}
+  label{cursor:pointer;user-select:none;display:flex;align-items:center;gap:7px}
+  input[type=range]{flex:1;min-width:0;accent-color:var(--acc)}
+  input[type=checkbox]{accent-color:var(--acc)}
+  .k{font:inherit;font-size:12.5px;padding:4px 8px;cursor:pointer;border:1px solid #d9d5cc;background:var(--soft);border-radius:7px;color:var(--ink)}
+  .k:hover{background:#ecebe6}
+  .k.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .satir{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+  .x{color:#d33}.y{color:#2a2}.z{color:#36d}
+  .k.on.x,.k.on.y,.k.on.z{color:#fff}
+  #kesitDeger{color:var(--mut);font-size:12px}
+  .grup{margin:8px 0 6px;font-size:11px;text-transform:uppercase;color:#8d8a82;letter-spacing:.06em;display:flex;justify-content:space-between}
+  .parca{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:center;padding:9px 9px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;background:#fff}
+  .parca:hover{border-color:#cfcabe}
+  .parca.gizli{opacity:.45}
+  .renk{width:14px;height:14px;border-radius:4px;border:1px solid #0002;cursor:pointer}
+  .parca .ad{font-weight:600;cursor:pointer}
+  .parca .bilgi{grid-column:2/4;color:var(--mut);font-size:12px}
+  .parca .olc{font-variant-numeric:tabular-nums;color:#444}
+  .ind{display:flex;gap:4px}
+  .ind a{font-size:11px;font-weight:700;text-decoration:none;border:1px solid #d6d2c9;border-radius:6px;padding:2px 7px;background:#fff}
+  .ind a:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+  #etiketKatman{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+  .etk{position:absolute;left:0;top:0;opacity:0;white-space:nowrap;will-change:transform}
+  .etk .kutu{background:#fffffff2;border:1px solid var(--line);border-radius:9px;padding:5px 9px;box-shadow:0 2px 8px #0000001a;font-size:12px;line-height:1.3}
+  .etk .kutu b{display:flex;align-items:center;gap:6px;font-size:12.5px}
+  .etk .kutu i{width:9px;height:9px;border-radius:3px;display:inline-block;border:1px solid #0002}
+  .etk .kutu span{color:var(--mut)}
+  .etk .cizgi{position:absolute;top:50%;height:1px;width:22px;background:#55555599}
+  .etk.sag .cizgi{left:-22px} .etk.sol .cizgi{right:-22px}
+  .etk .nokta2{position:absolute;top:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:var(--acc)}
+  .etk.sag .nokta2{left:-25px} .etk.sol .nokta2{right:-25px}
+  #patlatBtn.on{background:var(--acc);border-color:var(--acc);color:#fff}
+  #ipucu{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);color:#666;font-size:12px;background:#ffffffd9;padding:4px 10px;border-radius:8px;z-index:4;white-space:nowrap}
+
+  /* elektronik */
+  #s-elektronik{display:none;overflow:hidden}
+  #s-elektronik.on{display:flex}
+  #semaKutu{flex:1;position:relative;overflow:hidden;cursor:grab;background:#f5f4ef}
+  #semaKutu.surukle{cursor:grabbing}
+  #semaImg{position:absolute;left:0;top:0;transform-origin:0 0;user-select:none;max-width:none}
+  #semaArac{position:absolute;left:14px;top:14px;display:flex;gap:4px;z-index:2}
+  #semaArac .k{background:#fff}
+  #semaLejant{position:absolute;left:14px;bottom:14px;display:flex;gap:6px;z-index:2;flex-wrap:wrap}
+  #semaLejant span{font-size:12px;font-weight:600;padding:4px 10px;border-radius:8px;border:1px solid #0000001a}
+  #elkPanel{width:410px;background:#fff;border-left:1px solid var(--line);display:flex;flex-direction:column}
+  .sekmeB{display:flex;border-bottom:1px solid var(--line);padding:0 10px}
+  .sekmeB button{flex:1;font:inherit;font-weight:600;background:none;border:0;border-bottom:2px solid transparent;padding:12px 4px;cursor:pointer;color:var(--mut)}
+  .sekmeB button.on{color:var(--ink);border-bottom-color:var(--acc)}
+  .es{display:none;overflow:auto;padding:12px 14px 16px;flex:1}
+  .es.on{display:block}
+  .blok{border:1px solid #0000000f;border-radius:11px;padding:10px 12px;margin-bottom:8px}
+  .blok b{display:block;margin-bottom:3px}
+  .blok .m{color:var(--mut);font-size:12px;margin-top:4px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#8d8a82;font-weight:600;padding:8px 8px;border-bottom:1px solid var(--line)}
+  td{padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+  td .m{color:var(--mut);font-size:12px}
+  code,td.net{font:12px ui-monospace,Consolas,monospace}
+  code{background:var(--soft);padding:1px 5px;border-radius:5px}
+
+  /* malzeme */
+  .filtre{display:flex;gap:6px;flex-wrap:wrap}
+  .filtre button{font:inherit;font-weight:600;font-size:13px;border:1px solid var(--line);background:#fff;padding:6px 12px;border-radius:999px;cursor:pointer;color:#555}
+  .filtre button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  #bomTablo td:first-child{width:34px}
+  #bomTablo tr.alindi td:not(:first-child){color:#9a978f;text-decoration:line-through}
+  .kat-et{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
+  .ozetSatir{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+
+  /* montaj */
+  .zaman{position:relative;padding-left:34px}
+  .zaman:before{content:"";position:absolute;left:13px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .zad{position:relative;margin-bottom:12px;padding:14px 16px}
+  .zad .no{position:absolute;left:-34px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+  .zad b{display:block;margin-bottom:3px}
+  .zad p{margin:0;color:#555;font-size:13.5px}
+  .baski td:first-child{font-weight:600}
+  .uyari{background:var(--warns);border:1px solid #f1dcb2;border-radius:12px;padding:12px 14px;color:#6b4a12}
+
+  /* indir */
+  .indKart{padding:18px;display:flex;flex-direction:column;gap:10px}
+  .indKart h3{font-size:16px}
+  .indKart p{margin:0;color:var(--mut);font-size:13px}
+  .dosya{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;text-decoration:none;background:#fff}
+  .dosya:hover{border-color:var(--acc);background:var(--accs)}
+  .dosya span{font-weight:600;font-size:13px}
+  .dosya small{color:var(--mut);font-variant-numeric:tabular-nums}
+
+  @media (max-width:980px){
+    #hero,.iki{grid-template-columns:1fr} .izgara{grid-template-columns:1fr 1fr} .katlar{grid-template-columns:1fr 1fr}
+    #sekmeler a{padding:7px 8px} #marka small,#durumChip{display:none}
+    #araclar{display:none} #parcaPanel{width:calc(100% - 28px);top:auto;bottom:14px;max-height:45%} #elkPanel{display:none}
+  }
+  @media (max-width:640px){ .izgara,.katlar{grid-template-columns:1fr} #sekmeler{overflow:auto} .btn.ana span{display:none} }
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+ "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<header id="bar">
+  <a id="marka" href="#genel"><div id="logo">T</div><div><b>Hassas Tartı</b><small>açık donanım · v1</small></div></a>
+  <nav id="sekmeler">
+    <a href="#genel" data-s="genel">Genel Bakış</a>
+    <a href="#model" data-s="model">3B Model</a>
+    <a href="#elektronik" data-s="elektronik">Elektronik</a>
+    <a href="#malzeme" data-s="malzeme">Malzeme</a>
+    <a href="#montaj" data-s="montaj">Baskı & Montaj</a>
+    <a href="#indir" data-s="indir">İndir</a>
+  </nav>
+  <div class="bosluk"></div>
+  <span id="durumChip"><i></i><span id="durum">bağlanıyor…</span></span>
+  <a class="btn ana" href="/indir/hepsi.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg><span>Tümünü indir</span></a>
+</header>
+
+<!-- ============ GENEL BAKIS ============ -->
+<main class="sayfa" id="s-genel">
+  <div class="kap">
+    <section id="hero">
+      <div id="heroSahne">
+        <span class="etiket rozet">Canlı 3B model · sürükle, döndür</span>
+        <div class="alt"><span>Ekrandaki arayüz tasarım demosudur</span><a class="btn" href="#model" style="padding:5px 10px">Ayrıntılı incele →</a></div>
+      </div>
+      <div class="kart" id="bilgi">
+        <span class="etiket sira" style="align-self:flex-start">● Tasarım aşamasında · PCB sırada</span>
+        <h1>Hassas Tartı</h1>
+        <p class="slogan">0,1 g çözünürlüklü, dokunmatik kontrollü, şarj edilebilir masaüstü tartı. Mekanik tasarım, şema ve dosyaların tamamı açık.</p>
+        <div class="olcular">
+          <div class="olcu"><b>152 × 130 × 26</b><span>mm · dış ölçü</span></div>
+          <div class="olcu"><b>5 kg / 0,1 g</b><span>kapasite / çözünürlük</span></div>
+          <div class="olcu"><b>2000 mAh</b><span>LiPo · USB-C şarj</span></div>
+          <div class="olcu"><b>~15–20 µA</b><span>uyku tüketimi (hedef)</span></div>
+        </div>
+        <div class="eylem">
+          <a class="btn ana" href="#indir">Dosyaları indir</a>
+          <a class="btn" href="#elektronik">Şemayı gör</a>
+          <a class="btn" href="#malzeme">Malzeme listesi</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="bolum">
+      <h3>Öne çıkanlar</h3>
+      <div class="izgara">
+        <div class="kart ozellik"><div class="ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><b>0,1 g kararlı okuma</b><p>24-bit AD7193, 4,9152 MHz kristal, oransal referans ve giriş filtresi.</p></div>
+        <div class="kart ozellik"><div class="ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="5" width="16" height="12" rx="2"/><path d="M8 21h8"/></svg></div><b>1,47" IPS ekran</b><p>172×320 ST7789, pleksi altında yüzeyle aynı hizada; gramaj, süre ve akış hızı.</p></div>
+        <div class="kart ozellik"><div class="ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 11V6a3 3 0 016 0v5M6 11h12l-1 9H7z"/></svg></div><b>Dokunmatik tuşlar</b><p>2× TTP223 plastiğin arkasında; tuş deliği yok, yüzey tamamen kapalı.</p></div>
+        <div class="kart ozellik"><div class="ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v9"/><path d="M6.5 7a8 8 0 1011 0"/></svg></div><b>Anahtarsız güç</b><p>Dokununca uyanır, kullanılmayınca derin uykuya geçer. Uykuda analog kat tamamen kapanır.</p></div>
+        <div class="kart ozellik"><div class="ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M22 11v2M7 10v4M11 10v4"/></svg></div><b>USB-C şarj</b><p>MCP73831 şarj, yük paylaşımı: şarj olurken kullanılabilir, pil yorulmaz.</p></div>
+        <div class="kart ozellik"><div class="ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.5 6-11 6-11z"/></svg></div><b>Dökülmeye karşı</b><p>Pleksi pencere, damlama oluğu ve silikon ped; gövde ile taban arasında temas yok.</p></div>
+      </div>
+    </section>
+
+    <section class="bolum">
+      <h3>Elektronik katları</h3>
+      <div class="katlar">
+        <div class="kat" style="background:var(--g-guc)"><b>Güç katı</b><p>USB-C, ESD, LiPo şarj, yük paylaşımı, XC6220 3,3 V</p></div>
+        <div class="kat" style="background:var(--g-isl)"><b>İşlemci katı</b><p>ESP32-S3-WROOM-1, yerel USB, RESET/BOOT, LED</p></div>
+        <div class="kat" style="background:var(--g-olc)"><b>Ölçüm katı</b><p>AD7193, kristal, ayrı analog LDO, köprü anahtarı</p></div>
+        <div class="kat" style="background:var(--g-kon)"><b>Konnektörler</b><p>Yük hücresi, ekran, 2× TTP223, LiPo, USB-C kart</p></div>
+      </div>
+    </section>
+
+    <section class="bolum iki">
+      <div class="kart yol">
+        <h3 style="font-size:16px;padding:14px 0 4px">Yol haritası</h3>
+        <div class="adim"><span class="nokta ok">✓</span><div><b>Mekanik tasarım</b><span>Gövde, alt kapak, pil tutucu, USB kelepçe, pleksi, ped cebi</span></div></div>
+        <div class="adim"><span class="nokta ok">✓</span><div><b>Ekran, dokunmatik ve USB yerleşimi</b><span>GMT147-01M üretici çizimine göre, hizalama pimli</span></div></div>
+        <div class="adim"><span class="nokta ok">✓</span><div><b>Şema</b><span>KiCad 10 · ERC temiz · bağlantılar netlistle doğrulandı</span></div></div>
+        <div class="adim"><span class="nokta sira">4</span><div><b>PCB yerleşimi</b><span>80 × 50 mm, 4× M3, AD7193 yük hücresi tarafında</span></div></div>
+        <div class="adim"><span class="nokta bekle">5</span><div><b>Deneme baskısı</b><span>Ekran şeridi kesiti ve tolerans testi</span></div></div>
+        <div class="adim"><span class="nokta bekle">6</span><div><b>Yazılım</b><span>ESP32-S3: tartım, sayaç, akış hızı, uyku yönetimi</span></div></div>
+        <div class="adim"><span class="nokta bekle">7</span><div><b>Kalibrasyon ve test</b><span>Bilinen ağırlıkla kalibrasyon, köşe yük testi</span></div></div>
+      </div>
+      <div class="kart acik">
+        <h3 style="font-size:16px">Açık konular</h3>
+        <ul>
+          <li><b>Yük hücresi delikleri</b> ölçülmedi; M4, uçlardan 5 ve 20 mm varsayıldı.</li>
+          <li><b>USB-C kartında 5,1 kΩ CC dirençleri yok</b>; C-C kabloyla şarj olmaz. Dirençli kart önerilir.</li>
+          <li><b>Deneme baskısı</b> yapılmadı; ekran, TTP223 ve USB cepleri gerçek parçalarla denenmeli.</li>
+          <li><b>TTP223</b> düşük güç modunda kullanılmalı.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- ============ 3B MODEL ============ -->
+<main class="sayfa" id="s-model">
+  <div class="alan">
+    <div id="modelSahne"></div>
+    <div id="araclar" class="yuzen">
+      <h4>Görünüm</h4>
+      <div class="satir"><button class="k" data-v="iso">İzometrik</button><button class="k" data-v="ust">Üst</button><button class="k" data-v="alt">Alt</button></div>
+      <div class="satir"><button class="k x" data-v="+x">+X</button><button class="k x" data-v="-x">−X</button><button class="k y" data-v="+y">+Y</button><button class="k y" data-v="-y">−Y</button></div>
+      <div class="satir"><button class="k" id="ortho">Ortografik</button><button class="k" id="sigdir">Sığdır (F)</button></div>
+      <label><input id="kenar" type="checkbox" checked> Kenar çizgileri</label>
+      <label><input id="tel" type="checkbox"> Tel kafes</label>
+      <label><input id="izgara" type="checkbox"> Izgara</label>
+      <label><input id="eksen" type="checkbox" checked> Eksen göstergesi</label>
+      <label><input id="ekranAcik" type="checkbox" checked> Ekran demosu</label>
+      <h4>İnceleme</h4>
+      <label>Gövde saydam <input id="saydam" type="range" min="0" max="90" value="0"></label>
+      <button class="k" id="patlatBtn" style="padding:6px 8px;font-weight:600">Patlatma görünümü · parçaları tanıt</button>
+      <label>Kapağı indir <input id="patlat" type="range" min="0" max="60" value="0"></label>
+      <h4>Kesit</h4>
+      <div class="satir"><button class="k on" data-k="yok">Kapalı</button><button class="k x" data-k="x">X</button><button class="k y" data-k="y">Y</button><button class="k z" data-k="z">Z</button><button class="k" id="ters">Ters</button></div>
+      <label>Konum <input id="kesit" type="range" min="0" max="1000" value="500"></label>
+      <div id="kesitDeger"></div>
+    </div>
+    <div id="parcaPanel" class="yuzen">
+      <header><b>Parçalar</b><div style="color:var(--mut);font-size:12px">Renk kutusu: göster/gizle · Ad: odaklan</div></header>
+      <div class="ic">
+        <div class="grup"><span>Basılacak</span><span id="basSayisi"></span></div>
+        <div id="liste-bas"></div>
+        <div class="grup"><span>Referans (basılmaz)</span></div>
+        <div id="liste-ref"></div>
+      </div>
+    </div>
+    <div id="ipucu">Sol tık: döndür · Sağ tık: kaydır · Tekerlek: yakınlaş · Çift tık: merkez · 1–7 görünümler</div>
+  </div>
+</main>
+
+<!-- ============ ELEKTRONIK ============ -->
+<main class="sayfa" id="s-elektronik">
+  <div id="semaKutu">
+    <div id="semaArac"><button class="k" id="semaSigdir">Sığdır</button><button class="k" id="semaArti">+</button><button class="k" id="semaEksi">−</button><a class="k" href="elektronik/tarti_sema.pdf" target="_blank" style="text-decoration:none">PDF</a></div>
+    <div id="semaLejant">
+      <span style="background:var(--g-guc)">Güç</span><span style="background:var(--g-isl)">İşlemci</span><span style="background:var(--g-olc)">Ölçüm</span><span style="background:var(--g-kon)">Konnektörler</span>
+    </div>
+    <img id="semaImg" alt="Şema" draggable="false">
+  </div>
+  <aside id="elkPanel">
+    <nav class="sekmeB" id="elkSekmeler">
+      <button data-e="genel" class="on">Katlar</button><button data-e="bom">Malzeme</button><button data-e="pin">Pinler</button>
+    </nav>
+    <section class="es on" id="e-genel">
+      <div class="satir" style="margin-bottom:12px;gap:6px">
+        <span class="etiket ok">ERC temiz</span><span class="etiket ok" id="elkDogru">bağlantılar doğrulandı</span><span class="etiket" id="elkOzet"></span>
+      </div>
+      <div class="blok" style="background:var(--g-guc)"><b>Güç katı</b>USB-C kart → USBLC6 ESD → MCP73831 şarj (455 mA). Yük paylaşımı: USB varken B5819W ile VSYS, yokken CJ2301 ile pilden. XC6220B331 (1 A, Iq 8 µA) ESP32 için. Pil gerilimi 1M/1M bölücüyle IO1'den. Şarj durumu: USB algılama IO14 (100k/100k), MCP73831 STAT → 10k/20k bölücü → IO2 (0 = şarj oluyor, 1 = doldu).<div class="m">VBUS · VBAT · VSYS · +3V3 · VBUS_DET · CHG_STAT</div></div>
+      <div class="blok" style="background:var(--g-guc)"><b>Güç yönetimi (anahtarsız)</b>Açma: sol TTP223 (IO17, ext1). Kapama: uzun basma / zaman aşımı → derin uyku. Uykuda IO13 = 0 ile LP2985 kapanır; AD7193 ve köprü tamamen susar. Hedef ~15–20 µA.<div class="m">AREG_EN · TOUCH1</div></div>
+      <div class="blok" style="background:var(--g-isl)"><b>İşlemci katı · ESP32-S3-WROOM-1</b>Yerel USB (IO19/20), RESET + BOOT, durum LED'i. Ekran SPI IO7–IO12, AD7193 ayrı SPI IO4/5/6/15, dokunmatik IO17/IO18.<div class="m">+3V3 · GND</div></div>
+      <div class="blok" style="background:var(--g-olc)"><b>Ölçüm katı · AD7193</b>4,9152 MHz kristal (2×22 pF), ayrı analog LP2985-3.3, oransal referans REFIN1±. Girişte FB + 10k + 100n. Köprü beslemesi CJ2301 ile P0'dan anahtarlanır. GND–GNDA tek noktada 0R.<div class="m">+3V3A · +3V3D · GNDA</div></div>
+      <div class="blok" style="background:var(--g-kon)"><b>Konnektörler · JST-PH 2 mm</b>Yük hücresi 4 pin (E− S+ S− E+), ekran 8 pin, 2× TTP223 3 pin, LiPo 2 pin, USB-C kart 4 pin.</div>
+      <div class="satir" style="gap:6px;margin-top:10px">
+        <a class="btn ana" href="/indir/elektronik.zip">KiCad projesi</a><a class="btn" href="elektronik/tarti_sema.pdf" download="tarti_sema.pdf">PDF</a><a class="btn" href="elektronik/tarti.kicad_sch" download>.kicad_sch</a>
+      </div>
+    </section>
+    <section class="es" id="e-bom"><table id="elkBom"></table></section>
+    <section class="es" id="e-pin">
+      <div class="grup"><span>ESP32-S3 (U4)</span></div><table id="pinEsp"></table>
+      <div class="grup" style="margin-top:14px"><span>AD7193 (U5)</span></div><table id="pinAd"></table>
+    </section>
+  </aside>
+</main>
+
+<!-- ============ MALZEME ============ -->
+<main class="sayfa" id="s-malzeme">
+  <div class="kap">
+    <div class="ust-baslik">
+      <div><h2>Malzeme listesi</h2><p>Mekanik ve elektronik parçalar tek listede. İşaretlediklerin bu tarayıcıda hatırlanır.</p></div>
+      <div class="filtre" id="bomFiltre">
+        <button data-f="hepsi" class="on">Hepsi</button><button data-f="elektronik">Elektronik</button><button data-f="mekanik">Mekanik & modüller</button><button data-f="al">Alınacak</button>
+      </div>
+    </div>
+    <div class="ozetSatir" id="bomOzet"></div>
+    <div class="kart" style="padding:4px 6px"><table id="bomTablo"></table></div>
+  </div>
+</main>
+
+<!-- ============ BASKI & MONTAJ ============ -->
+<main class="sayfa" id="s-montaj">
+  <div class="kap">
+    <div class="ust-baslik"><div><h2>Baskı ve montaj</h2><p>Parçaları basmadan önce ekran şeridinden küçük bir deneme parçası basman önerilir.</p></div></div>
+    <div class="iki">
+      <div>
+        <div class="zaman">
+          <div class="kart zad"><span class="no">1</span><b>Sıcak gömme somunları bas</b><p>Gövdedeki 10 deliğe M3 sıcak gömme somun (Ø4,2): yük hücresi 2, pil 2, USB 2, PCB 4.</p></div>
+          <div class="kart zad"><span class="no">2</span><b>Ekranı ve dokunmatikleri yerleştir</b><p>Ekranı iki hizalama pimine oturt; TTP223'leri düz yüzü plastiğe bakacak şekilde ceplerine koy, arkadan bir damla sıcak silikon.</p></div>
+          <div class="kart zad"><span class="no">3</span><b>Pleksi ve ped</b><p>Pleksiyi kenarından ince VHB bantla cebe yapıştır; silikon pedi tartma yüzeyindeki cebe yerleştir.</p></div>
+          <div class="kart zad"><span class="no">4</span><b>Ana PCB</b><p>Kartı bileşen yüzü tavana bakacak şekilde 4× M3×6 ile boslara vidala.</p></div>
+          <div class="kart zad"><span class="no">5</span><b>Pil ve USB-C kart</b><p>Pili 1 mm EVA ile tutucuya koy, 2× M3; USB-C kartını rafa yasla, kelepçeyle 2× M3.</p></div>
+          <div class="kart zad"><span class="no">6</span><b>Yük hücresi ve alt kapak</b><p>Hücreyi gövde takozuna M3×8 ile, sonra alt kapağı hücrenin diğer ucuna 2× M4 havşa ile bağla.</p></div>
+          <div class="kart zad"><span class="no">7</span><b>Ayaklar ve test</b><p>Lastik ayakları yapıştır. Gövde ile kapağın hiçbir yerde temas etmediğini kontrol et, darayı al, bilinen ağırlıkla kalibre et.</p></div>
+        </div>
+      </div>
+      <div>
+        <div class="kart" style="padding:14px 16px;margin-bottom:14px">
+          <h3 style="font-size:16px;margin-bottom:8px">Baskı ayarları</h3>
+          <table class="baski">
+            <tr><td>Malzeme</td><td>PETG (önerilen) ya da PLA</td></tr>
+            <tr><td>Katman</td><td>0,2 mm · ekran dudağı 0,7 mm</td></tr>
+            <tr><td>Duvar / dolgu</td><td>3–4 duvar · %20–25 gyroid</td></tr>
+            <tr><td>Üst gövde</td><td>Üst yüzü tablada (ters), destek yok</td></tr>
+            <tr><td>Alt kapak</td><td>Yazı tabla tarafında, destek yok</td></tr>
+            <tr><td>Tutucu, kelepçe</td><td>Düz, destek yok</td></tr>
+          </table>
+        </div>
+        <div class="uyari"><b>Önemli:</b> Gövde ile alt kapak yalnızca yük hücresi üzerinden bağlı. Hiçbir yerde birbirine değmemeli; değerse tartı yanlış ölçer.</div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ============ INDIR ============ -->
+<main class="sayfa" id="s-indir">
+  <div class="kap">
+    <div class="ust-baslik"><div><h2>İndir</h2><p>Model değiştikçe dosyalar kendiliğinden güncellenir.</p></div><a class="btn ana" href="/indir/hepsi.zip">Tümü (.zip)</a></div>
+    <div class="izgara" id="indirIzgara"></div>
+  </div>
+</main>
+
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {STLLoader} from 'three/addons/loaders/STLLoader.js';
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
+// ================= veri =================
+const PARCALAR = [
+  {ad:'ust_govde',   isim:'Üst gövde',   renk:0x3c3d42, bas:true,  bilgi:'Tek parça kasa, ekran şeridi +2 mm'},
+  {ad:'alt_kapak',   isim:'Alt kapak',   renk:0xb8bcc4, bas:true,  bilgi:'Sabit taban, lastik ayaklar, yazı'},
+  {ad:'pil_tutucu',  isim:'Pil tutucu',  renk:0xe8e8ec, bas:true,  bilgi:'Pili tavana sıkıştırır, 2× M3'},
+  {ad:'usb_kelepce', isim:'USB kelepçe', renk:0xd9dbe0, bas:true,  bilgi:'USB-C kartını rafa bastırır, 2× M3'},
+  {ad:'pleksi',      isim:'Pleksi',      renk:0xd8ecff, bas:false, saydam:true, bilgi:'24 × 39 × 1 mm, R3 · lazer kesim'},
+  {ad:'yuk_hucresi', isim:'Yük hücresi', renk:0xd09a3a, bas:false, bilgi:'5 kg tek nokta, 80 × 12,7 × 12,7'},
+  {ad:'pil',         isim:'Pil',         renk:0x4a80d9, bas:false, bilgi:'PX505060 · 3,7 V 2000 mAh'},
+  {ad:'pcb_alani',   isim:'Ana PCB',     renk:0x2fae4e, bas:false, bilgi:'80 × 50 mm, R3, 4× M3'},
+  {ad:'usb_kart',    isim:'USB-C kart',  renk:0x2a4db3, bas:false, bilgi:'12 × 15 mm, V D− D+ G'},
+  {ad:'ekran_cam',   isim:'Ekran',       renk:0x0b0b0d, bas:false, bilgi:'GMT147-01M · 172×320 ST7789'},
+  {ad:'ekran_kart',  isim:'Ekran kartı', renk:0x1d4fa6, bas:false, bilgi:'20,96 × 44 × 1,2 mm, 8 pin'},
+];
+const MEKANIK = [
+  ['Yük hücresi 5 kg', '80 × 12,7 × 12,7 mm · motorobit', 1, 'Modül'],
+  ['GMT147-01M ekran', '1,47" ST7789 172×320', 1, 'Modül'],
+  ['TTP223 dokunmatik modül', '15 × 11 mm', 2, 'Modül'],
+  ['LiPo PX505060', '3,7 V 2000 mAh', 1, 'Modül'],
+  ['USB-C 4P DIP kart', '12 × 15 mm · 5,1 kΩ CC dirençli tercih et', 1, 'Modül'],
+  ['M3 sıcak gömme somun', 'Ø4,2 delik · hücre 2, pil 2, USB 2, PCB 4', 10, 'Bağlantı'],
+  ['M3 × 6 vida', 'pil tutucu, USB kelepçe, PCB', 8, 'Bağlantı'],
+  ['M3 × 8 vida', 'yük hücresi → gövde takozu', 2, 'Bağlantı'],
+  ['M4 × 8 havşa başlı vida', 'alt kapak → yük hücresi', 2, 'Bağlantı'],
+  ['Pleksi (şeffaf akrilik)', '24 × 39 × 1 mm, R3', 1, 'Malzeme'],
+  ['Silikon ped', '136 × 122 × 0,5 mm, R6', 1, 'Malzeme'],
+  ['Lastik ayak', 'Ø10 × 1 mm', 4, 'Malzeme'],
+  ['EVA / sünger', '1 mm, pil altı', 1, 'Malzeme'],
+  ['Filament', 'PETG ya da PLA · yaklaşık 180 g', 1, 'Malzeme'],
+];
+// is yerindeki AmplifierBoard'dan elde olan parcalar
+const ELDE = [/AD7193/i, /4\.9152/, /^22p$/, /LP2985/, /CJ2301/, /^FB$/, /^10k$/, /^100n$/, /^1u$/, /^0R$/i];
+const KATRENK = {Güç:'var(--g-guc)', İşlemci:'var(--g-isl)', Ölçüm:'var(--g-olc)', Konnektör:'var(--g-kon)', Modül:'#fde7e4', Bağlantı:'#eceae4', Malzeme:'#e6f1f4'};
+
+// ================= 3B sahne =================
+const sahneKutu = document.createElement('div');
+sahneKutu.style.cssText = 'position:absolute;inset:0';
+const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.localClippingEnabled = true;
+renderer.autoClear = false;
+sahneKutu.append(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8a96, 1.5));
+const dl = new THREE.DirectionalLight(0xffffff, 1.7); dl.position.set(150,-100,300); scene.add(dl);
+const dl2 = new THREE.DirectionalLight(0xffffff, 0.6); dl2.position.set(-100,200,-150); scene.add(dl2);
+const MERKEZ = new THREE.Vector3(76,65,13);
+const grid = new THREE.GridHelper(400, 40, 0xbbbbbb, 0xd5d5d5);
+grid.rotation.x = Math.PI/2; grid.position.set(76,65,-0.05); grid.visible = false; scene.add(grid);
+
+const pCam = new THREE.PerspectiveCamera(35, 1, 1, 5000);
+const oCam = new THREE.OrthographicCamera(-1,1,1,-1,-5000,5000);
+for (const c of [pCam,oCam]) c.up.set(0,0,1);
+let cam = pCam;
+const ctl = new OrbitControls(cam, renderer.domElement);
+ctl.enableDamping = true; ctl.dampingFactor = .12;
+ctl.target.copy(MERKEZ);
+let otoDon = true;
+ctl.addEventListener('start', () => { otoDon = false; });
+
+let GW = 1, GH = 1;
+function boyut(){
+  GW = sahneKutu.clientWidth || 1; GH = sahneKutu.clientHeight || 1;
+  renderer.setSize(GW, GH);
+  const a = GW/GH; pCam.aspect = a; pCam.updateProjectionMatrix();
+  const h = 120; oCam.left=-h*a; oCam.right=h*a; oCam.top=h; oCam.bottom=-h; oCam.updateProjectionMatrix();
+}
+addEventListener('resize', () => { boyut(); if ($('#s-elektronik').classList.contains('on')) sSigdir(); });
+
+function kameraDegis(ortho){
+  const yeni = ortho ? oCam : pCam;
+  yeni.position.copy(cam.position); yeni.quaternion.copy(cam.quaternion);
+  if (ortho) { const d = cam.position.distanceTo(ctl.target); oCam.zoom = 120 / (d*Math.tan(THREE.MathUtils.degToRad(17.5))); oCam.updateProjectionMatrix(); }
+  cam = yeni; ctl.object = cam; ctl.update();
+  $('#ortho').classList.toggle('on', ortho);
+}
+$('#ortho').onclick = () => kameraDegis(cam !== oCam);
+
+const YON = {patlat:[-1,-0.95,0.42], vitrin:[-1,-0.85,0.95], iso:[-1,-0.65,0.75], ust:[0,-0.0001,1], alt:[0,0.0001,-1], '+x':[1,0,0], '-x':[-1,0,0], '+y':[0,1,0], '-y':[0,-1,0]};
+function bak(v, mesafe=330){
+  const d = new THREE.Vector3(...YON[v]).normalize().multiplyScalar(mesafe);
+  ctl.target.copy(MERKEZ); cam.position.copy(MERKEZ).add(d);
+  if (cam === oCam) { oCam.zoom = 1; oCam.updateProjectionMatrix(); }
+  ctl.update();
+}
+$$('[data-v]').forEach(b => b.onclick = () => { otoDon = false; bak(b.dataset.v); });
+$('#sigdir').onclick = () => bak('iso');
+const tuslar = {'1':'iso','2':'ust','3':'alt','4':'+x','5':'-x','6':'+y','7':'-y'};
+addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT' || !$('#s-model').classList.contains('on')) return;
+  if (tuslar[e.key]) { otoDon = false; bak(tuslar[e.key]); }
+  if (e.key === 'f' || e.key === 'F') bak('iso');
+});
+
+// kesit
+const plane = new THREE.Plane(new THREE.Vector3(-1,0,0), 76);
+const SINIR = {x:[0,152], y:[0,130], z:[0,26]};
+let kesitEksen = 'yok', ters = false;
+function kesitGuncelle(){
+  $$('[data-k]').forEach(b => b.classList.toggle('on', b.dataset.k === kesitEksen));
+  $('#ters').classList.toggle('on', ters);
+  if (kesitEksen === 'yok') { $('#kesitDeger').textContent = ''; malzemeleriGuncelle(); return; }
+  const [a,b] = SINIR[kesitEksen];
+  const v = a + (b-a) * $('#kesit').value/1000;
+  const n = {x:[1,0,0], y:[0,1,0], z:[0,0,1]}[kesitEksen];
+  const s = ters ? 1 : -1;
+  plane.normal.set(n[0]*s, n[1]*s, n[2]*s); plane.constant = -s*v;
+  $('#kesitDeger').textContent = `${kesitEksen.toUpperCase()} = ${v.toFixed(1)} mm`;
+  malzemeleriGuncelle();
+}
+$$('[data-k]').forEach(b => b.onclick = () => { kesitEksen = b.dataset.k; kesitGuncelle(); });
+$('#ters').onclick = () => { ters = !ters; kesitGuncelle(); };
+$('#kesit').addEventListener('input', kesitGuncelle);
+
+// parca listesi
+const gorunur = Object.fromEntries(PARCALAR.map(p => [p.ad, true]));
+const hex = n => '#' + n.toString(16).padStart(6,'0');
+const kb = n => n > 1048576 ? (n/1048576).toFixed(1)+' MB' : Math.max(1, Math.round(n/1024))+' KB';
+for (const [kap, bas] of [['#liste-bas', true], ['#liste-ref', false]]){
+  $(kap).innerHTML = PARCALAR.filter(p => p.bas === bas).map(p => `
+    <div class="parca" data-ad="${p.ad}">
+      <span class="renk" style="background:${hex(p.renk)}" title="Göster / gizle"></span>
+      <span class="ad" title="Odaklan">${p.isim}</span>
+      <span class="ind"><a href="${p.ad}.stl" download="tarti_${p.ad}.stl">STL</a><a href="${p.ad}.step" download="tarti_${p.ad}.step">STEP</a></span>
+      <span class="bilgi">${p.bilgi} · <span class="olc" id="olcu-${p.ad}">—</span></span>
+    </div>`).join('');
+}
+$('#basSayisi').textContent = PARCALAR.filter(p => p.bas).length + ' parça';
+$$('.parca .renk').forEach(e => e.onclick = () => { const ad = e.closest('.parca').dataset.ad; gorunur[ad] = !gorunur[ad]; uygula(); });
+$$('.parca .ad').forEach(e => e.onclick = () => odaklan(e.closest('.parca').dataset.ad));
+
+const parca = {};
+function odaklan(ad){
+  const m = parca[ad]; if (!m) return;
+  gorunur[ad] = true; uygula(); otoDon = false;
+  const kutu = new THREE.Box3().setFromObject(m), c = kutu.getCenter(new THREE.Vector3());
+  const r = kutu.getSize(new THREE.Vector3()).length();
+  const yon = cam.position.clone().sub(ctl.target).normalize();
+  ctl.target.copy(c); cam.position.copy(c).add(yon.multiplyScalar(Math.max(60, r*2.2)));
+  if (cam === oCam) { oCam.zoom = 120 / Math.max(30, r*1.1); oCam.updateProjectionMatrix(); }
+  ctl.update();
+  if (m.material.emissive) { m.material.emissive.setHex(0x553300); setTimeout(() => m.material.emissive.setHex(0x000000), 700); }
+}
+
+const loader = new STLLoader();
+function yukle(){
+  for (const p of PARCALAR){
+    loader.load(`${p.ad}.stl?t=${Date.now()}`, g => {
+      g.computeVertexNormals(); g.computeBoundingBox();
+      const s = g.boundingBox.getSize(new THREE.Vector3());
+      const o = $(`#olcu-${p.ad}`); if (o) o.textContent = `${s.x.toFixed(1)} × ${s.y.toFixed(1)} × ${s.z.toFixed(1)} mm`;
+      let m = parca[p.ad];
+      if (!m) {
+        m = new THREE.Mesh(g, p.saydam
+          ? new THREE.MeshPhysicalMaterial({color:p.renk, metalness:0, roughness:.04, clearcoat:1, clearcoatRoughness:.03, side:THREE.DoubleSide})
+          : new THREE.MeshStandardMaterial({color:p.renk, metalness:.1, roughness:.6, side:THREE.DoubleSide}));
+        m.userData.saydam = !!p.saydam; if (p.saydam) m.renderOrder = 2;
+        m.userData.cizgi = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({color:0x111111, transparent:true, opacity:.45}));
+        m.add(m.userData.cizgi); parca[p.ad] = m; scene.add(m);
+      } else { m.geometry.dispose(); m.geometry = g; }
+      m.userData.cizgi.geometry.dispose();
+      m.userData.cizgi.geometry = new THREE.EdgesGeometry(g, 25);
+      uygula();
+    });
+  }
+}
+function malzemeleriGuncelle(){
+  const kp = kesitEksen === 'yok' ? [] : [plane];
+  const saydam = $('#saydam').value/100;
+  for (const [ad,m] of Object.entries(parca)){
+    const op = m.userData.saydam ? .18 : ad === 'ust_govde' ? 1 - saydam : 1;
+    m.material.clippingPlanes = kp; m.material.wireframe = $('#tel').checked;
+    m.material.transparent = op < 1; m.material.opacity = op; m.material.depthWrite = op >= 1;
+    m.material.needsUpdate = true;
+    m.userData.cizgi.material.clippingPlanes = kp;
+    m.userData.cizgi.visible = $('#kenar').checked;
+  }
+}
+function uygula(){
+  for (const [ad,m] of Object.entries(parca)) m.visible = gorunur[ad];
+  $$('.parca').forEach(e => e.classList.toggle('gizli', !gorunur[e.dataset.ad]));
+  grid.visible = $('#izgara').checked;
+  malzemeleriGuncelle();
+}
+$$('#araclar input[type=checkbox], #saydam, #patlat').forEach(i => i.addEventListener('input', uygula));
+
+const ray = new THREE.Raycaster();
+renderer.domElement.addEventListener('dblclick', e => {
+  const r = renderer.domElement.getBoundingClientRect();
+  ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1, -((e.clientY-r.top)/r.height)*2+1), cam);
+  const hit = ray.intersectObjects(Object.values(parca).filter(m => m.visible), false)
+    .find(h => kesitEksen === 'yok' || plane.distanceToPoint(h.point) >= 0);
+  if (hit) { const d = hit.point.clone().sub(ctl.target); ctl.target.add(d); cam.position.add(d); ctl.update(); otoDon = false; }
+});
+
+// eksen gostergesi
+const gScene = new THREE.Scene();
+const gCam = new THREE.OrthographicCamera(-1.6,1.6,1.6,-1.6,0.1,10); gCam.up.set(0,0,1);
+function etiketSprite(t, c){
+  const cv = document.createElement('canvas'); cv.width = cv.height = 64;
+  const x = cv.getContext('2d'); x.fillStyle = c; x.font = 'bold 44px system-ui'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(t,32,34);
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv), depthTest:false})); s.scale.set(.5,.5,1); return s;
+}
+for (const [v,c,t] of [[[1,0,0],'#d33','X'],[[0,1,0],'#2a2','Y'],[[0,0,1],'#36d','Z']]){
+  const d = new THREE.Vector3(...v);
+  gScene.add(new THREE.ArrowHelper(d, new THREE.Vector3(), 1, c, .25, .14));
+  const s = etiketSprite(t,c); s.position.copy(d.clone().multiplyScalar(1.3)); gScene.add(s);
+}
+
+// ekran demosu
+const ekCv = document.createElement('canvas'); ekCv.width = 640; ekCv.height = 344;
+const ekTex = new THREE.CanvasTexture(ekCv); ekTex.colorSpace = THREE.SRGBColorSpace; ekTex.anisotropy = 8;
+const ekMesh = new THREE.Mesh(new THREE.PlaneGeometry(1,1), new THREE.MeshBasicMaterial({map:ekTex, toneMapped:false}));
+ekMesh.rotation.z = -Math.PI/2; scene.add(ekMesh);
+let ekBaseZ = 0;
+function sahneYukle(){ fetch('sahne.json?t='+Date.now()).then(r => r.json()).then(s => {
+  const e = s.ekran; ekMesh.scale.set(e.gy, e.gx, 1); ekBaseZ = e.z + 0.02; ekMesh.position.set(e.x, e.y, ekBaseZ);
+}).catch(() => {}); }
+const t0 = performance.now();
+function ekranCiz(){
+  const c = ekCv.getContext('2d'), W = ekCv.width;
+  const sn = ((performance.now() - t0) / 1000) % 45;
+  const g = sn < 3 ? 0 : Math.min(250, (sn - 3) * 7.5 * (1 - (sn - 3) / 120));
+  const akis = sn < 3 ? 0 : 7.5 * (1 - 2 * (sn - 3) / 120);
+  c.fillStyle = '#050608'; c.fillRect(0, 0, W, ekCv.height);
+  c.fillStyle = '#8a8f98'; c.font = '600 30px system-ui'; c.textBaseline = 'top'; c.fillText('TARTIM', 28, 22);
+  c.textAlign = 'right'; c.fillStyle = '#f2a541';
+  const dk = Math.floor(Math.max(0, sn - 3) / 60), s = Math.floor(Math.max(0, sn - 3) % 60);
+  // pil / sarj gostergesi sag ust kosede: her 45 sn'lik turda sirayla pil % -> sarj oluyor -> doldu
+  const tur = Math.floor((performance.now() - t0) / 45000) % 3;
+  const bx = W - 18 - 58, by = 20;
+  let yuzde = 82, renk = '#3ecf8e', yazi = '%82';
+  if (tur === 1) { yuzde = 40 + ((performance.now() / 25) % 60); renk = '#f2a541'; yazi = 'şarj'; }
+  if (tur === 2) { yuzde = 100; renk = '#3ecf8e'; yazi = 'doldu'; }
+  c.save();
+  c.lineWidth = 3; c.strokeStyle = '#8a8f98';
+  c.beginPath(); c.roundRect(bx, by, 52, 26, 6); c.stroke();
+  c.fillStyle = '#8a8f98'; c.fillRect(bx + 54, by + 8, 4, 10);
+  c.fillStyle = renk; c.beginPath(); c.roundRect(bx + 4, by + 4, 44 * yuzde / 100, 18, 3); c.fill();
+  if (tur === 1) {   // simsek
+    c.fillStyle = '#fff'; c.beginPath();
+    c.moveTo(bx + 29, by + 2); c.lineTo(bx + 19, by + 15); c.lineTo(bx + 26, by + 15);
+    c.lineTo(bx + 23, by + 24); c.lineTo(bx + 34, by + 11); c.lineTo(bx + 27, by + 11); c.closePath(); c.fill();
+  }
+  if (tur === 2) {   // onay isareti
+    c.strokeStyle = '#fff'; c.lineWidth = 3.5; c.beginPath();
+    c.moveTo(bx + 17, by + 13); c.lineTo(bx + 23, by + 19); c.lineTo(bx + 35, by + 7); c.stroke();
+  }
+  c.fillStyle = tur === 0 ? '#c9ccd2' : renk; c.font = '600 26px system-ui'; c.textAlign = 'right'; c.textBaseline = 'middle';
+  c.fillText(yazi, bx - 12, by + 14);
+  const yaziG = c.measureText(yazi).width;
+  c.restore();
+  // sure sayaci pil gostergesinin solunda
+  c.textBaseline = 'top'; c.textAlign = 'right'; c.fillStyle = '#f2a541'; c.font = '600 30px system-ui';
+  c.fillText(`${dk}:${String(s).padStart(2, '0')}`, bx - 12 - yaziG - 26, 22);
+  c.textAlign = 'left'; c.fillStyle = '#fff'; c.font = '700 150px system-ui'; c.textBaseline = 'alphabetic';
+  const txt = g.toFixed(1); c.fillText(txt, 28, 228);
+  const tw = c.measureText(txt).width; c.font = '600 54px system-ui'; c.fillStyle = '#c9ccd2'; c.fillText('g', 40 + tw, 228);
+  c.fillStyle = '#1b1e24'; c.fillRect(28, 262, W - 56, 14);
+  c.fillStyle = '#f2a541'; c.fillRect(28, 262, (W - 56) * Math.min(1, g / 250), 14);
+  c.font = '500 30px system-ui'; c.fillStyle = '#8a8f98'; c.textBaseline = 'top';
+  c.fillText(`${akis.toFixed(1)} g/s`, 28, 292); c.textAlign = 'right'; c.fillText('hedef 250 g', W - 28, 292); c.textAlign = 'left';
+  ekTex.needsUpdate = true;
+}
+setInterval(() => { ekMesh.visible = $('#ekranAcik').checked && gorunur.ekran_cam; if (ekMesh.visible && sahneKutu.offsetParent) ekranCiz(); }, 100);
+
+// ---- patlatma gorunumu (istege bagli) ----
+const PATLAT = {alt_kapak:-45, yuk_hucresi:-18, usb_kelepce:6, pil_tutucu:4, pil:18, usb_kart:20, pcb_alani:30,
+                ust_govde:78, ekran_kart:100, ekran_cam:112, pleksi:126};
+let pT = 0, pHedef = 0;
+const SIRA = Object.keys(PATLAT).sort((a, b) => PATLAT[b] - PATLAT[a]);   // ustten alta; etiketler sirayla saga/sola
+const etiketKatman = document.createElement('div'); etiketKatman.id = 'etiketKatman'; sahneKutu.append(etiketKatman);
+const etiketler = {};
+for (const p of PARCALAR) {
+  const e = document.createElement('div'); e.className = 'etk';
+  e.innerHTML = `<span class="cizgi"></span><span class="nokta2"></span><div class="kutu"><b><i style="background:${hex(p.renk)}"></i>${p.isim}</b><span>${p.bilgi}</span></div>`;
+  etiketKatman.append(e); etiketler[p.ad] = e;
+}
+$('#patlatBtn').onclick = () => {
+  pHedef = pHedef ? 0 : 1;
+  $('#patlatBtn').classList.toggle('on', !!pHedef);
+  otoDon = false; if (cam === oCam) kameraDegis(false);
+  bak(pHedef ? 'patlat' : 'iso', pHedef ? 470 : 330);
+  if (pHedef) { ctl.target.z += 40; cam.position.z += 40; ctl.update(); }
+};
+const yumusak = x => x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2;
+const _v = new THREE.Vector3();
+function patlatUygula(){
+  pT += (pHedef - pT) * 0.09; if (Math.abs(pHedef - pT) < 0.001) pT = pHedef;
+  const e = yumusak(pT), indir = -$('#patlat').value;
+  for (const [ad, m] of Object.entries(parca)) m.position.z = (ad === 'alt_kapak' ? indir : 0) + (PATLAT[ad] || 0) * e;
+  ekMesh.position.z = ekBaseZ + PATLAT.ekran_cam * e;
+  const goster = pT > 0.02;
+  etiketKatman.style.display = goster ? '' : 'none';
+  if (!goster) return;
+  // etiketler: parcanin x'ine gore sol/sag kolon, ayni kolonda ust uste binmesin diye asagi itilir
+  const liste = [];
+  for (const [ad, el] of Object.entries(etiketler)) {
+    const m = parca[ad];
+    if (!m || !m.visible || !m.geometry.boundingBox) { el.style.opacity = 0; continue; }
+    const bb = m.geometry.boundingBox;
+    _v.set((bb.min.x + bb.max.x) / 2, (bb.min.y + bb.max.y) / 2, (bb.min.z + bb.max.z) / 2).add(m.position).project(cam);
+    if (_v.z > 1) { el.style.opacity = 0; continue; }
+    liste.push({el, ad, ax:(_v.x + 1) / 2 * GW, ay:(1 - _v.y) / 2 * GH, sag:SIRA.indexOf(ad) % 2 === 0});
+  }
+  const merkezX = GW / 2, op = Math.min(1, (pT - 0.02) * 1.6);
+  for (const sag of [true, false]) {
+    // sabit sira (patlatma sirasi): siralama kareden kareye degismez, etiketler ziplamaz
+    const kol = liste.filter(l => l.sag === sag).sort((a, b) => SIRA.indexOf(a.ad) - SIRA.indexOf(b.ad));
+    let son = -1e9;
+    for (const l of kol) {
+      const hy = Math.max(l.ay, son + 44); son = hy;
+      const hx = sag ? Math.max(l.ax + 40, merkezX + 150) : Math.min(l.ax - 40, merkezX - 150);
+      // yumusak takip: hedefe kademeli yaklas (titreme olmaz)
+      const o = l.el._p || (l.el._p = {x:hx, y:hy});
+      o.x += (hx - o.x) * 0.25; o.y += (hy - o.y) * 0.25;
+      const x = o.x, y = o.y;
+      l.el.className = 'etk ' + (sag ? 'sag' : 'sol');
+      l.el.style.transform = sag ? `translate(${x}px, ${y}px) translateY(-50%)` : `translate(${x}px, ${y}px) translate(-100%, -50%)`;
+      l.el.querySelector('.cizgi').style.width = Math.max(22, Math.hypot(x - l.ax, y - l.ay)) + 'px';
+      const aci = Math.atan2(l.ay - y, (l.ax - x)) * 180 / Math.PI;
+      const c = l.el.querySelector('.cizgi'), n = l.el.querySelector('.nokta2');
+      c.style.transformOrigin = sag ? 'right center' : 'left center';
+      c.style.left = sag ? (-Math.max(22, Math.hypot(x - l.ax, y - l.ay))) + 'px' : 'auto';
+      c.style.right = sag ? 'auto' : (-Math.max(22, Math.hypot(x - l.ax, y - l.ay))) + 'px';
+      c.style.transform = `rotate(${sag ? aci - 180 : aci}deg)`;
+      n.style.display = 'none';
+      l.el.style.opacity = op;
+    }
+  }
+}
+
+renderer.setAnimationLoop(() => {
+  if (!sahneKutu.offsetParent) return;
+  patlatUygula();
+  if (otoDon) { const v = cam.position.clone().sub(ctl.target); v.applyAxisAngle(new THREE.Vector3(0,0,1), 0.0016); cam.position.copy(ctl.target).add(v); }
+  ctl.update();
+  renderer.setViewport(0,0,GW,GH); renderer.setScissorTest(false);
+  renderer.clear(); renderer.render(scene, cam);
+  if ($('#eksen').checked && $('#s-model').classList.contains('on')){
+    const s = 92, x = GW > 980 ? 250 : 12;
+    gCam.position.copy(cam.position).sub(ctl.target).normalize().multiplyScalar(5);
+    gCam.quaternion.copy(cam.quaternion);
+    renderer.setScissorTest(true);
+    renderer.setScissor(x, 12, s, s); renderer.setViewport(x, 12, s, s);
+    renderer.clearDepth(); renderer.render(gScene, gCam);
+  }
+});
+
+// ================= elektronik =================
+$$('#elkSekmeler button').forEach(b => b.onclick = () => {
+  $$('#elkSekmeler button').forEach(x => x.classList.toggle('on', x === b));
+  $$('#elkPanel .es').forEach(s => s.classList.toggle('on', s.id === 'e-' + b.dataset.e));
+});
+const sKutu = $('#semaKutu'), sImg = $('#semaImg');
+let sz = {s:1, x:0, y:0}, semaVeri = null;
+function sUygula(){ sImg.style.transform = `translate(${sz.x}px,${sz.y}px) scale(${sz.s})`; }
+function sSigdir(){
+  if (!sImg.naturalWidth || !sKutu.clientWidth) return;
+  const w = sImg.naturalWidth, h = sImg.naturalHeight, W = sKutu.clientWidth, H = sKutu.clientHeight;
+  sImg.style.width = w + 'px';
+  sz.s = Math.min(W / w, H / h) * 0.96; sz.x = (W - w * sz.s) / 2; sz.y = (H - h * sz.s) / 2; sUygula();
+}
+function sZoom(k, cx = sKutu.clientWidth / 2, cy = sKutu.clientHeight / 2){
+  const ns = Math.min(12, Math.max(0.1, sz.s * k));
+  sz.x = cx - (cx - sz.x) * ns / sz.s; sz.y = cy - (cy - sz.y) * ns / sz.s; sz.s = ns; sUygula();
+}
+sKutu.addEventListener('wheel', e => { e.preventDefault(); const r = sKutu.getBoundingClientRect(); sZoom(e.deltaY < 0 ? 1.15 : 1/1.15, e.clientX - r.left, e.clientY - r.top); }, {passive:false});
+let sur = null;
+sKutu.addEventListener('pointerdown', e => { if (e.target.closest('#semaArac,#semaLejant')) return; sur = {x:e.clientX - sz.x, y:e.clientY - sz.y}; sKutu.classList.add('surukle'); sKutu.setPointerCapture(e.pointerId); });
+sKutu.addEventListener('pointermove', e => { if (!sur) return; sz.x = e.clientX - sur.x; sz.y = e.clientY - sur.y; sUygula(); });
+sKutu.addEventListener('pointerup', () => { sur = null; sKutu.classList.remove('surukle'); });
+sKutu.addEventListener('dblclick', e => { const r = sKutu.getBoundingClientRect(); sZoom(2, e.clientX - r.left, e.clientY - r.top); });
+$('#semaSigdir').onclick = sSigdir; $('#semaArti').onclick = () => sZoom(1.4); $('#semaEksi').onclick = () => sZoom(1/1.4);
+
+const dog = (a, b) => String(a).localeCompare(String(b), 'tr', {numeric:true});
+function katBul(ref){
+  if (/^J/.test(ref)) return 'Konnektör';
+  if (/^(U4|SW\d|D2|R6|R7|C7|C8|C9)$/.test(ref)) return 'İşlemci';
+  if (/^(U5|U6|Y1|Q2|FB\d|R8|R9|R1[0-3]|C1[0-8])$/.test(ref)) return 'Ölçüm';
+  return 'Güç';
+}
+function semaYukle(){
+  sImg.onload = sSigdir;
+  sImg.src = 'elektronik/svg/tarti.svg?t=' + Date.now();
+  fetch('elektronik/sema.json?t=' + Date.now()).then(r => r.json()).then(j => { semaVeri = j; elkDoldur(); bomCiz(); }).catch(() => bomCiz());
+}
+function elkGrup(j){
+  const g = {};
+  for (const p of j.parcalar) { const k = p.deger + '|' + p.kilif; (g[k] = g[k] || {d:p.deger, k:p.kilif, r:[]}).r.push(p.ref); }
+  return Object.values(g).map(x => ({...x, r:x.r.sort(dog)})).sort((a, b) => dog(a.r[0], b.r[0]));
+}
+function elkDoldur(){
+  const j = semaVeri;
+  $('#elkOzet').textContent = `${j.parcalar.length} parça · ${Object.keys(j.netler).length} net`;
+  const n = Object.values(j.netler).reduce((a, u) => a + u.length, 0);
+  $('#elkDogru').textContent = `${n} bağlantı doğrulandı`;
+  $('#elkBom').innerHTML = '<tr><th>Parça</th><th style="text-align:right">Adet</th></tr>' + elkGrup(j).map(x =>
+    `<tr><td>${x.d}<div class="m">${x.k} · ${x.r.join(', ')}</div></td><td class="n">${x.r.length}</td></tr>`).join('');
+  const pinTab = (ref, sec) => {
+    const rows = [];
+    for (const [net, uclar] of Object.entries(j.netler)) for (const u of uclar) if (u.startsWith(ref + '.')) rows.push([u.slice(ref.length + 1), net]);
+    rows.sort((a, b) => dog(a[0], b[0]));
+    $(sec).innerHTML = '<tr><th>Pin</th><th>Net</th></tr>' + rows.map(([p, n]) => `<tr><td><code>${p}</code></td><td class="net">${n}</td></tr>`).join('');
+  };
+  pinTab('U4', '#pinEsp'); pinTab('U5', '#pinAd');
+}
+
+// ================= malzeme =================
+let alinan = {};
+try { alinan = JSON.parse(localStorage.getItem('tarti_alinan') || '{}'); } catch {}
+let bomFiltre = 'hepsi';
+function bomSatirlar(){
+  const rows = MEKANIK.map(([a, m, n, k]) => ({id:'m:' + a, ad:a, acik:m, adet:n, tur:'mekanik', kat:k, elde:false}));
+  if (!semaVeri) return rows;
+  for (const x of elkGrup(semaVeri)) {
+    if (/^J/.test(x.r[0])) {
+      const pin = (x.k.match(/1x0?(\d+)/) || [, '?'])[1];
+      rows.push({id:'e:' + x.k + x.d, ad:`JST-PH ${pin} pin (kart soketi + kablo)`, acik:`${x.d} · ${x.r.join(', ')}`, adet:x.r.length, tur:'elektronik', kat:'Konnektör', elde:pin === '4'});
+    } else {
+      rows.push({id:'e:' + x.d + x.k, ad:x.d, acik:`${x.k} · ${x.r.join(', ')}`, adet:x.r.length, tur:'elektronik', kat:katBul(x.r[0]), elde:ELDE.some(r => r.test(x.d))});
+    }
+  }
+  return rows;
+}
+function bomCiz(){
+  const rows = bomSatirlar();
+  const goster = rows.filter(r => bomFiltre === 'hepsi' || r.tur === bomFiltre || (bomFiltre === 'al' && !r.elde && !alinan[r.id]));
+  const elde = rows.filter(r => r.elde).length, al = rows.filter(r => alinan[r.id]).length;
+  $('#bomOzet').innerHTML = `<span class="etiket">${rows.length} kalem</span><span class="etiket ok">${elde} kalem elde (iş yeri kartı)</span><span class="etiket sira">${al} kalem işaretlendi</span>`;
+  $('#bomTablo').innerHTML = '<tr><th></th><th>Parça</th><th>Kat</th><th>Durum</th><th style="text-align:right">Adet</th></tr>' + goster.map(r => `
+    <tr class="${alinan[r.id] ? 'alindi' : ''}">
+      <td><input type="checkbox" data-id="${r.id}" ${alinan[r.id] ? 'checked' : ''} title="Alındı / hazır"></td>
+      <td><b style="font-weight:600">${r.ad}</b><div class="m">${r.acik}</div></td>
+      <td><span class="kat-et" style="background:${KATRENK[r.kat]}">${r.kat}</span></td>
+      <td>${r.elde ? '<span class="etiket ok">elde</span>' : '<span class="etiket bekle">alınacak</span>'}</td>
+      <td class="n">${r.adet}</td>
+    </tr>`).join('');
+  $$('#bomTablo input').forEach(i => i.onchange = () => {
+    if (i.checked) alinan[i.dataset.id] = true; else delete alinan[i.dataset.id];
+    try { localStorage.setItem('tarti_alinan', JSON.stringify(alinan)); } catch {}
+    bomCiz();
+  });
+}
+$$('#bomFiltre button').forEach(b => b.onclick = () => { bomFiltre = b.dataset.f; $$('#bomFiltre button').forEach(x => x.classList.toggle('on', x === b)); bomCiz(); });
+
+// ================= indir =================
+const INDIR = [
+  {b:'Baskı dosyaları', a:'3B yazıcı için STL', d:PARCALAR.filter(p => p.bas).map(p => [p.isim, p.ad + '.stl'])},
+  {b:'CAD (STEP)', a:'Shapr3D, Fusion, FreeCAD', d:[['Montaj (tümü)', 'montaj.step'], ...PARCALAR.filter(p => p.bas || p.ad === 'pleksi').map(p => [p.isim, p.ad + '.step'])]},
+  {b:'Elektronik', a:'KiCad 10 projesi ve PDF', d:[['KiCad projesi (.zip)', '/indir/elektronik.zip'], ['Şema PDF', 'elektronik/tarti_sema.pdf'], ['Şema (.kicad_sch)', 'elektronik/tarti.kicad_sch']]},
+  {b:'Referans modeller', a:'Yerleşim kontrolü için, basılmaz', d:PARCALAR.filter(p => !p.bas && p.ad !== 'pleksi').map(p => [p.isim, p.ad + '.step'])},
+  {b:'Kaynak', a:'Parametrik model ve şema üreteci', d:[['tarti.py (CadQuery)', 'tarti.py'], ['sema_uret.py', 'elektronik/sema_uret.py']]},
+  {b:'Hepsi bir arada', a:'Bütün STL, STEP ve kaynak', d:[['hassas-tarti.zip', '/indir/hepsi.zip']]},
+];
+function indirCiz(boy = {}){
+  $('#indirIzgara').innerHTML = INDIR.map(g => `<div class="kart indKart"><div><h3>${g.b}</h3><p>${g.a}</p></div>` +
+    g.d.map(([ad, f]) => {
+      const dl = f.startsWith('/') ? '' : `download="${f.split('/').pop().replace(/^(?!tarti)/, 'tarti_')}"`;
+      const ek = boy[f] ? kb(boy[f]) : f.split('.').pop().toUpperCase();
+      return `<a class="dosya" href="${f}" ${dl}><span>${ad}</span><small>${ek}</small></a>`;
+    }).join('') + '</div>').join('');
+}
+indirCiz();
+
+// ================= sayfa yonlendirme =================
+function git(){
+  const s = (location.hash || '#genel').slice(1);
+  const ad = ['genel','model','elektronik','malzeme','montaj','indir'].includes(s) ? s : 'genel';
+  $$('.sayfa').forEach(e => e.classList.toggle('on', e.id === 's-' + ad));
+  $$('#sekmeler a').forEach(a => a.classList.toggle('on', a.dataset.s === ad));
+  if (ad === 'genel') { pHedef = 0; $('#patlatBtn').classList.remove('on'); $('#heroSahne').prepend(sahneKutu); otoDon = true; if (cam === oCam) kameraDegis(false); bak('vitrin', 290); }
+  if (ad === 'model') { $('#modelSahne').append(sahneKutu); }
+  requestAnimationFrame(() => { boyut(); if (ad === 'elektronik') sSigdir(); });
+}
+addEventListener('hashchange', git);
+
+// ================= canli yenileme =================
+let surum = -1, elkSurum = -1;
+async function kontrol(){
+  try {
+    const d = await (await fetch('/durum')).json();
+    const hata = d.mesaj.startsWith('HATA'), calisiyor = /uretiliyor/.test(d.mesaj);
+    $('#durum').textContent = hata ? d.mesaj : calisiyor ? 'güncelleniyor…' : 'güncel';
+    $('#durumChip').title = d.mesaj;
+    $('#durumChip i').style.background = hata ? '#d33' : calisiyor ? '#f2a541' : '#2e9e57';
+    if (d.surum !== surum) {
+      surum = d.surum; yukle(); sahneYukle();
+      fetch('/boyut').then(r => r.json()).then(indirCiz).catch(() => {});
+    }
+    if (d.elk !== undefined && d.elk !== elkSurum) { const ilk = elkSurum === -1; elkSurum = d.elk; if (!ilk) semaYukle(); }
+  } catch { $('#durum').textContent = 'sunucu kapalı'; $('#durumChip i').style.background = '#999'; }
+}
+semaYukle();
+git(); kontrol(); setInterval(kontrol, 1500);
+if (/patlat/.test(location.search)) setTimeout(() => { $('#patlatBtn').click(); pT = 1; }, 800);   // ?patlat ile acik baslat
+</script>
+</body>
+</html>

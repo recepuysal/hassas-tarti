@@ -1,0 +1,601 @@
+{
+ "parcalar": [
+  {
+   "ref": "J1",
+   "deger": "USB-C kart (V D- D+ G)",
+   "kilif": "JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical",
+   "lib": "Connector_Generic:Conn_01x04"
+  },
+  {
+   "ref": "U1",
+   "deger": "USBLC6-2SC6",
+   "kilif": "SOT-23-6",
+   "lib": "Power_Protection:USBLC6-2SC6"
+  },
+  {
+   "ref": "U2",
+   "deger": "MCP73831 (455 mA)",
+   "kilif": "SOT-23-5",
+   "lib": "Battery_Management:MCP73831-2-OT"
+  },
+  {
+   "ref": "J2",
+   "deger": "LiPo PX505060",
+   "kilif": "JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical",
+   "lib": "Connector_Generic:Conn_01x02"
+  },
+  {
+   "ref": "D1",
+   "deger": "B5819W",
+   "kilif": "D_SOD-123",
+   "lib": "Device:D_Schottky"
+  },
+  {
+   "ref": "Q1",
+   "deger": "CJ2301 (yük paylaşımı)",
+   "kilif": "SOT-23",
+   "lib": "Transistor_FET:AO3401A"
+  },
+  {
+   "ref": "U3",
+   "deger": "XC6220B331MR (1 A, Iq 8 uA)",
+   "kilif": "SOT-23-5",
+   "lib": "Regulator_Linear:XC6220B331MR"
+  },
+  {
+   "ref": "C1",
+   "deger": "4.7u",
+   "kilif": "C_0603_1608Metric",
+   "lib": "Device:C_Small"
+  },
+  {
+   "ref": "C2",
+   "deger": "4.7u",
+   "kilif": "C_0603_1608Metric",
+   "lib": "Device:C_Small"
+  },
+  {
+   "ref": "R1",
+   "deger": "2.2k",
+   "kilif": "R_0603_1608Metric",
+   "lib": "Device:R_Small"
+  },
+  {
+   "ref": "R2",
+   "deger": "10k",
+   "kilif": "R_0603_1608Metric",
+   "lib": "Device:R_Small"
+  },
+  {
+   "ref": "R3",
+   "deger": "100k",
+   "kilif": "R_0603_1608Metric",
+   "lib": "Device:R_Small"
+  },
+  {
+   "ref": "C3",
+   "deger": "1u",
+   "kilif": "C_0603_1608Metric",
+   "lib": "Device:C_Small"
+  },
+  {
+   "ref": "C4",
+   "deger": "1u",
+   "kilif": "C_0603_1608Metric",
+   "lib": "Device:C_Small"
+  },
+  {
+   "ref": "C5",
+   "deger": "10u",
+   "kilif": "C_0603_1608Metric",
+   "lib": "Device:C_Small"
+  },
+  {
+   "ref": "R4",
+   "deger": "1M",
+   "kilif": "R_0603_1608Metric",
+   "lib": "Device:R_Small"
+  },
+  {
+   "ref": "R5",
+   "deger": "1M",
+   "kilif": "R_0603_1608Metric",
+   "lib": "Device:R_Small"
+  },
+  {
+   "ref": "C6",
+   "deger": "100n",
+   "kilif": "C_0603_1608Metric",
+   "lib": "Device:C_Small"
+  },
+  {
+   "ref": "R16",
+   "deger": "20k",
+   "kilif": "R_0603_1608Metric",
+   "lib": "Device:R_Small"
+  },
+  {
+   "ref": "R14",
+   "deger": "100k",
+   "kilif": "R_0603_1608Metric",
+   "lib": "Device:R_Small"
+  },
+  {
+   "ref": "R15",
+   "deger": "100k",
+   "kilif": "R_0603_1608Metric",
+   "lib": "Device:R_Small"
+  },
+  {
+   "ref": "U4",
+   "deger": "ESP32-S3-WROOM-1 (N16R8)",
+   "kilif": "ESP32-S3-WROOM-1",
+   "lib": "RF_Module:ESP32-S3-WROOM-1"
+  },
+  {
+   "ref": "R6",
+   "deger": "10k",
+   "kilif": "R_0603_1608Metric",
+   "lib": "Device:R_Small"
+  },
+  {
+   "ref": "C7",
+   "deger": "1u",
+   "kilif": "C_0603_1608Metric",
+   "lib": "Device:C_Small"
+  },
+  {
+   "ref": "C8",
+   "deger": "10u",
+   "kilif": "C_0603_1608Metric",
+   "lib": "Device:C_Small"
+  },
+  {
+   "ref": "C9",
+   "deger": "100n",
+   "kilif": "C_0603_1608Metric",
+   "lib": "Device:C_Small"
+  },
+  {
+   "ref": "R7",
+   "deger": "1k",
+   "kilif": "R_0603_1608Metric",
+   "lib": "Device:R_Small"
+  },
+  {
+   "ref": "SW1",
+   "deger": "RESET",
+   "kilif": "SW_SPST_TL3342",
+   "lib": "Switch:SW_Push"
+  },
+  {
+   "ref": "SW2",
+   "deger": "BOOT",
+   "kilif": "SW_SPST_TL3342",
+   "lib": "Switch:SW_Push"
+  },
+  {
+   "ref": "D2",
+   "deger": "Durum LED",
+   "kilif": "LED_0603_1608Metric",
+   "lib": "Device:LED"
+  },
+  {
+   "ref": "U5",
+   "deger": "AD7193",
+   "kilif": "TSSOP-28_4.4x9.7mm_P0.65mm",
+   "lib": "Tarti:AD7193"
+  },
+  {
+   "ref": "Y1",
+   "deger": "4.9152MHz",
+   "kilif": "Crystal_SMD_HC49-SD",
+   "lib": "Device:Crystal"
+  },
+  {
+   "ref": "U6",
+   "deger": "LP2985-3.3 (analog)",
+   "kilif": "SOT-23-5",
+   "lib": "Regulator_Linear:LP2985-3.3"
+  },
+  {
+   "ref": "Q2",
+   "deger": "CJ2301 (köprü besleme)",
+   "kilif": "SOT-23",
+   "lib": "Transistor_FET:AO3401A"
+  },
+  {
+   "ref": "FB1",
+   "deger": "FB",
+   "kilif": "L_0603_1608Metric",
+   "lib": "Device:FerriteBead_Small"
+  },
+  {
+   "ref": "FB2",
+   "deger": "FB",
+   "kilif": "L_0603_1608Metric",
+   "lib": "Device:FerriteBead_Small"
+  },
+  {
+   "ref": "FB3",
+   "deger": "FB",
+   "kilif": "L_0603_1608Metric",
+   "lib": "Device:FerriteBead_Small"
+  },
+  {
+   "ref": "R8",
+   "deger": "10k",
+   "kilif": "R_0603_1608Metric",
+   "lib": "Device:R_Small"
+  },
+  {
+   "ref": "R9",
+   "deger": "10k",
+   "kilif": "R_0603_1608Metric",
+   "lib": "Device:R_Small"
+  },
+  {
+   "ref": "C10",
+   "deger": "100n",
+   "kilif": "C_0603_1608Metric",
+   "lib": "Device:C_Small"
+  },
+  {
+   "ref": "C11",
+   "deger": "22p",
+   "kilif": "C_0603_1608Metric",
+   "lib": "Device:C_Small"
+  },
+  {
+   "ref": "C12",
+   "deger": "22p",
+   "kilif": "C_0603_1608Metric",
+   "lib": "Device:C_Small"
+  },
+  {
+   "ref": "R10",
+   "deger": "10k",
+   "kilif": "R_0603_1608Metric",
+   "lib": "Device:R_Small"
+  },
+  {
+   "ref": "R11",
+   "deger": "10k",
+   "kilif": "R_0603_1608Metric",
+   "lib": "Device:R_Small"
+  },
+  {
+   "ref": "C13",
+   "deger": "100n",
+   "kilif": "C_0603_1608Metric",
+   "lib": "Device:C_Small"
+  },
+  {
+   "ref": "C14",
+   "deger": "1u",
+   "kilif": "C_0603_1608Metric",
+   "lib": "Device:C_Small"
+  },
+  {
+   "ref": "C15",
+   "deger": "100n",
+   "kilif": "C_0603_1608Metric",
+   "lib": "Device:C_Small"
+  },
+  {
+   "ref": "C16",
+   "deger": "1u",
+   "kilif": "C_0603_1608Metric",
+   "lib": "Device:C_Small"
+  },
+  {
+   "ref": "C17",
+   "deger": "10n",
+   "kilif": "C_0603_1608Metric",
+   "lib": "Device:C_Small"
+  },
+  {
+   "ref": "C18",
+   "deger": "1u",
+   "kilif": "C_0603_1608Metric",
+   "lib": "Device:C_Small"
+  },
+  {
+   "ref": "R12",
+   "deger": "0R",
+   "kilif": "R_0603_1608Metric",
+   "lib": "Device:R_Small"
+  },
+  {
+   "ref": "R13",
+   "deger": "100k",
+   "kilif": "R_0603_1608Metric",
+   "lib": "Device:R_Small"
+  },
+  {
+   "ref": "J3",
+   "deger": "Yük hücresi (E- S+ S- E+)",
+   "kilif": "JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical",
+   "lib": "Connector_Generic:Conn_01x04"
+  },
+  {
+   "ref": "J4",
+   "deger": "GMT147-01M ekran",
+   "kilif": "JST_PH_B8B-PH-K_1x08_P2.00mm_Vertical",
+   "lib": "Connector_Generic:Conn_01x08"
+  },
+  {
+   "ref": "J5",
+   "deger": "TTP223 sol",
+   "kilif": "JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical",
+   "lib": "Connector_Generic:Conn_01x03"
+  },
+  {
+   "ref": "J6",
+   "deger": "TTP223 sağ",
+   "kilif": "JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical",
+   "lib": "Connector_Generic:Conn_01x03"
+  }
+ ],
+ "netler": {
+  "VBUS": [
+   "J1.1",
+   "U1.5",
+   "U2.V_{DD}",
+   "D1.A",
+   "Q1.G",
+   "C1.1",
+   "R3.1",
+   "R14.1"
+  ],
+  "USB_DN": [
+   "J1.2",
+   "U1.1",
+   "U1.6",
+   "U4.USB_D-"
+  ],
+  "USB_DP": [
+   "J1.3",
+   "U1.3",
+   "U1.4",
+   "U4.USB_D+"
+  ],
+  "GND": [
+   "J1.4",
+   "U1.2",
+   "U2.V_{SS}",
+   "J2.2",
+   "U3.GND",
+   "C1.2",
+   "C2.2",
+   "R1.2",
+   "R3.2",
+   "C3.2",
+   "C4.2",
+   "C5.2",
+   "R5.2",
+   "C6.2",
+   "R16.2",
+   "R15.2",
+   "U4.GND",
+   "C7.2",
+   "C8.2",
+   "C9.2",
+   "SW1.2",
+   "SW2.2",
+   "D2.K",
+   "U5.DGND",
+   "C13.2",
+   "C14.2",
+   "R12.1",
+   "R13.2",
+   "J4.1",
+   "J5.3",
+   "J6.3"
+  ],
+  "VBAT": [
+   "U2.V_{BAT}",
+   "J2.1",
+   "Q1.D",
+   "C2.1",
+   "R4.1"
+  ],
+  "CHG_PROG": [
+   "U2.PROG",
+   "R1.1"
+  ],
+  "CHG_STAT_5V": [
+   "U2.STAT",
+   "R2.1"
+  ],
+  "VSYS": [
+   "D1.K",
+   "Q1.S",
+   "U3.VIN",
+   "U3.CE",
+   "C3.1",
+   "U6.VIN",
+   "C18.1"
+  ],
+  "+3V3": [
+   "U3.VOUT",
+   "C4.1",
+   "C5.1",
+   "U4.3V3",
+   "R6.1",
+   "C8.1",
+   "C9.1",
+   "FB1.1",
+   "R10.1",
+   "J4.2",
+   "J5.1",
+   "J6.1"
+  ],
+  "CHG_STAT": [
+   "R2.2",
+   "R16.1",
+   "U4.IO2"
+  ],
+  "VBAT_ADC": [
+   "R4.2",
+   "R5.1",
+   "C6.1",
+   "U4.IO1"
+  ],
+  "VBUS_DET": [
+   "R14.2",
+   "R15.1",
+   "U4.IO14"
+  ],
+  "EN": [
+   "U4.EN",
+   "R6.2",
+   "C7.1",
+   "SW1.1"
+  ],
+  "BOOT": [
+   "U4.IO0",
+   "SW2.1"
+  ],
+  "LCD_SCK": [
+   "U4.IO12",
+   "J4.3"
+  ],
+  "LCD_MOSI": [
+   "U4.IO11",
+   "J4.4"
+  ],
+  "LCD_CS": [
+   "U4.IO10",
+   "J4.7"
+  ],
+  "LCD_DC": [
+   "U4.IO9",
+   "J4.6"
+  ],
+  "LCD_RST": [
+   "U4.IO8",
+   "J4.5"
+  ],
+  "LCD_BL": [
+   "U4.IO7",
+   "J4.8"
+  ],
+  "AD_SCK": [
+   "U4.IO4",
+   "U5.SCLK"
+  ],
+  "AD_DIN": [
+   "U4.IO5",
+   "U5.DIN"
+  ],
+  "AD_DOUT": [
+   "U4.IO6",
+   "U5.DOUT/RDY"
+  ],
+  "AD_CS": [
+   "U4.IO15",
+   "U5.CS",
+   "R10.2"
+  ],
+  "TOUCH1": [
+   "U4.IO17",
+   "J5.2"
+  ],
+  "TOUCH2": [
+   "U4.IO18",
+   "J6.2"
+  ],
+  "LED": [
+   "U4.IO16",
+   "R7.1"
+  ],
+  "AREG_EN": [
+   "U4.IO13",
+   "U6.ON/~{OFF}",
+   "R13.1"
+  ],
+  "LED_A": [
+   "R7.2",
+   "D2.A"
+  ],
+  "XTAL1": [
+   "U5.MCLK1",
+   "Y1.1",
+   "C11.1"
+  ],
+  "XTAL2": [
+   "U5.MCLK2",
+   "Y1.2",
+   "C12.1"
+  ],
+  "+3V3D": [
+   "U5.DVDD",
+   "FB1.2",
+   "C13.1",
+   "C14.1"
+  ],
+  "+3V3A": [
+   "U5.AVDD",
+   "U5.REFIN1+",
+   "U6.VOUT",
+   "Q2.S",
+   "R11.1",
+   "C15.1",
+   "C16.1"
+  ],
+  "GNDA": [
+   "U5.AGND",
+   "U5.REFIN1-",
+   "U5.BPDSW",
+   "U6.GND",
+   "C11.2",
+   "C12.2",
+   "C15.2",
+   "C16.2",
+   "C17.2",
+   "C18.2",
+   "R12.2",
+   "J3.1"
+  ],
+  "AIN_P": [
+   "U5.AIN1",
+   "R8.2",
+   "C10.1"
+  ],
+  "AIN_N": [
+   "U5.AIN2",
+   "R9.2",
+   "C10.2"
+  ],
+  "EXC_EN": [
+   "U5.P0/REFIN2-",
+   "Q2.G",
+   "R11.2"
+  ],
+  "AREG_BP": [
+   "U6.BP",
+   "C17.1"
+  ],
+  "EXC_P": [
+   "Q2.D",
+   "J3.4"
+  ],
+  "LC_SP": [
+   "FB2.1",
+   "J3.2"
+  ],
+  "LC_SP_F": [
+   "FB2.2",
+   "R8.1"
+  ],
+  "LC_SN": [
+   "FB3.1",
+   "J3.3"
+  ],
+  "LC_SN_F": [
+   "FB3.2",
+   "R9.1"
+  ]
+ }
+}
