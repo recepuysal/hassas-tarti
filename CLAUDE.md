@@ -62,9 +62,15 @@ CAD'de zorlanıyor → modeli biz kodla üretiyoruz, o STEP'i Shapr3D'de açıyo
 - Proje sayfasında Kılavuz sekmesi (taslak) var; yazılım davranışı değişince orayı da güncelle.
 - Tuşlar: sol = güç/dara (kısa dara, uzun kapat), sağ = sayaç/mod (kısa başlat/durdur, çift sıfırla, uzun mod).
 
+## Son durum (29 Kas 2026)
+- Mekanik model, şema (ERC temiz, 183 bağlantı doğrulandı), PCB yerleşim taslağı (DRC temiz) ve proje sayfası
+  (Genel, 3B Model + patlatma, Elektronik: Şematik/PCB/3B Kart, Malzeme + maliyet, Baskı & Montaj, Yazılım, Kılavuz, İndir) hazır.
+- Yük hücresi gövde bağlantısı yandan sürülen M3 somunla; sıcak gömme somun İzmo3872'ye göre Ø4,0.
+
 ## Sıradaki işler
-1. PCB: yerleşim taslağı hazır (DRC temiz, sadece serigrafi uyarısı) → yerleşimi iyileştir, yolları çiz (Freerouting ya da elle), GND dökümü.
-2. Deneme baskısı (ekran şeridi kesiti + tolerans testi).
-3. ESP32-S3 yazılımı (tartım, sayaç, akış, modlar, uyku, pil göstergesi — demo `viewer.html` ekranCiz()).
-4. Yük hücresi deliklerini ölç, modele işle.
-5. USB-C kartı şimdilik 4 pinli (CC direnci yok) ile devam — kullanıcı kararı. Sadece USB-A → C kabloyla şarj/yükleme. İleride CC dirençli 6 pinli karta geçilecek (notlarda).
+1. Deneme baskısı parçası: ekran şeridi kesiti (pleksi, ekran pimleri, TTP223 cepleri) + USB yuvası + sıcak gömme somun test delikleri
+   Ø3,8 / 4,0 / 4,2 + yük hücresi M3 somun cebi. (Kullanıcıya önerildi, henüz yapılmadı.)
+2. PCB: yerleşimi iyileştir, yolları çiz (Freerouting ya da elle; analog giriş, kristal, USB D+/D− elle), GND dökümü, anten bölgesi bakırsız.
+3. ESP32-S3 yazılımı — DİL KARARI AÇIK (Rust esp-idf-svc / Arduino C++). Notlar: yazilim/yapilacaklar.json (45+ madde).
+4. Yük hücresi deliklerini ölç (M4, uçtan 5/20 mm varsayım), modele işle.
+5. USB-C kartı şimdilik 4 pinli (CC direnci yok) — sadece USB-A → C kabloyla şarj/yükleme. İleride CC dirençli 6 pinli kart.
