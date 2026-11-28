@@ -152,15 +152,55 @@
       ]
     },
     {
-      "baslik": "İleride",
+      "baslik": "OTA güncelleme (zorunlu)",
       "maddeler": [
         {
-          "metin": "BLE: telefona bağlanıp tartım geçmişi",
+          "metin": "Bölüm tablosu: iki uygulama yuvası (ota_0 / ota_1) + otadata",
+          "detay": "16 MB flash: nvs, otadata, ota_0 ~6 MB, ota_1 ~6 MB, kalan LittleFS/ayarlar. İlk günden bu tabloyla başla; sonradan değiştirmek USB ile yeniden yükleme ister",
+          "bitti": false
+        },
+        {
+          "metin": "Geri dönüş (rollback): yeni yazılım açılışta kendini doğrulamazsa eskiye dön",
+          "detay": "CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE; ekran + AD7193 + tuşlar çalışınca esp_ota_mark_app_valid_cancel_rollback()",
+          "bitti": false
+        },
+        {
+          "metin": "WiFi bilgisi girme: ilk kurulumda erişim noktası (AP) + basit web sayfası",
+          "detay": "Telefondan 'HassasTarti-XXXX' ağına bağlan, ev WiFi'sini gir; NVS'e kaydet. Ayarlar menüsünden sıfırlanabilsin",
+          "bitti": false
+        },
+        {
+          "metin": "Geliştirme için ArduinoOTA / PlatformIO 'upload_protocol = espota'",
+          "detay": "Kasayı açmadan bilgisayardan kablosuz yükleme (şifreli)",
+          "bitti": false
+        },
+        {
+          "metin": "Son kullanıcı için: GitHub Releases'tan .bin indirip HTTPS ile güncelleme",
+          "detay": "Ayarlar → 'Güncellemeyi denetle'; sürüm karşılaştır, varsa indir. Sertifika kontrolü (esp_crt_bundle)",
+          "bitti": false
+        },
+        {
+          "metin": "Güvenlik koşulu: pil %30'un altındaysa ve USB yoksa güncelleme başlatma",
+          "detay": "Güncelleme sırasında uyku/otomatik kapanma devre dışı",
+          "bitti": false
+        },
+        {
+          "metin": "Ekranda ilerleme çubuğu ve sonuç (başarılı / geri dönüldü)",
           "detay": "",
           "bitti": false
         },
         {
-          "metin": "OTA güncelleme (WiFi)",
+          "metin": "Sürüm numarası: derlemede gömülü (ör. v1.0.3), ayarlar ekranında görünsün",
+          "detay": "",
+          "bitti": false
+        }
+      ]
+    },
+    {
+      "baslik": "İleride",
+      "maddeler": [
+        {
+          "metin": "BLE: telefona bağlanıp tartım geçmişi",
           "detay": "",
           "bitti": false
         }
