@@ -1,0 +1,170 @@
+{
+  "guncelleme": "2026-11-28",
+  "gruplar": [
+    {
+      "baslik": "Kurulum",
+      "maddeler": [
+        {
+          "metin": "PlatformIO projesi: ESP32-S3-WROOM-1 N16R8 (16 MB flash, 8 MB PSRAM)",
+          "detay": "board: esp32-s3-devkitc-1, flash 16MB, psram opi; USB CDC on boot açık (yerel USB IO19/IO20 ile programlama)",
+          "bitti": false
+        },
+        {
+          "metin": "Pin tanımlarını tek dosyada topla (pins.h)",
+          "detay": "LCD SCK12 MOSI11 CS10 DC9 RST8 BL7 · AD SCK4 DIN5 DOUT6 CS15 · TOUCH 17/18 · VBAT_ADC 1 · CHG_STAT 2 · AREG_EN 13 · VBUS_DET 14 · LED 16",
+          "bitti": false
+        }
+      ]
+    },
+    {
+      "baslik": "Ekran (GMT147-01M, ST7789 172×320)",
+      "maddeler": [
+        {
+          "metin": "Sürücü: LovyanGFX ya da TFT_eSPI ile ST7789 kur",
+          "detay": "172×320 panelde kolon ofseti 34 (bazı panellerde 35) — ofset yanlışsa görüntü kayar/kenarda çöp çıkar",
+          "bitti": false
+        },
+        {
+          "metin": "Arka ışık LCD_BL (IO7) PWM ile parlaklık",
+          "detay": "LEDC kanalı, ayarlardan parlaklık; uykuda 0",
+          "bitti": false
+        },
+        {
+          "metin": "Ana ekran: demodaki tasarım",
+          "detay": "Sol üst mod adı, sağ üst süre + pil göstergesi (köşede), ortada büyük gramaj, ilerleme çubuğu, altta akış (g/s) ve hedef",
+          "bitti": false
+        }
+      ]
+    },
+    {
+      "baslik": "Ölçüm (AD7193)",
+      "maddeler": [
+        {
+          "metin": "AD7193 SPI sürücüsü: reset (40× 1), ID kontrolü",
+          "detay": "SPI mode 3; DOUT/RDY ortak pin: dönüşüm bitince düşer",
+          "bitti": false
+        },
+        {
+          "metin": "Saat: harici 4,9152 MHz kristal",
+          "detay": "Mode register CLK1:CLK0 = 00 (MCLK1/MCLK2 arası kristal)",
+          "bitti": false
+        },
+        {
+          "metin": "Kanal AIN1–AIN2 diferansiyel, kazanç 128, chop açık, sinc4, ~10–20 Hz",
+          "detay": "Referans REFIN1± (oransal, köprü beslemesi)",
+          "bitti": false
+        },
+        {
+          "metin": "Köprü beslemesini aç: GPOCON P0 = 0 (CJ2301 iletimde)",
+          "detay": "Açılışta R11 ile kapalı; ölçümden önce aç, uykuda kapat",
+          "bitti": false
+        },
+        {
+          "metin": "Filtre: hareketli ortalama + stabil algılama, 0,1 g yuvarlama, sıfır takibi",
+          "detay": "Kararlı değilse son haneyi titretme; boşta küçük kaymaları sıfıra çek",
+          "bitti": false
+        },
+        {
+          "metin": "Kalibrasyon: bilinen ağırlıkla (ör. 500 g), katsayıyı NVS'e kaydet",
+          "detay": "İki tuşa 3 sn → ayarlar → kalibrasyon",
+          "bitti": false
+        }
+      ]
+    },
+    {
+      "baslik": "Tuşlar ve modlar",
+      "maddeler": [
+        {
+          "metin": "TTP223 girişleri IO17 (sol) / IO18 (sağ), aktif HIGH",
+          "detay": "Kısa / uzun (2 sn) / çift dokunuş algılama",
+          "bitti": false
+        },
+        {
+          "metin": "Sol: kısa = dara, uzun = kapat (derin uyku)",
+          "detay": "",
+          "bitti": false
+        },
+        {
+          "metin": "Sağ: kısa = sayaç başlat/durdur, çift = sıfırla, uzun = mod değiştir",
+          "detay": "",
+          "bitti": false
+        },
+        {
+          "metin": "Modlar: TARTIM, OTOMATİK, ORAN, ADET, TUT",
+          "detay": "OTOMATİK: ağırlık artınca sayaç başlar · ORAN: ilk miktar × oran = hedef · ADET: 10 parçayla öğret · TUT: değeri dondur",
+          "bitti": false
+        },
+        {
+          "metin": "İki tuş birlikte 3 sn: ayarlar menüsü",
+          "detay": "Kalibrasyon, birim g/oz, parlaklık, otomatik kapanma süresi",
+          "bitti": false
+        }
+      ]
+    },
+    {
+      "baslik": "Güç ve uyku",
+      "maddeler": [
+        {
+          "metin": "Uyku sırası: AD7193 power-down → IO13 (AREG_EN) = 0 → ekran kapat → derin uyku",
+          "detay": "Hedef uyku akımı 15–20 µA",
+          "bitti": false
+        },
+        {
+          "metin": "Uyandırma: ext1 ANY_HIGH — IO17 (sol tuş) ve IO14 (USB takıldı)",
+          "detay": "USB ile uyanınca birkaç sn şarj durumunu göster, tekrar uyu",
+          "bitti": false
+        },
+        {
+          "metin": "Uyanınca: IO13 = 1, ~50 ms bekle, AD7193'ü yeniden ayarla, dara al",
+          "detay": "",
+          "bitti": false
+        },
+        {
+          "metin": "Otomatik kapanma (varsayılan 3 dk hareketsizlik)",
+          "detay": "Ağırlık değişimi ya da dokunuş sayacı sıfırlar",
+          "bitti": false
+        }
+      ]
+    },
+    {
+      "baslik": "Pil ve şarj",
+      "maddeler": [
+        {
+          "metin": "Pil gerilimi: IO1, ADC 11 dB, analogReadMilliVolts × 2, 16 örnek ortalama",
+          "detay": "5–10 sn'de bir ölç, değeri yumuşat",
+          "bitti": false
+        },
+        {
+          "metin": "Yüzde: LiPo eğri tablosu (3,30 V = %0 … 4,20 V = %100)",
+          "detay": "",
+          "bitti": false
+        },
+        {
+          "metin": "Şarj durumu: IO14 = 0 → %; IO14 = 1 & IO2 = 0 → şarj; IO14 = 1 & IO2 = 1 → doldu",
+          "detay": "IO2, STAT'tan 10k/20k bölücüyle geliyor",
+          "bitti": false
+        },
+        {
+          "metin": "Düşük pil: %5 altında uyarı, %0'da uyku",
+          "detay": "",
+          "bitti": false
+        }
+      ]
+    },
+    {
+      "baslik": "İleride",
+      "maddeler": [
+        {
+          "metin": "BLE: telefona bağlanıp tartım geçmişi",
+          "detay": "",
+          "bitti": false
+        },
+        {
+          "metin": "OTA güncelleme (WiFi)",
+          "detay": "",
+          "bitti": false
+        }
+      ]
+    }
+  ]
+}

@@ -187,6 +187,24 @@
   .dosya span{font-weight:600;font-size:13px}
   .dosya small{color:var(--mut);font-variant-numeric:tabular-nums}
 
+  /* yazilim */
+  .yzIlerleme{height:8px;border-radius:99px;background:#e7e5e0;overflow:hidden;margin:8px 0 2px}
+  .yzIlerleme i{display:block;height:100%;background:var(--ok);border-radius:99px;transition:width .3s}
+  .yzGrup{padding:14px 16px;margin-bottom:12px}
+  .yzGrup h3{font-size:15.5px;display:flex;justify-content:space-between;align-items:center}
+  .yzGrup h3 small{font-size:12px;color:var(--mut);font-weight:600}
+  .madde{display:flex;gap:10px;align-items:flex-start;padding:9px 2px;border-bottom:1px dashed var(--line)}
+  .madde:last-of-type{border-bottom:0}
+  .madde input{margin-top:3px;width:16px;height:16px;flex:none}
+  .madde b{font-weight:600;display:block}
+  .madde span{color:var(--mut);font-size:12.5px;display:block}
+  .madde.bitti b,.madde.bitti span{color:#a4a19a;text-decoration:line-through}
+  .madde .sil{margin-left:auto;border:0;background:none;color:#bbb;cursor:pointer;font-size:16px;line-height:1;padding:0 4px}
+  .madde .sil:hover{color:#d33}
+  .ekle{display:flex;gap:6px;margin-top:10px}
+  .ekle input{flex:1;font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:#fff}
+  .ekle button{font:inherit;font-weight:600;padding:7px 12px;border:1px solid #d6d2c9;background:#fff;border-radius:9px;cursor:pointer}
+  .ekle button:hover{background:var(--acc);border-color:var(--acc);color:#fff}
   @media (max-width:980px){
     #hero,.iki{grid-template-columns:1fr} .izgara{grid-template-columns:1fr 1fr} .katlar{grid-template-columns:1fr 1fr}
     #sekmeler a{padding:7px 8px} #marka small,#durumChip{display:none}
@@ -208,6 +226,7 @@
     <a href="#elektronik" data-s="elektronik">Elektronik</a>
     <a href="#malzeme" data-s="malzeme">Malzeme</a>
     <a href="#montaj" data-s="montaj">Baskı & Montaj</a>
+    <a href="#yazilim" data-s="yazilim">Yazılım</a>
     <a href="#indir" data-s="indir">İndir</a>
   </nav>
   <div class="bosluk"></div>
@@ -400,6 +419,30 @@
           </table>
         </div>
         <div class="uyari"><b>Önemli:</b> Gövde ile alt kapak yalnızca yük hücresi üzerinden bağlı. Hiçbir yerde birbirine değmemeli; değerse tartı yanlış ölçer.</div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ============ YAZILIM ============ -->
+<main class="sayfa" id="s-yazilim">
+  <div class="kap">
+    <div class="ust-baslik">
+      <div><h2>Yazılım</h2><p>ESP32-S3 yazılımı henüz başlamadı. Unutulmaması gerekenler burada; işaretledikçe ve not ekledikçe <code>yazilim/yapilacaklar.json</code> dosyasına kaydedilir, repoyla birlikte taşınır.</p></div>
+      <div style="min-width:240px"><div class="satir" style="justify-content:space-between"><b id="yzOzet">—</b><span class="etiket" id="yzTarih"></span></div><div class="yzIlerleme"><i id="yzBar" style="width:0"></i></div></div>
+    </div>
+    <div class="iki">
+      <div id="yzGruplar"></div>
+      <div>
+        <div class="kart" style="padding:14px 16px;margin-bottom:12px">
+          <h3 style="font-size:15.5px;margin-bottom:6px">Pin haritası (ESP32-S3)</h3>
+          <table id="yzPin"></table>
+        </div>
+        <div class="kart" style="padding:14px 16px">
+          <h3 style="font-size:15.5px;margin-bottom:6px">Ekran tasarımı</h3>
+          <p style="margin:0;color:var(--mut);font-size:13px">Arayüz, 3B modeldeki ekran demosundaki tasarımla aynı olacak: mod adı, süre, pil göstergesi köşede, büyük gramaj, ilerleme çubuğu, akış hızı.</p>
+          <a class="btn" href="#model" style="margin-top:10px">Demoyu gör</a>
+        </div>
       </div>
     </div>
   </div>
@@ -887,10 +930,59 @@ function indirCiz(boy = {}){
 }
 indirCiz();
 
+// ================= yazilim notlari =================
+let yz = null;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function yzYukle(){ fetch('yazilim/yapilacaklar.json?t=' + Date.now()).then(r => r.json()).then(j => { yz = j; yzCiz(); }).catch(() => {}); }
+function yzKaydet(){
+  fetch('/yazilim/kaydet', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(yz)})
+    .then(r => { if (!r.ok) throw 0; $('#yzTarih').textContent = 'kaydedildi'; })
+    .catch(() => { $('#yzTarih').textContent = 'kaydedilemedi!'; });
+}
+function yzCiz(){
+  const tum = yz.gruplar.flatMap(g => g.maddeler), biten = tum.filter(m => m.bitti).length;
+  $('#yzOzet').textContent = `${biten} / ${tum.length} tamamlandı`;
+  $('#yzBar').style.width = (tum.length ? biten / tum.length * 100 : 0) + '%';
+  $('#yzTarih').textContent = 'güncelleme ' + (yz.guncelleme || '—');
+  $('#yzGruplar').innerHTML = yz.gruplar.map((g, gi) => `
+    <div class="kart yzGrup">
+      <h3>${esc(g.baslik)} <small>${g.maddeler.filter(m => m.bitti).length}/${g.maddeler.length}</small></h3>
+      ${g.maddeler.map((m, mi) => `
+        <label class="madde ${m.bitti ? 'bitti' : ''}">
+          <input type="checkbox" data-g="${gi}" data-m="${mi}" ${m.bitti ? 'checked' : ''}>
+          <div><b>${esc(m.metin)}</b>${m.detay ? `<span>${esc(m.detay)}</span>` : ''}</div>
+          <button class="sil" data-g="${gi}" data-m="${mi}" title="Sil">×</button>
+        </label>`).join('')}
+      <form class="ekle" data-g="${gi}"><input placeholder="Not ekle…" maxlength="200"><button>Ekle</button></form>
+    </div>`).join('');
+  $$('#yzGruplar input[type=checkbox]').forEach(i => i.onchange = () => { yz.gruplar[i.dataset.g].maddeler[i.dataset.m].bitti = i.checked; yzCiz(); yzKaydet(); });
+  $$('#yzGruplar .sil').forEach(b => b.onclick = e => {
+    e.preventDefault();
+    const m = yz.gruplar[b.dataset.g].maddeler[b.dataset.m];
+    if (!confirm(`"${m.metin}" silinsin mi?`)) return;
+    yz.gruplar[b.dataset.g].maddeler.splice(b.dataset.m, 1); yzCiz(); yzKaydet();
+  });
+  $$('#yzGruplar .ekle').forEach(f => f.onsubmit = e => {
+    e.preventDefault();
+    const v = f.querySelector('input').value.trim(); if (!v) return;
+    yz.gruplar[f.dataset.g].maddeler.push({metin:v, detay:'', bitti:false}); yzCiz(); yzKaydet();
+  });
+}
+function yzPinCiz(){
+  if (!semaVeri) return;
+  const rows = [];
+  for (const [net, uclar] of Object.entries(semaVeri.netler)) for (const u of uclar) if (u.startsWith('U4.') && /IO|USB/.test(u)) rows.push([u.slice(3), net]);
+  rows.sort((a, b) => dog(a[0], b[0]));
+  $('#yzPin').innerHTML = '<tr><th>Pin</th><th>Görev</th></tr>' + rows.map(([p, n]) => `<tr><td><code>${p}</code></td><td class="net">${n}</td></tr>`).join('');
+}
+yzYukle();
+setInterval(() => { if ($('#s-yazilim').classList.contains('on')) yzPinCiz(); }, 2000);
+
 // ================= sayfa yonlendirme =================
 function git(){
   const s = (location.hash || '#genel').slice(1);
-  const ad = ['genel','model','elektronik','malzeme','montaj','indir'].includes(s) ? s : 'genel';
+  const ad = ['genel','model','elektronik','malzeme','montaj','yazilim','indir'].includes(s) ? s : 'genel';
+  if (ad === 'yazilim') { yzYukle(); yzPinCiz(); }
   $$('.sayfa').forEach(e => e.classList.toggle('on', e.id === 's-' + ad));
   $$('#sekmeler a').forEach(a => a.classList.toggle('on', a.dataset.s === ad));
   if (ad === 'genel') { pHedef = 0; $('#patlatBtn').classList.remove('on'); $('#heroSahne').prepend(sahneKutu); otoDon = true; if (cam === oCam) kameraDegis(false); bak('vitrin', 290); }

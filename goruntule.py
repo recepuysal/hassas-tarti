@@ -129,6 +129,27 @@ class H(http.server.SimpleHTTPRequestHandler):
             self.path = "/viewer.html"
         super().do_GET()
 
+    def do_POST(self):
+        # yazilim notlari: sayfadan isaretlenen / eklenen maddeler dosyaya yazilir (repo ile tasinir)
+        if self.path.startswith("/yazilim/kaydet"):
+            try:
+                n = int(self.headers.get("Content-Length", 0))
+                veri = json.loads(self.rfile.read(n).decode("utf-8"))
+                assert isinstance(veri.get("gruplar"), list)
+                veri["guncelleme"] = time.strftime("%Y-%m-%d")
+                with open(os.path.join(DIR, "yazilim", "yapilacaklar.json"), "w", encoding="utf-8") as f:
+                    json.dump(veri, f, ensure_ascii=False, indent=2)
+                self.send_response(200)
+                self.end_headers()
+                self.wfile.write(b"ok")
+            except Exception as e:
+                self.send_response(400)
+                self.end_headers()
+                self.wfile.write(str(e).encode())
+            return
+        self.send_response(404)
+        self.end_headers()
+
     def end_headers(self):
         self.send_header("Cache-Control", "no-store")
         super().end_headers()

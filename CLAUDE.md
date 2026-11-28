@@ -18,6 +18,7 @@ CAD'de zorlanıyor → modeli biz kodla üretiyoruz, o STEP'i Shapr3D'de açıyo
 | `Goruntule.bat` / `Kur.bat` | Sayfayı başlat / yeni PC'de kurulum (Python 3.12 + CadQuery) |
 | `elektronik/sema_uret.py` | KiCad şemasını kodla üretir → `tarti.kicad_sch`, `sema.json` |
 | `elektronik/kontrol.py` | KiCad ERC + netlist'i tasarımla (`sema.json`) karşılaştırır — her şema değişikliğinden sonra çalıştır |
+| `yazilim/yapilacaklar.json` | Yazılım yapılacaklar listesi; sayfadaki "Yazılım" sekmesinden işaretlenir/eklenir (POST /yazilim/kaydet). Yeni yazılım kararı çıkınca buraya madde ekle |
 | `elektronik/kaynak/AD7193.kicad_sym` | AD7193 sembolü (iş yeri kartından alınmış; iş yeri şeması repoda YOK) |
 
 ## Doğrulama alışkanlıkları
