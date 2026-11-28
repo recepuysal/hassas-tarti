@@ -26,7 +26,7 @@ LC_L, LC_W, LC_H = 80.0, 12.7, 12.7
 LC_DELIK_UC = (5.0, 20.0)      # delik merkezlerinin uca uzakligi
 ALT_TAKOZ = 3.0
 M4 = 4.5                       # kapak -> hucre (alttan M4 havsa)
-M3_INSERT = 4.2                # govde takozu: M3 sicak gomme somun deligi
+M3_INSERT = 4.0                # M3 sicak gomme somun: robotizmo Izmo3872, dis cap 4,5 mm, boy 3 mm -> delik O4,0 (derinlik >= 4)
 
 # ---- Ekran: ST7789 1.47" ----
 # GMT147-01M uretici cizimi (goldenmorninglcd.com): PCB 20.96x44x1.2, LCM 19.39x36.28x1.54,
