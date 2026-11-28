@@ -952,12 +952,12 @@ function sZoom(k, cx = sKutu.clientWidth / 2, cy = sKutu.clientHeight / 2){
   const ns = Math.min(12, Math.max(0.1, sz.s * k));
   sz.x = cx - (cx - sz.x) * ns / sz.s; sz.y = cy - (cy - sz.y) * ns / sz.s; sz.s = ns; sUygula();
 }
-sKutu.addEventListener('wheel', e => { e.preventDefault(); const r = sKutu.getBoundingClientRect(); sZoom(e.deltaY < 0 ? 1.15 : 1/1.15, e.clientX - r.left, e.clientY - r.top); }, {passive:false});
+sKutu.addEventListener('wheel', e => { if (elkMod === '3d') return; e.preventDefault(); const r = sKutu.getBoundingClientRect(); sZoom(e.deltaY < 0 ? 1.15 : 1/1.15, e.clientX - r.left, e.clientY - r.top); }, {passive:false});
 let sur = null;
-sKutu.addEventListener('pointerdown', e => { if (e.target.closest('#semaArac,#semaLejant')) return; sur = {x:e.clientX - sz.x, y:e.clientY - sz.y}; sKutu.classList.add('surukle'); sKutu.setPointerCapture(e.pointerId); });
+sKutu.addEventListener('pointerdown', e => { if (e.target.closest('#semaArac,#semaLejant,#elkGorunum,#pcbYuz,#kart3d')) return; sur = {x:e.clientX - sz.x, y:e.clientY - sz.y}; sKutu.classList.add('surukle'); sKutu.setPointerCapture(e.pointerId); });
 sKutu.addEventListener('pointermove', e => { if (!sur) return; sz.x = e.clientX - sur.x; sz.y = e.clientY - sur.y; sUygula(); });
 sKutu.addEventListener('pointerup', () => { sur = null; sKutu.classList.remove('surukle'); });
-sKutu.addEventListener('dblclick', e => { const r = sKutu.getBoundingClientRect(); sZoom(2, e.clientX - r.left, e.clientY - r.top); });
+sKutu.addEventListener('dblclick', e => { if (e.target.closest('#elkGorunum,#pcbYuz,#kart3d,#semaArac')) return; const r = sKutu.getBoundingClientRect(); sZoom(2, e.clientX - r.left, e.clientY - r.top); });
 $('#semaSigdir').onclick = sSigdir; $('#semaArti').onclick = () => sZoom(1.4); $('#semaEksi').onclick = () => sZoom(1/1.4);
 
 const dog = (a, b) => String(a).localeCompare(String(b), 'tr', {numeric:true});
