@@ -52,6 +52,8 @@ CAD'de zorlanıyor → modeli biz kodla üretiyoruz, o STEP'i Shapr3D'de açıyo
 - Pil/şarj: IO1 = VBAT/2 (1M/1M), IO14 = VBUS_DET (100k/100k), IO2 = STAT (10k/20k bölücü — STAT doluyken
   5 V verir, doğrudan GPIO'ya bağlanmaz). USB yok → %, USB + STAT 0 → şarj, USB + STAT 1 → doldu.
 - Pinler: LCD SCK12 MOSI11 CS10 DC9 RST8 BL7 · AD SCK4 DIN5 DOUT6 CS15 · TOUCH 17/18 · LED16 · USB 19/20.
+- **Dil kararı AÇIK:** Rust (esp-idf-svc, std — no_std esp-hal değil) mi Arduino/C++ mı, kullanıcı kararsız. Karşılaştırma yazilim/yapilacaklar.json Kurulum'da.
+- OTA güç kesintisi: A/B yuva + otadata çift kopya → eski sürüm korunur; brownout açık; USB-Serial-JTAG (OTG değil) ile her zaman USB kurtarma; isteğe bağlı factory bölümü; iki test maddesi var.
 - **OTA zorunlu** (kullanıcı kararı): iki OTA yuvalı bölüm tablosu + rollback ilk günden; geliştirmede espota, kullanıcıda GitHub Releases + HTTPS; pil <%30 ve USB yoksa güncelleme yok.
 - Tuşlar: sol = güç/dara (kısa dara, uzun kapat), sağ = sayaç/mod (kısa başlat/durdur, çift sıfırla, uzun mod).
 

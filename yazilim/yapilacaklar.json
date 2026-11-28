@@ -5,6 +5,11 @@
       "baslik": "Kurulum",
       "maddeler": [
         {
+          "metin": "AÇIK KARAR: dil — Rust (esp-idf-svc, std) mi, Arduino / C++ mı?",
+          "detay": "Rust: modlar/tuşlar/uyku durum makinesi çok temiz, tip güvenliği, LoRa projesinden toolchain hazır; AD7193 sürücüsü ve WiFi kurulum sayfası elle yazılır, derleme yavaş. Arduino: en hızlı başlangıç, LovyanGFX / WiFiManager / ArduinoOTA hazır; büyüdükçe bakım zorlaşır. Rust seçilirse no_std esp-hal DEĞİL, esp-idf-svc (OTA + rollback + HTTPS olgun).",
+          "bitti": false
+        },
+        {
           "metin": "PlatformIO projesi: ESP32-S3-WROOM-1 N16R8 (16 MB flash, 8 MB PSRAM)",
           "detay": "board: esp32-s3-devkitc-1, flash 16MB, psram opi; USB CDC on boot açık (yerel USB IO19/IO20 ile programlama)",
           "bitti": false
@@ -160,6 +165,21 @@
           "bitti": false
         },
         {
+          "metin": "Güç kesilirse: A/B yuva sayesinde eski yazılım bozulmaz — yuva değişimini EN SONA bırak",
+          "detay": "Yeni yazılım boştaki yuvaya yazılır; çalışan yuvaya dokunulmaz. esp_ota_end() imajı (SHA-256) doğrulamadan ve esp_ota_set_boot_partition() çağrılmadan otadata değişmez. İndirme/yazma ortasında güç giderse cihaz eski sürümle açılır, güncelleme baştan denenir.",
+          "bitti": false
+        },
+        {
+          "metin": "otadata da güvenli: iki kopya + sıra no + CRC (ESP-IDF yerleşik)",
+          "detay": "Yuva değişimi anında güç gitse bile geçerli son kopya kullanılır; ekstra iş gerekmez, sadece kendi otadata yazma kodu YAZMA.",
+          "bitti": false
+        },
+        {
+          "metin": "Kahverengi düşme (brownout) koruması açık kalsın",
+          "detay": "WiFi gönderimi anlık ~300–500 mA çeker; zayıf pilde gerilim çöker. Brownout dedektörü açık + güncelleme öncesi pil/USB şartı (aşağıda) bunu önler.",
+          "bitti": false
+        },
+        {
           "metin": "Geri dönüş (rollback): yeni yazılım açılışta kendini doğrulamazsa eskiye dön",
           "detay": "CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE; ekran + AD7193 + tuşlar çalışınca esp_ota_mark_app_valid_cancel_rollback()",
           "bitti": false
@@ -191,6 +211,26 @@
         },
         {
           "metin": "Sürüm numarası: derlemede gömülü (ör. v1.0.3), ayarlar ekranında görünsün",
+          "detay": "",
+          "bitti": false
+        },
+        {
+          "metin": "Kurtarma: USB-Serial-JTAG kullan (TinyUSB / USB-OTG modu KULLANMA)",
+          "detay": "Böylece yazılım tamamen bozulsa bile esptool/espflash USB'den cihazı indirme moduna sokup yeniden yükleyebilir — kasayı açmak gerekmez. Son çare: kasa açılıp BOOT + RESET. ESP32-S3'ün ROM bootloader'ı silinemez, cihaz 'tuğla' olmaz.",
+          "bitti": false
+        },
+        {
+          "metin": "İsteğe bağlı: küçük 'factory' kurtarma bölümü (~1,5 MB)",
+          "detay": "Sadece WiFi + OTA yapan minimal yazılım; iki OTA yuvası da bozulursa buradan açılır. 16 MB flash'ta yer var.",
+          "bitti": false
+        },
+        {
+          "metin": "TEST: indirme ortasında gücü kes → cihaz eski sürümle açılmalı",
+          "detay": "",
+          "bitti": false
+        },
+        {
+          "metin": "TEST: kasıtlı bozuk sürüm yükle (doğrulamayı geçmesin) → otomatik eskiye dönmeli",
           "detay": "",
           "bitti": false
         }
