@@ -130,12 +130,21 @@ for ty in TUS_Y:
                        tavan_alt - TTP_CERCEVE - 0.1, tavan_alt + 0.1))  # kablo/pin cikisi
     govde = govde.union(cer)
     govde = govde.cut(rrect(TTP_X, TTP_Y, TTP_CEP + 0.01, 0.5, SERIT / 2, ty, tavan_alt - 0.01))
-# yuk hucresi hareketli uc takozu (tavandan sarkar) + M3 sicak gomme somun delikleri
-govde = govde.union(kutu(lc_x0, lc_x0 + 25, lc_cy - LC_W / 2 - 2, lc_cy + LC_W / 2 + 2,
+# yuk hucresi hareketli uc takozu (tavandan sarkar) + GOMULU M3 SOMUN (yandan surulur)
+# Takoz sadece ~2,8 mm: sicak gomme somuna yetmez. Normal M3 somun (2,4 mm) +Y yonunden kanala surulur,
+# vida alttan (M3x16) yuk hucresinin deliginden gecip somuna girer.
+SOMUN_AA, SOMUN_T = 5.5 + 0.25, 2.4 + 0.2
+_tk_y1 = lc_cy + LC_W / 2 + 2
+govde = govde.union(kutu(lc_x0, lc_x0 + 25, lc_cy - LC_W / 2 - 2, _tk_y1,
                          ust_takoz_z0, ANA_Z - TAVAN + 0.1))
 for d in LC_DELIK_UC:
-    govde = govde.cut(cq.Workplane("XY").workplane(offset=ust_takoz_z0 - 0.1)
-                      .center(lc_x0 + d, lc_cy).circle(M3_INSERT / 2).extrude(ust_takoz_h - 0.4))
+    hx = lc_x0 + d
+    govde = govde.cut(cq.Workplane("XY").workplane(offset=ust_takoz_z0 - 0.1).center(hx, lc_cy)
+                      .circle(3.4 / 2).extrude((ANA_Z - TAVAN) + 0.6 - ust_takoz_z0 + 0.1))   # vida ucu payi
+    _sz0 = ust_takoz_z0 + 0.4
+    govde = govde.cut(cq.Workplane("XY").workplane(offset=_sz0).center(hx, lc_cy)
+                      .transformed(rotate=(0, 0, 90)).polygon(6, SOMUN_AA / 0.8660254).extrude(SOMUN_T))
+    govde = govde.cut(kutu(hx - SOMUN_AA / 2, hx + SOMUN_AA / 2, lc_cy, _tk_y1 + 1, _sz0, _sz0 + SOMUN_T))  # surme kanali
 # USB-C: arka duvar (X=L, seridin karsisi), tam ortada = yuk hucresi ekseninde
 govde = govde.cut(cq.Workplane("YZ").workplane(offset=L - DUVAR - 1).center(USB_Y, USB_Z)
                   .rect(9.5, 3.8).extrude(DUVAR + 2).edges("|X").fillet(1.5))
@@ -177,6 +186,9 @@ for d in LC_DELIK_UC:
                       .workplane(offset=2.26).circle(M4 / 2).loft())  # havsa
 for fx, fy in [(14, 14), (L - 14, 14), (14, W - 14), (L - 14, W - 14)]:
     kapak = kapak.cut(cq.Workplane("XY").workplane(offset=-0.01).center(fx, fy).circle(5).extrude(1.0))
+# hareketli uctaki M3 vida baslari icin kapakta cep (bas kapaga degmesin -> tarti yanlis olcmesin)
+for d in LC_DELIK_UC:
+    kapak = kapak.cut(cq.Workplane("XY").workplane(offset=KAPAK_T - 1.8).center(lc_x0 + d, lc_cy).circle(7.5 / 2).extrude(2))
 # alt yuz yazisi (alttan bakinca duz okunur), 0.6 mm gomme
 _alt = cq.Plane(origin=(L / 2, 0, 0), xDir=(-1, 0, 0), normal=(0, 0, -1))
 # tarti one (ekran tarafina) dogru devrilince duz okunur: yazi Y boyunca, ust tarafi ekrana bakar
@@ -240,7 +252,7 @@ pcb = (kutu(PCB_X0, PCB_X1, PCB_Y0, PCB_Y1, PCB_UST - PCB_T, PCB_UST)
 pcb = pcb.cut(kutu(uk_x0 - 3, L, UK_VIDA[0][1] - 7, UK_VIDA[1][1] + 7, 0, 30))  # USB karti icin centik
 # PCB montaji: 4x M3, kart tavandan sarkan boslara alttan vidalanir (govdede sicak gomme somun)
 PCB_DELIK_KENAR = 4.0
-PCB_BOS_D = 7.0
+PCB_BOS_D = 8.0   # sicak gomme somun etrafinda >= 1,9 mm duvar
 PCB_DELIKLER = [(PCB_X0 + PCB_DELIK_KENAR, PCB_Y0 + PCB_DELIK_KENAR), (PCB_X1 - PCB_DELIK_KENAR, PCB_Y0 + PCB_DELIK_KENAR),
                 (PCB_X0 + PCB_DELIK_KENAR, PCB_Y1 - PCB_DELIK_KENAR), (PCB_X1 - PCB_DELIK_KENAR, PCB_Y1 - 9.0)]  # sag-arka delik ESP32 anten bolgesi disinda (pcb_uret.py)
 for px, py_ in PCB_DELIKLER:

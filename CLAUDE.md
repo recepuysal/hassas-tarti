@@ -41,6 +41,7 @@ CAD'de zorlanıyor → modeli biz kodla üretiyoruz, o STEP'i Shapr3D'de açıyo
 - Pil PX505060, vidalı tutucu (2× M3), ana bölmede ortalı (önde). Ana PCB 80×50 R3, yük hücresinin arkasında,
   4× M3 tavandan sarkan bos (üst yüz tavana bakar, 8 mm bileşen payı).
 - USB-C: ayrı 12×15 mm 4P kart (robiz RBZ.100.026: V D− D+ G, **CC dirençleri yok**), raf + kelepçe 2× M3.
+- Yük hücresi gövde bağlantısı: takoz yalnız 2,8 mm → sıcak gömme somun YOK; yandan sürülen normal M3 somun cebi, alttan M3×16 vida; kapakta vida başı cepleri (baş kapağa değmesin). Sıcak gömme somun ölçüsü (pil/USB/PCB, Ø4,2 varsayım) kullanıcıdan bekleniyor; PCB bosları Ø8.
 - Yük hücresi motorobit 5 kg 80×12,7×12,7, 1 mV/V — **delik ölçüleri doğrulanmadı** (M4, uçtan 5/20 mm varsayım).
 - Su: etek altında damlama oluğu, tartma yüzeyinde 0,5 mm silikon ped cebi; alt kapakta "HASSAS TARTI" yazısı.
 
