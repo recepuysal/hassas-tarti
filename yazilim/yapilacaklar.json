@@ -245,6 +245,11 @@
       "baslik": "İleride",
       "maddeler": [
         {
+          "metin": "USB-C kartını CC dirençli olanla değiştir (6 pin: VBUS GND CC1 CC2 D+ D− ya da '5.1k' yazan)",
+          "detay": "Şu anki 4 pinli kartta 5,1 kΩ CC dirençleri yok: USB-A → C kabloyla şarj OLUR, USB-C → C kabloyla (yeni telefon/laptop şarj aletleri) şarj OLMAZ. Yeni kart gelince: ölçüsünü kontrol et (kasa yuvası 12×15 mm), CC pinleri karta çıkıyorsa şemaya 2× 5,1 kΩ ekle.",
+          "bitti": false
+        },
+        {
           "metin": "BLE: telefona bağlanıp tartım geçmişi",
           "detay": "",
           "bitti": false

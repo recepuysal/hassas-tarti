@@ -62,3 +62,4 @@ CAD'de zorlanıyor → modeli biz kodla üretiyoruz, o STEP'i Shapr3D'de açıyo
 2. Deneme baskısı (ekran şeridi kesiti + tolerans testi).
 3. ESP32-S3 yazılımı (tartım, sayaç, akış, modlar, uyku, pil göstergesi — demo `viewer.html` ekranCiz()).
 4. Yük hücresi deliklerini ölç, modele işle.
+5. USB-C kartı şimdilik 4 pinli (CC direnci yok) ile devam — kullanıcı kararı. Sadece USB-A → C kabloyla şarj/yükleme. İleride CC dirençli 6 pinli karta geçilecek (notlarda).
