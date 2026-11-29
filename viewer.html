@@ -265,10 +265,10 @@
       <div class="kart" id="bilgi">
         <span class="etiket sira" style="align-self:flex-start">● Tasarım aşamasında · PCB sırada</span>
         <h1>Hassas Tartı</h1>
-        <p class="slogan">0,1 g çözünürlüklü, dokunmatik kontrollü, şarj edilebilir masaüstü tartı. Mekanik tasarım, şema ve dosyaların tamamı açık.</p>
+        <p class="slogan">2 kg kapasiteli, 0,1 g çözünürlüklü, dokunmatik kontrollü, şarj edilebilir masaüstü tartı. Mekanik tasarım, şema ve dosyaların tamamı açık.</p>
         <div class="olcular">
           <div class="olcu"><b>152 × 130 × 26</b><span>mm · dış ölçü</span></div>
-          <div class="olcu"><b>5 kg / 0,1 g</b><span>kapasite / çözünürlük</span></div>
+          <div class="olcu"><b>2 kg / 0,1 g</b><span>kapasite / çözünürlük</span></div>
           <div class="olcu"><b>2000 mAh</b><span>LiPo · USB-C şarj</span></div>
           <div class="olcu"><b>~15–20 µA</b><span>uyku tüketimi (hedef)</span></div>
         </div>
@@ -316,7 +316,7 @@
       <div class="kart acik">
         <h3 style="font-size:16px">Açık konular</h3>
         <ul>
-          <li><b>Yük hücresi delikleri</b> ölçülmedi; M4, uçlardan 5 ve 20 mm varsayıldı.</li>
+          <li><b>Yük hücresi 2 kg'a geçilecek</b> (aynı ölçü, 2,5× daha güçlü sinyal); delikleri ölçülmedi, M4 uçtan 5/20 mm varsayıldı.</li>
           <li><b>USB-C kartında 5,1 kΩ CC dirençleri yok</b>; C-C kabloyla şarj olmaz. Dirençli kart önerilir.</li>
           <li><b>Deneme baskısı</b> yapılmadı; ekran, TTP223 ve USB cepleri gerçek parçalarla denenmeli.</li>
           <li><b>TTP223</b> düşük güç modunda kullanılmalı.</li>
@@ -593,7 +593,7 @@ const PARCALAR = [
   {ad:'pil_tutucu',  isim:'Pil tutucu',  renk:0xe8e8ec, bas:true,  bilgi:'Pili tavana sıkıştırır, 2× M3'},
   {ad:'usb_kelepce', isim:'USB kelepçe', renk:0xd9dbe0, bas:true,  bilgi:'USB-C kartını rafa bastırır, 2× M3'},
   {ad:'pleksi',      isim:'Pleksi',      renk:0xd8ecff, bas:false, saydam:true, bilgi:'24 × 39 × 1 mm, R3 · lazer kesim'},
-  {ad:'yuk_hucresi', isim:'Yük hücresi', renk:0xd09a3a, bas:false, bilgi:'5 kg tek nokta, 80 × 12,7 × 12,7'},
+  {ad:'yuk_hucresi', isim:'Yük hücresi', renk:0xd09a3a, bas:false, bilgi:'2 kg tek nokta (önerilen), 80 × 12,7 × 12,7'},
   {ad:'pil',         isim:'Pil',         renk:0x4a80d9, bas:false, bilgi:'PX505060 · 3,7 V 2000 mAh'},
   {ad:'pcb_alani',   isim:'Ana PCB',     renk:0x2fae4e, bas:false, bilgi:'80 × 50 mm, R3, 4× M3'},
   {ad:'usb_kart',    isim:'USB-C kart',  renk:0x2a4db3, bas:false, bilgi:'12 × 15 mm, V D− D+ G'},
@@ -601,7 +601,7 @@ const PARCALAR = [
   {ad:'ekran_kart',  isim:'Ekran kartı', renk:0x1d4fa6, bas:false, bilgi:'20,96 × 44 × 1,2 mm, 8 pin'},
 ];
 const MEKANIK = [
-  ['Yük hücresi 5 kg', '80 × 12,7 × 12,7 mm · motorobit', 1, 'Modül'],
+  ['Yük hücresi 2 kg', '80 × 12,7 × 12,7 mm · 5 kg'dan daha hassas (0,05 g kararlı, ±0,5 g); eldeki 5 kg geçici olarak da çalışır', 1, 'Modül'],
   ['GMT147-01M ekran', '1,47" ST7789 172×320', 1, 'Modül'],
   ['TTP223 dokunmatik modül', '15 × 11 mm', 2, 'Modül'],
   ['LiPo PX505060', '3,7 V 2000 mAh', 1, 'Modül'],

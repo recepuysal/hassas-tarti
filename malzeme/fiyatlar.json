@@ -2,7 +2,7 @@
   "aciklama": "Birim fiyatlar USD, tahmini (LCSC / AliExpress tipik). Sayfadan düzenlenir. kur > 0 ise TL karşılığı da gösterilir.",
   "kur": 0,
   "fiyat": {
-    "Yük hücresi 5 kg": 3.0,
+    "Yük hücresi 2 kg": 3.0,
     "GMT147-01M ekran": 4.0,
     "TTP223 dokunmatik modül": 0.3,
     "LiPo PX505060": 6.0,

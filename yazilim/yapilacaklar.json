@@ -55,6 +55,11 @@
       "baslik": "Ölçüm (AD7193)",
       "maddeler": [
         {
+          "metin": "Yük hücresi 2 kg (karar) — kalibrasyon katsayısı hücreye göre; kapasite sınırı 2000 g (üstünde 'aşırı yük' uyarısı)",
+          "detay": "5 kg'a göre 2,5× sinyal: 0,05 g kararlı okunur ama ekranda 0,1 g gösterilir. Çok noktalı kalibrasyon (100/500/1000 g) doğrusallığı iyileştirir.",
+          "bitti": false
+        },
+        {
           "metin": "AD7193 SPI sürücüsü: reset (40× 1), ID kontrolü",
           "detay": "SPI mode 3; DOUT/RDY ortak pin: dönüşüm bitince düşer",
           "bitti": false

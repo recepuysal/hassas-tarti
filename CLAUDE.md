@@ -42,7 +42,8 @@ CAD'de zorlanıyor → modeli biz kodla üretiyoruz, o STEP'i Shapr3D'de açıyo
   4× M3 tavandan sarkan bos (üst yüz tavana bakar, 8 mm bileşen payı).
 - USB-C: ayrı 12×15 mm 4P kart (robiz RBZ.100.026: V D− D+ G, **CC dirençleri yok**), raf + kelepçe 2× M3.
 - Yük hücresi gövde bağlantısı: takoz yalnız 2,8 mm → sıcak gömme somun YOK; yandan sürülen normal M3 somun cebi, alttan M3×16 vida; kapakta vida başı cepleri (baş kapağa değmesin). Sıcak gömme somun: https://www.robotizmo.net/insert-cakma-somun-m3-yukseklik-3mm (İzmo3872, M3, dış Ø4,5, boy 3 mm, pirinç) → delik Ø4,0 (M3_INSERT), derinlik ≥ 4 mm; PCB bosları Ø8.
-- Yük hücresi motorobit 5 kg 80×12,7×12,7, 1 mV/V — **delik ölçüleri doğrulanmadı** (M4, uçtan 5/20 mm varsayım).
+- **Karar: 2 kg yük hücresine geçilecek** (kullanıcı: "2 kg daha mantıklı"). Aynı 80×12,7×12,7 ölçü, model değişmez. 1 mV/V, 3,3 V → 1 g ≈ 1,65 µV; AD7193 ile 0,05 g kararlı, doğruluk ~±0,5 g (5 kg: ±1,5 g). Ekranda 0,1 g gösterilecek. Eldeki 5 kg geçici çalışır.
+- Yük hücresi (eldeki) motorobit 5 kg 80×12,7×12,7, 1 mV/V — **delik ölçüleri doğrulanmadı** (M4, uçtan 5/20 mm varsayım).
 - Su: etek altında damlama oluğu, tartma yüzeyinde 0,5 mm silikon ped cebi; alt kapakta "HASSAS TARTI" yazısı.
 
 ## Elektronik kararlar
@@ -72,5 +73,5 @@ CAD'de zorlanıyor → modeli biz kodla üretiyoruz, o STEP'i Shapr3D'de açıyo
    Ø3,8 / 4,0 / 4,2 + yük hücresi M3 somun cebi. (Kullanıcıya önerildi, henüz yapılmadı.)
 2. PCB: yerleşimi iyileştir, yolları çiz (Freerouting ya da elle; analog giriş, kristal, USB D+/D− elle), GND dökümü, anten bölgesi bakırsız.
 3. ESP32-S3 yazılımı — DİL KARARI AÇIK (Rust esp-idf-svc / Arduino C++). Notlar: yazilim/yapilacaklar.json (45+ madde).
-4. Yük hücresi deliklerini ölç (M4, uçtan 5/20 mm varsayım), modele işle.
+4. 2 kg yük hücresi al; deliklerini ölç (M4, uçtan 5/20 mm varsayım), modele işle.
 5. USB-C kartı şimdilik 4 pinli (CC direnci yok) — sadece USB-A → C kabloyla şarj/yükleme. İleride CC dirençli 6 pinli kart.
