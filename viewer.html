@@ -340,6 +340,7 @@
       <label><input id="izgara" type="checkbox"> Izgara</label>
       <label><input id="eksen" type="checkbox" checked> Eksen göstergesi</label>
       <label><input id="ekranAcik" type="checkbox" checked> Ekran demosu</label>
+      <button class="k" id="acilisBtn" style="padding:5px 8px">▶ Açılış animasyonu</button>
       <h4>İnceleme</h4>
       <label>Gövde saydam <input id="saydam" type="range" min="0" max="90" value="0"></label>
       <button class="k" id="patlatBtn" style="padding:6px 8px;font-weight:600">Patlatma görünümü · parçaları tanıt</button>
@@ -468,7 +469,8 @@
           <table id="yzPin"></table>
         </div>
         <div class="kart" style="padding:14px 16px">
-          <h3 style="font-size:15.5px;margin-bottom:6px">Ekran tasarımı</h3>
+          <h3 style="font-size:15.5px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center">Ekran tasarımı <button class="k" id="acilisBtn2">▶ Açılış</button></h3>
+          <canvas id="ekranOnizleme" width="640" height="344" style="width:100%;border-radius:10px;background:#050608;display:block;margin:6px 0 10px;box-shadow:0 0 0 6px #141518"></canvas>
           <p style="margin:0;color:var(--mut);font-size:13px">Arayüz, 3B modeldeki ekran demosundaki tasarımla aynı olacak: mod adı, süre, pil göstergesi köşede, büyük gramaj, ilerleme çubuğu, akış hızı.</p>
           <a class="btn" href="#model" style="margin-top:10px">Demoyu gör</a>
         </div>
@@ -805,8 +807,13 @@ let ekBaseZ = 0;
 function sahneYukle(){ fetch('sahne.json?t='+Date.now()).then(r => r.json()).then(s => {
   const e = s.ekran; ekMesh.scale.set(e.gy, e.gx, 1); ekBaseZ = e.z + 0.02; ekMesh.position.set(e.x, e.y, ekBaseZ);
 }).catch(() => {}); }
-const t0 = performance.now();
+const ACILIS = 3.4;                       // acilis animasyonu suresi (sn)
+let acilisBas = performance.now(), t0 = acilisBas + ACILIS * 1000;
+function acilisOynat(){ acilisBas = performance.now(); t0 = acilisBas + ACILIS * 1000; }
+const acilisVar = () => (performance.now() - acilisBas) / 1000 < ACILIS + 0.5;
 function ekranCiz(){
+  const ta = (performance.now() - acilisBas) / 1000;
+  if (ta < ACILIS) { acilisCiz(ekCv.getContext('2d'), ta); ekTex.needsUpdate = true; return; }
   const c = ekCv.getContext('2d'), W = ekCv.width;
   const sn = ((performance.now() - t0) / 1000) % 45;
   const g = sn < 3 ? 0 : Math.min(250, (sn - 3) * 7.5 * (1 - (sn - 3) / 120));
@@ -849,9 +856,103 @@ function ekranCiz(){
   c.fillStyle = '#f2a541'; c.fillRect(28, 262, (W - 56) * Math.min(1, g / 250), 14);
   c.font = '500 30px system-ui'; c.fillStyle = '#8a8f98'; c.textBaseline = 'top';
   c.fillText(`${akis.toFixed(1)} g/s`, 28, 292); c.textAlign = 'right'; c.fillText('hedef 250 g', W - 28, 292); c.textAlign = 'left';
+  const ta2 = (performance.now() - acilisBas) / 1000 - ACILIS;   // acilistan ana ekrana yumusak gecis
+  if (ta2 >= 0 && ta2 < 0.45) { c.fillStyle = `rgba(5,6,8,${1 - ta2 / 0.45})`; c.fillRect(0, 0, W, ekCv.height); }
   ekTex.needsUpdate = true;
 }
-setInterval(() => { ekMesh.visible = $('#ekranAcik').checked && gorunur.ekran_cam; if (ekMesh.visible && sahneKutu.offsetParent) ekranCiz(); }, 100);
+
+// ---- acilis animasyonu (cihaz acilirken; ayni surede AD7193 oturur ve dara alinir) ----
+function acilisCiz(c, t){
+  const W = 640, H = 344, cx = W / 2;
+  const e = (a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
+  const cik = x => 1 - Math.pow(1 - x, 3);
+  const karis = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
+  c.save();
+  c.fillStyle = '#050608'; c.fillRect(0, 0, W, H);
+
+  // 1) tarti kolu ortadan acilir; 2) agirlik duser, kol yaylanir; 3) kol yazinin altina cekilir
+  const carpma = 0.85;
+  const dip = t > carpma ? 15 * Math.exp(-5 * (t - carpma)) * Math.cos(17 * (t - carpma)) : 0;
+  const cek = cik(e(1.45, 1.95));
+  const bw = 380 * cik(e(0.05, 0.5)) * (1 - 0.42 * cek);
+  const yUc = 232 - 46 * cek, yOrta = yUc + 2 * dip * (1 - cek);
+  const renk = karis([58, 61, 68], [242, 165, 65], e(carpma, carpma + 0.25));
+  // destek ucgeni
+  c.globalAlpha = (1 - cek) * e(0.2, 0.5);
+  c.fillStyle = '#2a2c31'; c.beginPath(); c.moveTo(cx, 240); c.lineTo(cx - 14, 262); c.lineTo(cx + 14, 262); c.closePath(); c.fill();
+  c.globalAlpha = 1;
+  if (t > carpma && t < carpma + 0.6) {   // carpma parlamasi
+    c.shadowColor = '#f2a541'; c.shadowBlur = 24 * (1 - e(carpma, carpma + 0.6));
+  }
+  c.lineCap = 'round'; c.lineWidth = 6; c.strokeStyle = `rgb(${renk})`;
+  c.beginPath(); c.moveTo(cx - bw / 2, yUc); c.quadraticCurveTo(cx, yOrta, cx + bw / 2, yUc); c.stroke();
+  c.shadowBlur = 0;
+
+  // agirlik (kalibrasyon agirligi)
+  const dus = e(0.42, carpma);
+  if (t > 0.42 && t < 1.75) {
+    const yA = t < carpma ? -40 + (yUc - 3 - 34 + 40) * dus * dus : yUc + dip - 3 - 34;
+    c.globalAlpha = 1 - e(1.35, 1.7);
+    const s = 1 - 0.3 * e(1.35, 1.7);
+    c.translate(cx, yA + 17); c.scale(s, s); c.translate(-cx, -(yA + 17));
+    c.fillStyle = '#d6d9df'; c.beginPath(); c.roundRect(cx - 26, yA + 6, 52, 28, 7); c.fill();
+    c.strokeStyle = '#d6d9df'; c.lineWidth = 5; c.beginPath(); c.arc(cx, yA + 6, 9, Math.PI, 0); c.stroke();
+    c.fillStyle = '#050608'; c.font = '700 18px system-ui'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText('1 kg', cx, yA + 21);
+    c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1;
+  }
+  // carpma kivilcimlari
+  if (t > carpma && t < carpma + 0.35) {
+    const k = e(carpma, carpma + 0.35);
+    c.strokeStyle = `rgba(242,165,65,${1 - k})`; c.lineWidth = 3;
+    for (const [sx, yon] of [[-30, -1], [30, 1]]) for (const a of [-0.9, -0.5, -0.15]) {
+      const r1 = 10 + 26 * k, r2 = r1 + 12;
+      const ax = Math.cos(a) * yon, ay = Math.sin(a);
+      c.beginPath(); c.moveTo(cx + sx + ax * r1, yUc - 2 + ay * r1); c.lineTo(cx + sx + ax * r2, yUc - 2 + ay * r2); c.stroke();
+    }
+  }
+
+  // 4) "HASSAS TARTI" harf harf
+  c.font = '800 60px system-ui'; c.textBaseline = 'alphabetic'; c.textAlign = 'left';
+  const yazi = 'HASSAS TARTI', genis = c.measureText(yazi).width;
+  let x = cx - genis / 2;
+  for (let i = 0; i < yazi.length; i++) {
+    const h = yazi[i], k = cik(e(1.05 + i * 0.05, 1.3 + i * 0.05));
+    c.globalAlpha = k; c.fillStyle = i >= 7 ? '#f2a541' : '#ffffff';
+    c.fillText(h, x, 168 + 16 * (1 - k));
+    x += c.measureText(h).width;
+  }
+  c.globalAlpha = e(1.8, 2.1);
+  c.font = '500 22px system-ui'; c.fillStyle = '#8a8f98'; c.textAlign = 'center';
+  c.fillText('0,1 g hassasiyet  ·  v1.0', cx, 226);
+
+  // 5) dara alma + hazir
+  if (t > 2.05) {
+    const k = cik(e(2.1, 2.85));
+    c.globalAlpha = e(2.05, 2.2);
+    c.fillStyle = '#1b1e24'; c.beginPath(); c.roundRect(cx - 150, 270, 300, 8, 4); c.fill();
+    c.fillStyle = '#f2a541'; c.beginPath(); c.roundRect(cx - 150, 270, 300 * k, 8, 4); c.fill();
+    c.font = '600 22px system-ui'; c.textAlign = 'center';
+    if (t < 2.9) { c.fillStyle = '#8a8f98'; c.fillText('dara alınıyor' + '.'.repeat(1 + Math.floor(t * 6) % 3), cx, 310); }
+    else { c.fillStyle = '#3ecf8e'; c.fillText('hazır ✓', cx, 310); }
+  }
+  // 6) kararip ana ekrana gec
+  c.globalAlpha = 1;
+  if (t > 3.05) { c.fillStyle = `rgba(5,6,8,${e(3.05, ACILIS)})`; c.fillRect(0, 0, W, H); }
+  c.restore();
+}
+setInterval(() => { ekMesh.visible = $('#ekranAcik').checked && gorunur.ekran_cam; if (ekMesh.visible && sahneKutu.offsetParent && !acilisVar()) ekranCiz(); }, 100);
+// buyuk onizleme (Yazilim sekmesi): ayni tuvali kopyalar; acilis sirasinda her karede cizer
+(function onizle(){
+  const o = document.getElementById('ekranOnizleme');
+  if (o && o.offsetParent) {
+    if (acilisVar() || !sahneKutu.offsetParent) ekranCiz();
+    o.getContext('2d').drawImage(ekCv, 0, 0);
+  }
+  requestAnimationFrame(onizle);
+})();
+
+$('#acilisBtn').onclick = acilisOynat; $('#acilisBtn2').onclick = acilisOynat;
 
 // ---- patlatma gorunumu (istege bagli) ----
 const PATLAT = {alt_kapak:-45, yuk_hucresi:-18, usb_kelepce:6, pil_tutucu:4, pil:18, usb_kart:20, pcb_alani:30,
@@ -921,6 +1022,7 @@ function patlatUygula(){
 
 renderer.setAnimationLoop(() => {
   if (!sahneKutu.offsetParent) return;
+  if (acilisVar() && ekMesh.visible) ekranCiz();   // acilis animasyonu akici (her kare)
   patlatUygula();
   if (otoDon) { const v = cam.position.clone().sub(ctl.target); v.applyAxisAngle(new THREE.Vector3(0,0,1), 0.0016); cam.position.copy(ctl.target).add(v); }
   ctl.update();
@@ -1192,6 +1294,7 @@ function git(){
   if (ad === 'yazilim') { yzYukle(); yzPinCiz(); }
   $$('.sayfa').forEach(e => e.classList.toggle('on', e.id === 's-' + ad));
   $$('#sekmeler a').forEach(a => a.classList.toggle('on', a.dataset.s === ad));
+  if (ad === 'genel' || ad === 'yazilim') acilisOynat();
   if (ad === 'genel') { pHedef = 0; $('#patlatBtn').classList.remove('on'); $('#heroSahne').prepend(sahneKutu); otoDon = true; if (cam === oCam) kameraDegis(false); bak('vitrin', 290); }
   if (ad === 'model') { $('#modelSahne').append(sahneKutu); }
   requestAnimationFrame(() => { boyut(); if (ad === 'elektronik') sSigdir(); });

@@ -43,6 +43,11 @@
           "metin": "Ana ekran: demodaki tasarım",
           "detay": "Sol üst mod adı, sağ üst süre + pil göstergesi (köşede), ortada büyük gramaj, ilerleme çubuğu, altta akış (g/s) ve hedef",
           "bitti": false
+        },
+        {
+          "metin": "Açılış animasyonu (~3,4 sn): tartı kolu → 1 kg ağırlık düşer, kol yaylanır → 'HASSAS TARTI' harf harf → dara alınıyor → hazır ✓",
+          "detay": "Tasarım viewer.html acilisCiz(). Animasyon süresince AD7193 oturur ve dara alınır (bekleme gizlenir). LovyanGFX sprite + 30–60 fps; uykudan uyanınca kısa sürüm (~1 sn) yeterli. Ayarlardan kapatılabilsin.",
+          "bitti": false
         }
       ]
     },
