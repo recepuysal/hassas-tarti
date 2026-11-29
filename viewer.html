@@ -464,15 +464,15 @@
     <div class="iki">
       <div id="yzGruplar"></div>
       <div>
-        <div class="kart" style="padding:14px 16px;margin-bottom:12px">
-          <h3 style="font-size:15.5px;margin-bottom:6px">Pin haritası (ESP32-S3)</h3>
-          <table id="yzPin"></table>
-        </div>
-        <div class="kart" style="padding:14px 16px">
+        <div class="kart" style="padding:14px 16px;position:sticky;top:12px;z-index:1">
           <h3 style="font-size:15.5px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center">Ekran tasarımı <button class="k" id="acilisBtn2">▶ Açılış</button></h3>
           <canvas id="ekranOnizleme" width="640" height="344" style="width:100%;border-radius:10px;background:#050608;display:block;margin:6px 0 10px;box-shadow:0 0 0 6px #141518"></canvas>
           <p style="margin:0;color:var(--mut);font-size:13px">Arayüz, 3B modeldeki ekran demosundaki tasarımla aynı olacak: mod adı, süre, pil göstergesi köşede, büyük gramaj, ilerleme çubuğu, akış hızı.</p>
           <a class="btn" href="#model" style="margin-top:10px">Demoyu gör</a>
+        </div>
+        <div class="kart" style="padding:14px 16px;margin-top:12px">
+          <h3 style="font-size:15.5px;margin-bottom:6px">Pin haritası (ESP32-S3)</h3>
+          <table id="yzPin"></table>
         </div>
       </div>
     </div>
