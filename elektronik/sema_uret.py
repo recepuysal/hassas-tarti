@@ -127,7 +127,8 @@ def sym(lib_id):
         s[1] = Q(lib_id)
         if lib_id == "Tarti:AD7193":   # is yeri sembolunde pin tipleri bidirectional; ERC icin duzelt
             tip = {"AVDD": "power_in", "DVDD": "power_in", "AGND": "power_in", "DGND": "power_in",
-                   "REFIN1+": "input", "REFIN1-": "input", "BPDSW": "passive", "SYNC": "input"}
+                   "REFIN1+": "input", "REFIN1-": "input", "BPDSW": "passive", "SYNC": "input",
+                   "P0/REFIN2-": "input", "P1/REFIN2+": "input"}
             for sub in find(s, "symbol"):
                 for p in find(sub, "pin"):
                     n = str(find(p, "name")[0][1])
@@ -214,9 +215,6 @@ R("R3", "100k", "VBUS", "GND", s())
 C("C3", "1u", "VSYS", "GND", s())
 C("C4", "1u", "+3V3", "GND", s())
 C("C5", "10u", "+3V3", "GND", s())
-R("R4", "1M", "VBAT", "VBAT_ADC", s())    # 1M/1M: bolucu surekli ~2 uA ceker
-R("R5", "1M", "VBAT_ADC", "GND", s())
-C("C6", "100n", "VBAT_ADC", "GND", s())
 s = sira(25.4, 140.97, 11.43)
 R("R14", "100k", "VBUS", "VBUS_DET", s())     # USB algilama: 5 V -> 2,5 V
 R("R15", "100k", "VBUS_DET", "GND", s())
@@ -237,13 +235,13 @@ kutular.append(("İŞLEMCİ KATI  ·  ESP32-S3, USB, reset/boot, buzzer", 158, 1
 P("U4", "RF_Module:ESP32-S3-WROOM-1", "ESP32-S3-WROOM-1 (N16R8)", "RF_Module:ESP32-S3-WROOM-1",
   {"3V3": "+3V3", "GND": "GND", "EN": "EN", "IO0": "BOOT",
    "USB_D-": "USB_DN", "USB_D+": "USB_DP",
-   # Pin atamasi PCB yerlesimine gore (30 Kas): sol sutun -> ekran (bati), sag ust IO1/IO2 -> dokunmatik, TXD0/RXD0 -> AD7193 DOUT/DIN (CS acilista R10 ile 1), alt sira -> guc blogu (guney),
-   # sag sutun -> AD7193 (dogu). IO3/IO46 strap: IO3 yalniz eFuse JTAG secimiyle anlamli, IO46 BUZ (R17 ile acilista 0).
-   "IO1": "TOUCH1", "IO2": "TOUCH2",
-   "IO7": "LCD_BL", "IO15": "LCD_CS", "IO16": "LCD_DC", "IO17": "LCD_RST", "IO18": "LCD_MOSI", "IO8": "LCD_SCK",
-   "IO3": "VBUS_DET", "IO46": "BUZ", "IO9": "VBAT_ADC", "IO10": "CHG_STDBY", "IO11": "CHG_STAT",
-   "IO12": "I2C_SCL", "IO13": "I2C_SDA", "IO14": "AREG_EN", "IO21": "LED",
-   "TXD0": "AD_DOUT", "RXD0": "AD_DIN", "IO39": "AD_SCK", "IO38": "AD_CS"}, (213.36, 83.82))
+   # Pin atamasi PCB yerlesimine gore (30 Kas, kullanicinin ESP konumu: 90 derece, anten sagda).
+   # Sol sutun (bati) -> guc + analog + dokunmatik1; alt sira (guney) -> ekran + LED + dokunmatik2 + buzzer.
+   # Uyandirma: IO2 (dokunmatik2, RTC) + IO3 (USB, RTC). IO46 strap: CHG_STDBY (acik drenaj, pull-up yok).
+   "IO3": "VBUS_DET", "IO46": "CHG_STDBY", "IO9": "CHG_STAT", "IO10": "I2C_SDA", "IO11": "I2C_SCL",
+   "IO12": "AD_CS", "IO13": "AD_SCK", "IO14": "AD_DIN", "IO21": "AD_DOUT", "IO47": "AREG_EN", "IO48": "TOUCH1",
+   "IO38": "LCD_BL", "IO39": "LCD_CS", "IO40": "LCD_DC", "IO41": "LCD_RST", "IO42": "LCD_MOSI", "RXD0": "LCD_SCK",
+   "TXD0": "LED", "IO2": "TOUCH2", "IO1": "BUZ"}, (213.36, 83.82))
 s = sira(180.34, 137.16, 15.24)
 R("R6", "10k", "+3V3", "EN", s())
 C("C7", "1u", "EN", "GND", s())
@@ -254,7 +252,7 @@ s = sira(180.34, 157.48, 27.94)
 P("SW1", "Switch:SW_Push", "RESET (tact 5,1x5,1)", "Button_Switch_SMD:SW_SPST_TL3342", {"1": "EN", "2": "GND"}, s())
 P("SW2", "Switch:SW_Push", "BOOT (tact 5,1x5,1)", "Button_Switch_SMD:SW_SPST_TL3342", {"1": "BOOT", "2": "GND"}, s())
 P("D2", "Device:LED", "LED kırmızı", "LED_SMD:LED_0603_1608Metric", {"A": "LED_A", "K": "GND"}, s())
-# buzzer: dokunmatik tuslara sesli geri bildirim (dara, hedef, mod, dusuk pil). IO46 LEDC PWM ~2-4 kHz (IO46 strap: R17 ile acilista 0)
+# buzzer: dokunmatik tuslara sesli geri bildirim (dara, hedef, mod, dusuk pil). IO1 LEDC PWM ~2-4 kHz
 P("BZ1", "Device:Buzzer", "MLT-5020 (3 V manyetik)", "Buzzer_Beeper:MagneticBuzzer_CUI_CMT-8504-100-SMT",
   {"+": "+3V3", "-": "BUZ_N"}, (182.88, 177.8))
 P("D3", "Device:D_Small", "1N4148WS", "Diode_SMD:D_SOD-323", {"A": "BUZ_N", "K": "+3V3"}, (213.36, 177.8))
@@ -266,8 +264,10 @@ kutular.append(("ÖLÇÜM KATI  ·  AD7193, kristal, analog 3,3 V", 278, 16, 408
 P("U5", "Tarti:AD7193", "AD7193", "Package_SO:TSSOP-28_4.4x9.7mm_P0.65mm",
   {"MCLK1": "XTAL1", "MCLK2": "XTAL2", "SCLK": "AD_SCK", "CS": "AD_CS", "DIN": "AD_DIN", "DOUT/RDY": "AD_DOUT",
    "DVDD": "+3V3D", "DGND": "GND", "AVDD": "+3V3A", "AGND": "GNDA",
-   "REFIN1+": "EXC_P", "REFIN1-": "GNDA", "BPDSW": "GNDA", "SYNC": "+3V3D",
-   "AIN1": "AIN_P", "AIN2": "AIN_N", "P0/REFIN2-": "EXC_EN"}, (337.82, 76.2))
+   "REFIN1+": "GNDA", "REFIN1-": "GNDA", "BPDSW": "GNDA", "SYNC": "+3V3D",
+   # REFIN2 (P1/P0) kullanilir: kopru tarafinda (PCB yerlesimi). Kopru anahtari P3. AIN_P -> AIN2 (yazilimda isaret).
+   "P1/REFIN2+": "EXC_P", "P0/REFIN2-": "GNDA", "P3": "EXC_EN",
+   "AIN1": "AIN_N", "AIN2": "AIN_P"}, (337.82, 76.2))
 P("Y1", "Device:Crystal", "4.9152MHz", "Crystal:Crystal_SMD_HC49-SD", {"1": "XTAL1", "2": "XTAL2"}, (297.18, 121.92))
 P("U6", "Regulator_Linear:LP2985-3.3", "LP2985-3.3 (analog)", "Package_TO_SOT_SMD:SOT-23-5",
   {"VIN": "VSYS", "ON/~{OFF}": "AREG_EN", "GND": "GNDA", "BP": "AREG_BP", "VOUT": "+3V3A"}, (383.54, 121.92))
@@ -313,9 +313,9 @@ for i, net in enumerate(["GND", "+3V3", "VSYS", "VBAT", "+3V3A"]):
 for i, net in enumerate(["VBUS", "VSYS", "GND", "GNDA", "+3V3D", "VBAT_PIL"]):
     P(f"#FLG0{i + 1}", "power:PWR_FLAG", "PWR_FLAG", "", {"1": net}, (205.74 + i * 10.16, 205.74))
 yazilar.append(("Tüm bağlantılar net etiketleriyle yapılmıştır; aynı adı taşıyan etiketler birbirine bağlıdır.", 20, 280, 1.5))
-yazilar.append(("Güç yönetimi (anahtarsız): Açma = TTP223 sol (IO1, ext1 uyandırma). Kapama = uzun basma / zaman aşımı -> derin uyku.", 20, 259, 1.5))
-yazilar.append(("Uykuda: AREG_EN (IO14) = 0 -> LP2985 kapalı (AD7193 + köprü susar; önce AD7193 power-down komutu). AP2112K Iq ~55 uA, bölücü 1M/1M ~2 uA.", 20, 264, 1.5))
-yazilar.append(("Şarj durumu: IO3 (VBUS_DET) USB var mı; TP4056: IO11 CHRG = 0 şarj, IO10 STDBY = 0 doldu, ikisi 1 = sıcaklık/pil hatası (pull-up yalnız USB varken). Pil NTC (T) TP4056 TEMP: ~1-44 C dışında şarj durur. Pil: INA219 (I2C SDA IO13 / SCL IO12) akım + gerilim -> coulomb sayacı; IO9 = VBAT/2 yedek.", 20, 274, 1.5))
+yazilar.append(("Güç yönetimi (anahtarsız): Açma = TTP223 J6 (IO2, ext1 uyandırma). Kapama = uzun basma / zaman aşımı -> derin uyku.", 20, 259, 1.5))
+yazilar.append(("Uykuda: AREG_EN (IO47) = 0 -> LP2985 kapalı (AD7193 + köprü susar; önce AD7193 power-down komutu). AP2112K Iq ~55 uA.", 20, 264, 1.5))
+yazilar.append(("Şarj durumu: IO3 (VBUS_DET) USB var mı; TP4056: IO9 CHRG = 0 şarj, IO46 STDBY = 0 doldu, ikisi 1 = sıcaklık/pil hatası (pull-up yalnız USB varken). Pil NTC (T) TP4056 TEMP: ~1-44 C dışında şarj durur. Pil: INA219 (I2C SDA IO10 / SCL IO11) akım + gerilim -> coulomb sayacı.", 20, 274, 1.5))
 yazilar.append(("Uyku tüketimi ~65 uA (ESP32-S3 ~8 + 2x TTP223 + AP2112K ~55 + bölücü ~2) -> 1170 mAh pilde ~2 yıl. Parçalar depo önceliğiyle seçildi.", 20, 269, 1.5))
 
 

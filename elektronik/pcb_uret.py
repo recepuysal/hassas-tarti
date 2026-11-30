@@ -28,7 +28,7 @@ for blk in re.split(r"\(net\s*\(code", ns)[1:]:
 
 # ---- yerlesim (kart koordinati mm, aci derece): pcb_yer.py ----
 import sys; sys.path.insert(0, D)
-from pcb_yer import YER
+from pcb_yer import YER, KILITLI
 
 DELIKLER = [(4, 4), (W - 4, 9), (4, H - 4), (W - 4, H - 4)]   # kart koordinati; tarti.py PCB_DELIKLER ile esles
 mm = pcbnew.FromMM
@@ -73,6 +73,8 @@ for ref, (val, fpid) in sorted(comps.items()):
     if ref not in YER:
         eksik.append(f"{ref}: yer tanimli degil")
     fp.SetPosition(V(x, y)); fp.SetOrientationDegrees(a)
+    if ref in KILITLI:
+        fp.SetLocked(True)
     if fpid.endswith("SOT-23-8"):   # 0,65 mm adim: pedler arasi 0,15 mm (JLCPCB min 0,127) -> yerel aciklik
         fp.SetLocalClearance(mm(0.15))
     for pad in fp.Pads():

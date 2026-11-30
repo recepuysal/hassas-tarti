@@ -91,24 +91,6 @@
    "lib": "Device:C_Small"
   },
   {
-   "ref": "R4",
-   "deger": "1M",
-   "kilif": "R_0603_1608Metric",
-   "lib": "Device:R_Small"
-  },
-  {
-   "ref": "R5",
-   "deger": "1M",
-   "kilif": "R_0603_1608Metric",
-   "lib": "Device:R_Small"
-  },
-  {
-   "ref": "C6",
-   "deger": "100n",
-   "kilif": "C_0603_1608Metric",
-   "lib": "Device:C_Small"
-  },
-  {
    "ref": "R14",
    "deger": "100k",
    "kilif": "R_0603_1608Metric",
@@ -461,8 +443,6 @@
    "C3.2",
    "C4.2",
    "C5.2",
-   "R5.2",
-   "C6.2",
    "R15.2",
    "C19.2",
    "C21.2",
@@ -497,7 +477,6 @@
    "U2.BAT",
    "Q1.D",
    "C2.1",
-   "R4.1",
    "RS1.2",
    "U7.IN-",
    "TP4.1"
@@ -508,11 +487,11 @@
   ],
   "CHG_STAT": [
    "U2.~{CHRG}",
-   "U4.IO11"
+   "U4.IO9"
   ],
   "CHG_STDBY": [
    "U2.~{STDBY}",
-   "U4.IO10"
+   "U4.IO46"
   ],
   "VBAT_PIL": [
    "J2.1",
@@ -550,12 +529,6 @@
    "J6.1",
    "TP2.1"
   ],
-  "VBAT_ADC": [
-   "R4.2",
-   "R5.1",
-   "C6.1",
-   "U4.IO9"
-  ],
   "VBUS_DET": [
    "R14.2",
    "R15.1",
@@ -564,12 +537,12 @@
   "I2C_SDA": [
    "R18.2",
    "U7.SDA",
-   "U4.IO13"
+   "U4.IO10"
   ],
   "I2C_SCL": [
    "R19.2",
    "U7.SCL",
-   "U4.IO12"
+   "U4.IO11"
   ],
   "EN": [
    "U4.EN",
@@ -581,68 +554,68 @@
    "U4.IO0",
    "SW2.1"
   ],
+  "AD_CS": [
+   "U4.IO12",
+   "U5.CS",
+   "R10.2"
+  ],
+  "AD_SCK": [
+   "U4.IO13",
+   "U5.SCLK"
+  ],
+  "AD_DIN": [
+   "U4.IO14",
+   "U5.DIN"
+  ],
+  "AD_DOUT": [
+   "U4.IO21",
+   "U5.DOUT/RDY"
+  ],
+  "AREG_EN": [
+   "U4.IO47",
+   "U6.ON/~{OFF}",
+   "R13.1"
+  ],
   "TOUCH1": [
-   "U4.IO1",
+   "U4.IO48",
    "J5.2"
+  ],
+  "LCD_BL": [
+   "U4.IO38",
+   "J4.8"
+  ],
+  "LCD_CS": [
+   "U4.IO39",
+   "J4.7"
+  ],
+  "LCD_DC": [
+   "U4.IO40",
+   "J4.6"
+  ],
+  "LCD_RST": [
+   "U4.IO41",
+   "J4.5"
+  ],
+  "LCD_MOSI": [
+   "U4.IO42",
+   "J4.4"
+  ],
+  "LCD_SCK": [
+   "U4.RXD0",
+   "J4.3"
+  ],
+  "LED": [
+   "U4.TXD0",
+   "R7.1"
   ],
   "TOUCH2": [
    "U4.IO2",
    "J6.2"
   ],
-  "LCD_BL": [
-   "U4.IO7",
-   "J4.8"
-  ],
-  "LCD_CS": [
-   "U4.IO15",
-   "J4.7"
-  ],
-  "LCD_DC": [
-   "U4.IO16",
-   "J4.6"
-  ],
-  "LCD_RST": [
-   "U4.IO17",
-   "J4.5"
-  ],
-  "LCD_MOSI": [
-   "U4.IO18",
-   "J4.4"
-  ],
-  "LCD_SCK": [
-   "U4.IO8",
-   "J4.3"
-  ],
   "BUZ": [
-   "U4.IO46",
+   "U4.IO1",
    "Q3.G",
    "R17.1"
-  ],
-  "AREG_EN": [
-   "U4.IO14",
-   "U6.ON/~{OFF}",
-   "R13.1"
-  ],
-  "LED": [
-   "U4.IO21",
-   "R7.1"
-  ],
-  "AD_DOUT": [
-   "U4.TXD0",
-   "U5.DOUT/RDY"
-  ],
-  "AD_DIN": [
-   "U4.RXD0",
-   "U5.DIN"
-  ],
-  "AD_SCK": [
-   "U4.IO39",
-   "U5.SCLK"
-  ],
-  "AD_CS": [
-   "U4.IO38",
-   "U5.CS",
-   "R10.2"
   ],
   "LED_A": [
    "R7.2",
@@ -681,8 +654,10 @@
   ],
   "GNDA": [
    "U5.AGND",
+   "U5.REFIN1+",
    "U5.REFIN1-",
    "U5.BPDSW",
+   "U5.P0/REFIN2-",
    "U6.GND",
    "C11.2",
    "C12.2",
@@ -694,24 +669,24 @@
    "J3.1"
   ],
   "EXC_P": [
-   "U5.REFIN1+",
+   "U5.P1/REFIN2+",
    "Q2.D",
    "J3.4"
   ],
-  "AIN_P": [
-   "U5.AIN1",
-   "R8.2",
-   "C10.1"
+  "EXC_EN": [
+   "U5.P3",
+   "Q2.G",
+   "R11.2"
   ],
   "AIN_N": [
-   "U5.AIN2",
+   "U5.AIN1",
    "R9.2",
    "C10.2"
   ],
-  "EXC_EN": [
-   "U5.P0/REFIN2-",
-   "Q2.G",
-   "R11.2"
+  "AIN_P": [
+   "U5.AIN2",
+   "R8.2",
+   "C10.1"
   ],
   "AREG_BP": [
    "U6.BP",
