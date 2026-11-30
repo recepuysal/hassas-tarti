@@ -1,0 +1,236 @@
+=== Design Analysis [stage: schematic] ===
+
+--- analog ---
+  [1] INFO AD-DET: ADC U5 (AD7193)
+      Detail: Detected external ADC U5.
+      Component: U5
+      Stages: schematic
+
+--- audio ---
+  [2] INFO BZ-DET: buzzer BZ1 (MLT-5020 (3 V manyetik)) on BUZ_N
+      Detail: Detected buzzer BZ1 driven via BUZ_N.
+      Stages: schematic
+
+--- battery ---
+  [3] INFO BC-DET: Battery charger U2 (TP4056 (333 mA, NTC)) [single_cell_linear]
+      Detail: Detected single_cell_linear battery charger IC U2.
+      Stages: schematic
+
+--- certification ---
+  [4] INFO CERT-001: Battery charging/management circuitry detected
+      Detail: IEC 62133 / UL 2054: Battery charging/management circuitry detected
+      Stages: schematic
+  [5] INFO CERT-001: Lithium battery transport safety testing
+      Detail: UN 38.3: Lithium battery transport safety testing
+      Stages: schematic
+  [6] INFO CERT-001: Wireless module detected: U4
+      Detail: FCC Part 15: Wireless module detected: U4
+      Stages: schematic
+
+--- component_derating ---
+  [7] INFO VD-004: R3 (100k) package is over-designed (0.2mW in 0603)
+      Detail: R3 dissipates ~0.2mW in a 0603 (100mW rated) — margin 99.8%.
+      Fix:    Consider 0201 package — 0603 is significantly over-designed (0.2mW vs 100mW rated)
+      Stages: schematic
+
+--- connectors ---
+  [8] INFO CG-AUD: Connector J4: 6:1 signal-to-ground ratio
+      Detail: J4: 6 signal pins per ground pin (recommended: ≤3 for EMI control)
+      Fix:    Add more ground pins (target ≤3 signal pins per ground).
+      Component: J4
+      Stages: schematic
+
+--- crystal ---
+  [9] INFO DO-DET: Crystal load cap Y1 = 14.0pF
+      Detail: Crystal load capacitance observation
+      Component: Y1
+      Stages: schematic
+
+--- decoupling ---
+  [10] INFO DC-DET: Decoupling on VBUS
+      Detail: Decoupling capacitors on power rail VBUS
+      Stages: schematic, layout
+  [11] INFO DC-DET: Decoupling on +3V3D
+      Detail: Decoupling capacitors on power rail +3V3D
+      Stages: schematic, layout
+  [12] INFO DC-DET: Decoupling on +3V3A
+      Detail: Decoupling capacitors on power rail +3V3A
+      Stages: schematic, layout
+  [13] INFO DC-DET: Decoupling on VSYS
+      Detail: Decoupling capacitors on power rail VSYS
+      Stages: schematic, layout
+  [14] INFO DC-DET: Decoupling on +3V3
+      Detail: Decoupling capacitors on power rail +3V3
+      Stages: schematic, layout
+  [15] INFO DC-DET: Decoupling on VBAT
+      Detail: Decoupling capacitors on power rail VBAT
+      Stages: schematic, layout
+  [16] INFO DC-DET: Decoupling on VBAT_ADC
+      Detail: Decoupling capacitors on power rail VBAT_ADC
+      Stages: schematic, layout
+  [17] INFO DO-DET: IC U7 missing decoupling on VBAT_PIL
+      Detail: IC power pin(s) without decoupling capacitors
+      Component: U7
+      Stages: schematic
+
+--- decoupling_coverage ---
+  [18] INFO DO-DET: Decoupling coverage on VBUS
+      Detail: Decoupling frequency coverage for rail VBUS
+      Stages: schematic
+  [19] INFO DO-DET: Decoupling coverage on +3V3D
+      Detail: Decoupling frequency coverage for rail +3V3D
+      Stages: schematic
+  [20] INFO DO-DET: Decoupling coverage on +3V3A
+      Detail: Decoupling frequency coverage for rail +3V3A
+      Stages: schematic
+  [21] INFO DO-DET: Decoupling coverage on VSYS
+      Detail: Decoupling frequency coverage for rail VSYS
+      Stages: schematic
+  [22] INFO DO-DET: Decoupling coverage on +3V3
+      Detail: Decoupling frequency coverage for rail +3V3
+      Stages: schematic
+  [23] INFO DO-DET: Decoupling coverage on VBAT
+      Detail: Decoupling frequency coverage for rail VBAT
+      Stages: schematic
+  [24] INFO DO-DET: Decoupling coverage on VBAT_ADC
+      Detail: Decoupling frequency coverage for rail VBAT_ADC
+      Stages: schematic
+
+--- discrete_semiconductors ---
+  [25] INFO TR-DET: Transistor Q1 mosfet
+      Detail: Transistor circuit (mosfet) detected
+      Stages: schematic
+  [26] INFO TR-DET: Transistor Q2 mosfet
+      Detail: Transistor circuit (mosfet) detected
+      Stages: schematic
+  [27] INFO TR-DET: Transistor Q3 mosfet
+      Detail: Transistor circuit (mosfet) detected
+      Stages: schematic
+
+--- i2c_bus ---
+  [28] INFO DO-DET: I2C SCL bus on I2C_SCL
+      Detail: I2C SCL bus detected with 2 device(s)
+      Stages: schematic
+  [29] INFO DO-DET: I2C SDA bus on I2C_SDA
+      Detail: I2C SDA bus detected with 2 device(s)
+      Stages: schematic
+
+--- led_control ---
+  [30] INFO LA-AUD: LED D2 (LED kırmızı) [resistor_limited]
+      Detail: LED audit: D2 using resistor_limited drive method.
+      Component: D2
+      Stages: schematic
+
+--- lifecycle ---
+  [31] INFO LC-007: Lifecycle audit not run — --lifecycle flag not passed
+      Detail: Component lifecycle / obsolescence audit was not run this session. Reason: --lifecycle flag not passed (run with --lifecycle to query DigiKey / Mouser / LCSC / element14 for obsolescence + operating-temp coverage; requires network + API keys). The review cannot report active / NRND / EOL / obsolete status, last-time-buy windows, or operating-temperature coverage for any BOM part. Treat the lifecycle section of the report as 'not performed'.
+      Fix:    Run with --lifecycle (requires DIGIKEY_CLIENT_ID / MOUSER_SEARCH_API_KEY / ELEMENT14_API_KEY env vars; LCSC needs no auth) to populate this section. If intentionally skipped, note it explicitly in the report's 'Not Performed' section.
+      Stages: schematic
+
+--- passive_filters ---
+  [32] INFO RC-DET: RC filter R8/C10 at 159.15Hz
+      Detail: RC-network RC filter
+      Stages: schematic
+  [33] INFO RC-DET: RC filter R9/C10 at 159.15Hz
+      Detail: RC-network RC filter
+      Stages: schematic
+  [34] INFO RC-DET: RC filter R6/C7 at 15.92Hz
+      Detail: low-pass RC filter
+      Stages: schematic
+
+--- power ---
+  [35] WARNING RS-001: VBAT_ADC has no declared source
+      Detail: Net VBAT_ADC is named like a power rail (no power_in pin on it) but has no power_out pin, no PWR_FLAG, no regulator output mapping, and no bridged solder jumper path to a sourced net.
+      Fix:    Add a PWR_FLAG to declare the rail as externally powered (e.g. from a connector) or trace the rail back to a regulator output. If the source lives on another sheet, promote the net name to a global label.
+      Stages: schematic
+  [36] WARNING RS-001: VBAT_PIL has no declared source
+      Detail: Net VBAT_PIL is named like a power rail (no power_in pin on it) but has no power_out pin, no PWR_FLAG, no regulator output mapping, and no bridged solder jumper path to a sourced net.
+      Fix:    Add a PWR_FLAG to declare the rail as externally powered (e.g. from a connector) or trace the rail back to a regulator output. If the source lives on another sheet, promote the net name to a global label.
+      Stages: schematic
+
+--- power_integrity ---
+  [37] INFO PS-001: Regulator U3: PG status unknown for AP2112K-3.3 (600 mA) (no datasheet extraction)
+      Detail: Regulator U3 (AP2112K-3.3 (600 mA)) supplies +3V3 to U4 but PG status is unknown. Run sync_datasheets to verify.
+      Fix:    Run sync_datasheets to verify whether AP2112K-3.3 (600 mA) has a PG pin.
+      Stages: schematic
+
+--- power_management ---
+  [38] INFO PR-DET: Regulator U3 LDO
+      Detail: Power regulator (LDO) detected
+      Component: U3
+      Stages: schematic
+  [39] INFO PR-DET: Regulator U6 LDO
+      Detail: Power regulator (LDO) detected
+      Component: U6
+      Stages: schematic
+
+--- protection ---
+  [40] INFO EP-AUD: ESD audit J1 (usb): full coverage
+      Detail: ESD protection audit for usb connector J1: full coverage.
+      Stages: schematic
+  [41] INFO EP-AUD: ESD audit J2 (header): none coverage
+      Detail: ESD protection audit for header connector J2: none coverage.
+      Stages: schematic
+  [42] INFO EP-AUD: ESD audit J3 (header): none coverage
+      Detail: ESD protection audit for header connector J3: none coverage.
+      Stages: schematic
+  [43] INFO EP-AUD: ESD audit J4 (header): none coverage
+      Detail: ESD protection audit for header connector J4: none coverage.
+      Stages: schematic
+  [44] INFO EP-AUD: ESD audit J5 (header): none coverage
+      Detail: ESD protection audit for header connector J5: none coverage.
+      Stages: schematic
+  [45] INFO EP-AUD: ESD audit J6 (header): none coverage
+      Detail: ESD protection audit for header connector J6: none coverage.
+      Stages: schematic
+  [46] INFO PD-DET: Protection D1 reverse_polarity
+      Detail: Protection device (reverse_polarity) on VSYS
+      Component: D1
+      Stages: schematic
+  [47] INFO PD-DET: Protection U1 esd_ic
+      Detail: IC-based ESD protection device detected
+      Component: U1
+      Stages: schematic
+
+--- regulator_voltage ---
+  [48] INFO DO-DET: Regulator U3 estimated Vout=3.3V
+      Detail: Regulator output voltage estimated from feedback divider
+      Component: U3
+      Stages: schematic
+  [49] INFO DO-DET: Regulator U6 estimated Vout=3.3V
+      Detail: Regulator output voltage estimated from feedback divider
+      Component: U6
+      Stages: schematic
+
+--- timing ---
+  [50] INFO XL-DET: Crystal Y1 at 4915200.0Hz
+      Detail: Crystal oscillator circuit detected
+      Stages: schematic
+
+--- usb_data ---
+  [51] INFO DO-DET: USB data line USB_DN
+      Detail: USB data net USB_DN detected
+      Stages: schematic
+  [52] INFO DO-DET: USB data line USB_DP
+      Detail: USB data net USB_DP detected
+      Stages: schematic
+
+--- verification ---
+  [53] ERROR DS-001: No datasheets directory found and no BOM parts have MPNs. Review is a consistency check only — manufacturer specs cannot be verified.
+      Fix:    Before reporting 'verified' findings, (1) populate the MPN field on BOM parts, (2) run the datasheet sync skill (digikey, mouser, lcsc, or element14) to download PDFs into ./datasheets/, then re-run analysis. If datasheets are unreachable, state every pin-level and electrical claim as 'per symbol/library' (consistency), not 'verified against datasheet' (correctness).
+      Stages: schematic
+
+--- voltage_dividers ---
+  [54] INFO VD-DET: Voltage divider R14/R15
+      Detail: Resistive voltage divider detected
+      Stages: schematic
+  [55] INFO VD-DET: Voltage divider R4/R5
+      Detail: Resistive voltage divider detected
+      Stages: schematic
+
+--- wireless ---
+  [56] INFO WL-001: wifi/ble module U4 (ESP32-S3-WROOM-1 (N16R8))
+      Detail: Detected wifi_ble wireless module U4 (ESP32-S3-WROOM-1 (N16R8)).
+      Stages: schematic, bring_up
+
+Total: 56 (1 error, 2 warnings, 53 info)

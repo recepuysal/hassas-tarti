@@ -16,7 +16,7 @@
         },
         {
           "metin": "Pin tanımlarını tek dosyada topla (pins.h)",
-          "detay": "LCD SCK12 MOSI11 CS10 DC9 RST8 BL7 · AD SCK4 DIN5 DOUT6 CS15 · TOUCH 17/18 · VBAT_ADC 1 · CHRG 40 · STDBY 41 · I2C SDA 38 SCL 39 · AREG_EN 13 · VBUS_DET 14 · LED 16",
+          "detay": "LCD BL7 CS15 DC16 RST17 MOSI18 SCK8 · AD SCK39 CS38 DIN RXD0 DOUT TXD0 AREG_EN14 · TOUCH 1/2 · VBUS_DET3 BUZ46 VBAT_ADC9 STDBY10 CHRG11 · I2C SCL12 SDA13 · LED21 · BOOT0 · USB 19/20 (30 Kas PCB yerleşimine göre)",
           "bitti": false
         },
         {
@@ -100,7 +100,7 @@
       "baslik": "Tuşlar ve modlar",
       "maddeler": [
         {
-          "metin": "TTP223 girişleri IO17 (sol) / IO18 (sağ), aktif HIGH",
+          "metin": "TTP223 girişleri IO1 (sol) / IO2 (sağ), aktif HIGH",
           "detay": "Kısa / uzun (2 sn) / çift dokunuş algılama",
           "bitti": false
         },
@@ -125,7 +125,7 @@
           "bitti": false
         },
         {
-          "metin": "Buzzer geri bildirimi (IO21, LEDC PWM ~2,7 kHz, 2N7002 ile)",
+          "metin": "Buzzer geri bildirimi (IO46, LEDC PWM ~2,7 kHz, 2N7002 ile)",
           "detay": "Kısa bip: dokunuş / dara · çift bip: mod değişimi · uzun bip: hedefe ulaşıldı · üçlü bip: düşük pil. Ayarlardan ses kapatılabilsin; uykuda IO21 = 0.",
           "bitti": false
         }
@@ -135,17 +135,17 @@
       "baslik": "Güç ve uyku",
       "maddeler": [
         {
-          "metin": "Uyku sırası: AD7193 power-down → IO13 (AREG_EN) = 0 → ekran kapat → derin uyku",
+          "metin": "Uyku sırası: AD7193 power-down → IO14 (AREG_EN) = 0 → ekran kapat → derin uyku",
           "detay": "Uyku akımı ~65 µA (AP2112K Iq ~55 + 1M/1M pil bölücü)",
           "bitti": false
         },
         {
-          "metin": "Uyandırma: ext1 ANY_HIGH — IO17 (sol tuş) ve IO14 (USB takıldı)",
+          "metin": "Uyandırma: ext1 ANY_HIGH — IO1 (sol tuş) ve IO3 (USB takıldı)",
           "detay": "USB ile uyanınca birkaç sn şarj durumunu göster, tekrar uyu",
           "bitti": false
         },
         {
-          "metin": "Uyanınca: IO13 = 1, ~50 ms bekle, AD7193'ü yeniden ayarla, dara al",
+          "metin": "Uyanınca: IO14 = 1, ~50 ms bekle, AD7193'ü yeniden ayarla, dara al",
           "detay": "",
           "bitti": false
         },
@@ -160,7 +160,7 @@
       "baslik": "Pil ve şarj",
       "maddeler": [
         {
-          "metin": "INA219 ayarı (I2C 0x40, SDA IO38 / SCL IO39, 400 kHz): CONFIG = 0x0E67, CALIBRATION = 4096",
+          "metin": "INA219 ayarı (I2C 0x40, SDA IO13 / SCL IO12, 400 kHz): CONFIG = 0x0E67, CALIBRATION = 4096",
           "detay": "Shunt 0,1 Ω. CONFIG: BRNG=16 V, PGA /2 (±80 mV → ±800 mA), BADC=SADC=12 bit × 16 ortalama (8,5 ms), mod 111 sürekli. Current_LSB = 0,1 mA → CAL = 0,04096 / (0,0001 × 0,1) = 4096; Power_LSB = 2 mW. Bus gerilimi (IN−) = VBAT, LSB 4 mV.",
           "bitti": false
         },
@@ -190,7 +190,7 @@
           "bitti": false
         },
         {
-          "metin": "Yedek pil gerilimi: IO1 (1M/1M), ADC 11 dB, × 2, 16 örnek — INA219 yanıt vermezse",
+          "metin": "Yedek pil gerilimi: IO9 (1M/1M), ADC 11 dB, × 2, 16 örnek — INA219 yanıt vermezse",
           "detay": "5–10 sn'de bir ölç, değeri yumuşat",
           "bitti": false
         },
@@ -200,8 +200,8 @@
           "bitti": false
         },
         {
-          "metin": "Şarj durumu: IO14 = 0 → %; USB varken IO40 CHRG = 0 → şarj; IO41 STDBY = 0 → doldu; ikisi 1 → \"pil sıcak/soğuk, şarj durdu\"",
-          "detay": "TP4056 açık drenaj: ESP dahili pull-up YALNIZ IO14 = 1 iken aç (USB yokken kapat — pull-up TP4056'yı besler). Sıcaklık koruması donanımda (TEMP + pil NTC, ~1–44 °C).",
+          "metin": "Şarj durumu: IO3 = 0 → %; USB varken IO11 CHRG = 0 → şarj; IO10 STDBY = 0 → doldu; ikisi 1 → \"pil sıcak/soğuk, şarj durdu\"",
+          "detay": "TP4056 açık drenaj: ESP dahili pull-up YALNIZ IO3 = 1 iken aç (USB yokken kapat — pull-up TP4056'yı besler). Sıcaklık koruması donanımda (TEMP + pil NTC, ~1–44 °C).",
           "bitti": false
         },
         {

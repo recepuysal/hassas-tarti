@@ -145,6 +145,12 @@
    "lib": "Device:R_Small"
   },
   {
+   "ref": "C21",
+   "deger": "100n",
+   "kilif": "C_0603_1608Metric",
+   "lib": "Device:C_Small"
+  },
+  {
    "ref": "U7",
    "deger": "INA219A (pil akımı, 0x40)",
    "kilif": "SOT-23-8",
@@ -383,6 +389,36 @@
    "deger": "TTP223 sağ",
    "kilif": "JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical",
    "lib": "Connector_Generic:Conn_01x03"
+  },
+  {
+   "ref": "TP1",
+   "deger": "~",
+   "kilif": "TestPoint_Pad_D1.5mm",
+   "lib": "Connector:TestPoint"
+  },
+  {
+   "ref": "TP2",
+   "deger": "~",
+   "kilif": "TestPoint_Pad_D1.5mm",
+   "lib": "Connector:TestPoint"
+  },
+  {
+   "ref": "TP3",
+   "deger": "~",
+   "kilif": "TestPoint_Pad_D1.5mm",
+   "lib": "Connector:TestPoint"
+  },
+  {
+   "ref": "TP4",
+   "deger": "~",
+   "kilif": "TestPoint_Pad_D1.5mm",
+   "lib": "Connector:TestPoint"
+  },
+  {
+   "ref": "TP5",
+   "deger": "~",
+   "kilif": "TestPoint_Pad_D1.5mm",
+   "lib": "Connector:TestPoint"
   }
  ],
  "netler": {
@@ -396,7 +432,8 @@
    "C1.1",
    "R22.1",
    "R3.1",
-   "R14.1"
+   "R14.1",
+   "C21.1"
   ],
   "USB_DN": [
    "J1.2",
@@ -428,6 +465,7 @@
    "C6.2",
    "R15.2",
    "C19.2",
+   "C21.2",
    "U7.GND",
    "U7.A0",
    "U7.A1",
@@ -447,7 +485,8 @@
    "R13.2",
    "J4.1",
    "J5.3",
-   "J6.3"
+   "J6.3",
+   "TP1.1"
   ],
   "NTC": [
    "U2.TEMP",
@@ -460,7 +499,8 @@
    "C2.1",
    "R4.1",
    "RS1.2",
-   "U7.IN-"
+   "U7.IN-",
+   "TP4.1"
   ],
   "CHG_PROG": [
    "U2.PROG",
@@ -468,11 +508,11 @@
   ],
   "CHG_STAT": [
    "U2.~{CHRG}",
-   "U4.IO40"
+   "U4.IO11"
   ],
   "CHG_STDBY": [
    "U2.~{STDBY}",
-   "U4.IO41"
+   "U4.IO10"
   ],
   "VBAT_PIL": [
    "J2.1",
@@ -486,7 +526,8 @@
    "U3.EN",
    "C3.1",
    "U6.VIN",
-   "C18.1"
+   "C18.1",
+   "TP3.1"
   ],
   "+3V3": [
    "U3.VOUT",
@@ -506,28 +547,29 @@
    "R10.1",
    "J4.2",
    "J5.1",
-   "J6.1"
+   "J6.1",
+   "TP2.1"
   ],
   "VBAT_ADC": [
    "R4.2",
    "R5.1",
    "C6.1",
-   "U4.IO1"
+   "U4.IO9"
   ],
   "VBUS_DET": [
    "R14.2",
    "R15.1",
-   "U4.IO14"
+   "U4.IO3"
   ],
   "I2C_SDA": [
    "R18.2",
    "U7.SDA",
-   "U4.IO38"
+   "U4.IO13"
   ],
   "I2C_SCL": [
    "R19.2",
    "U7.SCL",
-   "U4.IO39"
+   "U4.IO12"
   ],
   "EN": [
    "U4.EN",
@@ -539,68 +581,68 @@
    "U4.IO0",
    "SW2.1"
   ],
-  "LCD_SCK": [
-   "U4.IO12",
-   "J4.3"
+  "TOUCH1": [
+   "U4.IO1",
+   "J5.2"
   ],
-  "LCD_MOSI": [
-   "U4.IO11",
-   "J4.4"
-  ],
-  "LCD_CS": [
-   "U4.IO10",
-   "J4.7"
-  ],
-  "LCD_DC": [
-   "U4.IO9",
-   "J4.6"
-  ],
-  "LCD_RST": [
-   "U4.IO8",
-   "J4.5"
+  "TOUCH2": [
+   "U4.IO2",
+   "J6.2"
   ],
   "LCD_BL": [
    "U4.IO7",
    "J4.8"
   ],
-  "AD_SCK": [
-   "U4.IO4",
-   "U5.SCLK"
-  ],
-  "AD_DIN": [
-   "U4.IO5",
-   "U5.DIN"
-  ],
-  "AD_DOUT": [
-   "U4.IO6",
-   "U5.DOUT/RDY"
-  ],
-  "AD_CS": [
+  "LCD_CS": [
    "U4.IO15",
-   "U5.CS",
-   "R10.2"
+   "J4.7"
   ],
-  "TOUCH1": [
-   "U4.IO17",
-   "J5.2"
-  ],
-  "TOUCH2": [
-   "U4.IO18",
-   "J6.2"
-  ],
-  "LED": [
+  "LCD_DC": [
    "U4.IO16",
-   "R7.1"
+   "J4.6"
+  ],
+  "LCD_RST": [
+   "U4.IO17",
+   "J4.5"
+  ],
+  "LCD_MOSI": [
+   "U4.IO18",
+   "J4.4"
+  ],
+  "LCD_SCK": [
+   "U4.IO8",
+   "J4.3"
+  ],
+  "BUZ": [
+   "U4.IO46",
+   "Q3.G",
+   "R17.1"
   ],
   "AREG_EN": [
-   "U4.IO13",
+   "U4.IO14",
    "U6.ON/~{OFF}",
    "R13.1"
   ],
-  "BUZ": [
+  "LED": [
    "U4.IO21",
-   "Q3.G",
-   "R17.1"
+   "R7.1"
+  ],
+  "AD_DOUT": [
+   "U4.TXD0",
+   "U5.DOUT/RDY"
+  ],
+  "AD_DIN": [
+   "U4.RXD0",
+   "U5.DIN"
+  ],
+  "AD_SCK": [
+   "U4.IO39",
+   "U5.SCLK"
+  ],
+  "AD_CS": [
+   "U4.IO38",
+   "U5.CS",
+   "R10.2"
   ],
   "LED_A": [
    "R7.2",
@@ -634,7 +676,8 @@
    "Q2.S",
    "R11.1",
    "C15.1",
-   "C16.1"
+   "C16.1",
+   "TP5.1"
   ],
   "GNDA": [
    "U5.AGND",

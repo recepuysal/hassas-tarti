@@ -55,17 +55,17 @@ CAD'de zorlanıyor → modeli biz kodla üretiyoruz, o STEP'i Shapr3D'de açıyo
 - Ayrı analog LDO LP2985-3.3 (+3V3A, Cout 4,7 µF — LP2985 ≥2,2 µF ister); oransal referans REFIN1+ = EXC_P (AO3401A sonrası, gerçek köprü beslemesi; 30 Kas düzeltildi); AD7193 SYNC → +3V3D (boşta kalırsa filtre resetlenir); köprü AO3401A ile P0'dan anahtarlı. Giriş filtresi FB(120R 0805) + 10k + 100n. GND–GNDA NetTie (0R yerine).
   LP2985-4.5 pille çalışmadığı için kullanılmadı.
 - Güç: USBLC6 ESD → TP4056 (modülden, Rprog 3,6k = 333 mA, NTC TEMP'te) → yük paylaşımı (SS14 + AO3401A, depodan) → AP2112K-3.3 (Iq ~55 µA; XC6220 Iq 8 µA'dan vazgeçildi, uyku ömrü kritikse geri dön).
-- **Açma/kapama anahtarı YOK**: sol TTP223 (IO17) derin uykudan uyandırır; uyku öncesi AD7193 power-down,
-  IO13 = AREG_EN ile LP2985 kapatılır. Uyku ~65 µA (AP2112K 55 + bölücü 1M/1M 2) → 1170 mAh'ta ~2 yıl; LiPo kendi boşalması bu mertebede.
-- Pil/şarj: IO1 = VBAT/2 (1M/1M, ~2 µA), IO14 = VBUS_DET (100k/100k), IO40 = TP4056 CHRG, IO41 = TP4056 STDBY (açık drenaj, harici
+- **Açma/kapama anahtarı YOK**: sol TTP223 (IO1) derin uykudan uyandırır; uyku öncesi AD7193 power-down,
+  IO14 = AREG_EN ile LP2985 kapatılır. Uyku ~65 µA (AP2112K 55 + bölücü 1M/1M 2) → 1170 mAh'ta ~2 yıl; LiPo kendi boşalması bu mertebede.
+- Pil/şarj: IO9 = VBAT/2 (1M/1M, ~2 µA), IO3 = VBUS_DET (100k/100k), IO11 = TP4056 CHRG, IO10 = TP4056 STDBY (açık drenaj, harici
   pull-up YOK: USB yokken TP4056'yı besler; ESP dahili pull-up yalnız VBUS_DET=1 iken). USB yok → %, CHRG 0 → şarj, STDBY 0 → doldu, ikisi 1 → sıcaklık/pil hatası.
-- **Pil ölçümü = INA219 coulomb sayacı** (MAX17048 yerine, kullanıcı kararı 30 Kas): shunt 0,1 Ω pil(+) J2 → VBAT arasında (şarj ve tüketim ikisi de geçer), U7 INA219A 0x40, I2C IO38 SDA / IO39 SCL, 4,7k pull-up +3V3. Ayar: CONFIG 0x0E67 (PGA/2 ±800 mA, 12 bit ×16), CAL 4096 (0,1 mA/LSB); uykuda 0x0E60 power-down. SOT-23-8 pedlerine PCB'de yerel 0,15 mm açıklık. Ayrıntı: yazilim/yapilacaklar.json "Pil ve şarj". IO1 1M/1M bölücü yedek.
+- **Pil ölçümü = INA219 coulomb sayacı** (MAX17048 yerine, kullanıcı kararı 30 Kas): shunt 0,1 Ω pil(+) J2 → VBAT arasında (şarj ve tüketim ikisi de geçer), U7 INA219A 0x40, I2C IO13 SDA / IO12 SCL, 4,7k pull-up +3V3. Ayar: CONFIG 0x0E67 (PGA/2 ±800 mA, 12 bit ×16), CAL 4096 (0,1 mA/LSB); uykuda 0x0E60 power-down. SOT-23-8 pedlerine PCB'de yerel 0,15 mm açıklık. Ayrıntı: yazilim/yapilacaklar.json "Pil ve şarj". IO1 1M/1M bölücü yedek.
 - **Pil sıcaklığı:** J2 3 pin (+, T, −); T doğrudan TP4056 TEMP'e, R22 6,2k VBUS→TEMP bölücü (yalnız USB varken akım). TEMP %45–%80 VCC dışında şarj donanımca durur → 10k B3435 NTC ile ~1–44 °C (B3950 ile ~4–41 °C). ESP NTC okumuyor. NTC 10k varsayıldı (doğrula).
-- Pinler: LCD SCK12 MOSI11 CS10 DC9 RST8 BL7 · AD SCK4 DIN5 DOUT6 CS15 · TOUCH 17/18 · LED16 · USB 19/20 · I2C SDA38 SCL39 · CHRG40 STDBY41.
+- **Pinler (30 Kas, PCB yerleşimine göre yeniden atandı):** LCD BL7 CS15 DC16 RST17 MOSI18 SCK8 · AD SCK39 CS38 DIN RXD0(44) DOUT TXD0(43) AREG_EN14 · TOUCH 1/2 · VBUS_DET3 BUZ46 VBAT_ADC9 STDBY10 CHRG11 I2C SCL12 SDA13 · LED21 · BOOT0 · USB 19/20. Sol sütun → ekran (batı), alt sıra → güç bloğu (güney), sağ sütun → AD7193 (doğu). Uyandırma: IO1 (dokunmatik) + IO3 (USB), ikisi de RTC GPIO. IO3/IO46 strap pinleri bilinçli kullanıldı (IO46 = BUZ, R17 ile açılışta 0).
 - **Dil kararı AÇIK:** Rust (esp-idf-svc, std — no_std esp-hal değil) mi Arduino/C++ mı, kullanıcı kararsız. Karşılaştırma yazilim/yapilacaklar.json Kurulum'da.
 - OTA güç kesintisi: A/B yuva + otadata çift kopya → eski sürüm korunur; brownout açık; USB-Serial-JTAG (OTG değil) ile her zaman USB kurtarma; isteğe bağlı factory bölümü; iki test maddesi var.
 - **OTA zorunlu** (kullanıcı kararı): iki OTA yuvalı bölüm tablosu + rollback ilk günden; geliştirmede espota, kullanıcıda GitHub Releases + HTTPS; pil <%30 ve USB yoksa güncelleme yok.
-- Buzzer: MLT-5020 (3 V manyetik) + 2N7002 + 1N4148W, IO21 LEDC PWM. Sıcaklık telafisi AD7193 dahili sensörüyle (yazılım).
+- Buzzer: MLT-5020 (3 V manyetik) + 2N7002 + 1N4148WS, IO46 LEDC PWM. Sıcaklık telafisi AD7193 dahili sensörüyle (yazılım).
 - Proje sayfasında Kılavuz sekmesi (taslak) var; yazılım davranışı değişince orayı da güncelle.
 - Tuşlar: sol = güç/dara (kısa dara, uzun kapat), sağ = sayaç/mod (kısa başlat/durdur, çift sıfırla, uzun mod).
 
