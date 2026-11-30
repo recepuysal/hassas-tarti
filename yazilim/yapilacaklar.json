@@ -71,11 +71,11 @@
         },
         {
           "metin": "Kanal AIN1–AIN2 diferansiyel, kazanç 128, chop açık, sinc4, ~10–20 Hz",
-          "detay": "Referans REFIN1± (oransal, köprü beslemesi)",
+          "detay": "Referans REFIN1± (oransal, köprü beslemesi). Giriş tamponu (BUF) AÇIK olmalı: girişte 5,1k seri direnç var",
           "bitti": false
         },
         {
-          "metin": "Köprü beslemesini aç: GPOCON P0 = 0 (CJ2301 iletimde)",
+          "metin": "Köprü beslemesini aç: GPOCON P0 = 0 (AO3401A iletimde)",
           "detay": "Açılışta R11 ile kapalı; ölçümden önce aç, uykuda kapat",
           "bitti": false
         },
@@ -136,7 +136,7 @@
       "maddeler": [
         {
           "metin": "Uyku sırası: AD7193 power-down → IO13 (AREG_EN) = 0 → ekran kapat → derin uyku",
-          "detay": "Hedef uyku akımı 15–20 µA",
+          "detay": "Uyku akımı ~80 µA (AP2112K Iq + 100k/100k pil bölücü); IO2 dahili pull-up kapalı olmalı",
           "bitti": false
         },
         {
@@ -171,7 +171,7 @@
         },
         {
           "metin": "Şarj durumu: IO14 = 0 → %; IO14 = 1 & IO2 = 0 → şarj; IO14 = 1 & IO2 = 1 → doldu",
-          "detay": "IO2, STAT'tan 10k/20k bölücüyle geliyor",
+          "detay": "IO2 = TP4056 CHRG (açık drenaj). Dahili pull-up YALNIZ IO14 = 1 iken aç; USB yokken kapat (pull-up TP4056'yı besler, VBUS_DET'i bozar)",
           "bitti": false
         },
         {

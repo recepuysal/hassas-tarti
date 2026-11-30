@@ -14,9 +14,9 @@
   },
   {
    "ref": "U2",
-   "deger": "MCP73831 (455 mA)",
-   "kilif": "SOT-23-5",
-   "lib": "Battery_Management:MCP73831-2-OT"
+   "deger": "TP4056 (333 mA)",
+   "kilif": "SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm_ThermalVias",
+   "lib": "Battery_Management:TP4056-42-ESOP8"
   },
   {
    "ref": "J2",
@@ -26,21 +26,21 @@
   },
   {
    "ref": "D1",
-   "deger": "B5819W",
-   "kilif": "D_SOD-123",
+   "deger": "SS14",
+   "kilif": "D_SMA",
    "lib": "Device:D_Schottky"
   },
   {
    "ref": "Q1",
-   "deger": "CJ2301 (yük paylaşımı)",
+   "deger": "AO3401A (yük paylaşımı)",
    "kilif": "SOT-23",
    "lib": "Transistor_FET:AO3401A"
   },
   {
    "ref": "U3",
-   "deger": "XC6220B331MR (1 A, Iq 8 uA)",
+   "deger": "AP2112K-3.3 (600 mA)",
    "kilif": "SOT-23-5",
-   "lib": "Regulator_Linear:XC6220B331MR"
+   "lib": "Regulator_Linear:AP2112K-3.3"
   },
   {
    "ref": "C1",
@@ -56,13 +56,7 @@
   },
   {
    "ref": "R1",
-   "deger": "2.2k",
-   "kilif": "R_0603_1608Metric",
-   "lib": "Device:R_Small"
-  },
-  {
-   "ref": "R2",
-   "deger": "10k",
+   "deger": "3.6k",
    "kilif": "R_0603_1608Metric",
    "lib": "Device:R_Small"
   },
@@ -92,13 +86,13 @@
   },
   {
    "ref": "R4",
-   "deger": "1M",
+   "deger": "100k",
    "kilif": "R_0603_1608Metric",
    "lib": "Device:R_Small"
   },
   {
    "ref": "R5",
-   "deger": "1M",
+   "deger": "100k",
    "kilif": "R_0603_1608Metric",
    "lib": "Device:R_Small"
   },
@@ -107,12 +101,6 @@
    "deger": "100n",
    "kilif": "C_0603_1608Metric",
    "lib": "Device:C_Small"
-  },
-  {
-   "ref": "R16",
-   "deger": "20k",
-   "kilif": "R_0603_1608Metric",
-   "lib": "Device:R_Small"
   },
   {
    "ref": "R14",
@@ -134,7 +122,7 @@
   },
   {
    "ref": "R6",
-   "deger": "10k",
+   "deger": "4.7k",
    "kilif": "R_0603_1608Metric",
    "lib": "Device:R_Small"
   },
@@ -158,25 +146,25 @@
   },
   {
    "ref": "R7",
-   "deger": "1k",
+   "deger": "1.5k",
    "kilif": "R_0603_1608Metric",
    "lib": "Device:R_Small"
   },
   {
    "ref": "SW1",
-   "deger": "RESET",
+   "deger": "RESET (tact 5,1x5,1)",
    "kilif": "SW_SPST_TL3342",
    "lib": "Switch:SW_Push"
   },
   {
    "ref": "SW2",
-   "deger": "BOOT",
+   "deger": "BOOT (tact 5,1x5,1)",
    "kilif": "SW_SPST_TL3342",
    "lib": "Switch:SW_Push"
   },
   {
    "ref": "D2",
-   "deger": "Durum LED",
+   "deger": "LED kırmızı",
    "kilif": "LED_0603_1608Metric",
    "lib": "Device:LED"
   },
@@ -188,8 +176,8 @@
   },
   {
    "ref": "D3",
-   "deger": "1N4148W",
-   "kilif": "D_SOD-123",
+   "deger": "1N4148WS",
+   "kilif": "D_SOD-323",
    "lib": "Device:D_Small"
   },
   {
@@ -224,37 +212,37 @@
   },
   {
    "ref": "Q2",
-   "deger": "CJ2301 (köprü besleme)",
+   "deger": "AO3401A (köprü besleme)",
    "kilif": "SOT-23",
    "lib": "Transistor_FET:AO3401A"
   },
   {
    "ref": "FB1",
-   "deger": "FB",
-   "kilif": "L_0603_1608Metric",
+   "deger": "120R@100MHz",
+   "kilif": "L_0805_2012Metric",
    "lib": "Device:FerriteBead_Small"
   },
   {
    "ref": "FB2",
-   "deger": "FB",
-   "kilif": "L_0603_1608Metric",
+   "deger": "120R@100MHz",
+   "kilif": "L_0805_2012Metric",
    "lib": "Device:FerriteBead_Small"
   },
   {
    "ref": "FB3",
-   "deger": "FB",
-   "kilif": "L_0603_1608Metric",
+   "deger": "120R@100MHz",
+   "kilif": "L_0805_2012Metric",
    "lib": "Device:FerriteBead_Small"
   },
   {
    "ref": "R8",
-   "deger": "10k",
+   "deger": "5.1k",
    "kilif": "R_0603_1608Metric",
    "lib": "Device:R_Small"
   },
   {
    "ref": "R9",
-   "deger": "10k",
+   "deger": "5.1k",
    "kilif": "R_0603_1608Metric",
    "lib": "Device:R_Small"
   },
@@ -278,13 +266,13 @@
   },
   {
    "ref": "R10",
-   "deger": "10k",
+   "deger": "100k",
    "kilif": "R_0603_1608Metric",
    "lib": "Device:R_Small"
   },
   {
    "ref": "R11",
-   "deger": "10k",
+   "deger": "100k",
    "kilif": "R_0603_1608Metric",
    "lib": "Device:R_Small"
   },
@@ -325,10 +313,10 @@
    "lib": "Device:C_Small"
   },
   {
-   "ref": "R12",
-   "deger": "0R",
-   "kilif": "R_0603_1608Metric",
-   "lib": "Device:R_Small"
+   "ref": "NT1",
+   "deger": "GND-GNDA",
+   "kilif": "NetTie-2_SMD_Pad0.5mm",
+   "lib": "Device:NetTie_2"
   },
   {
    "ref": "R13",
@@ -365,7 +353,8 @@
   "VBUS": [
    "J1.1",
    "U1.5",
-   "U2.V_{DD}",
+   "U2.V_{CC}",
+   "U2.CE",
    "D1.A",
    "Q1.G",
    "C1.1",
@@ -387,7 +376,9 @@
   "GND": [
    "J1.4",
    "U1.2",
-   "U2.V_{SS}",
+   "U2.GND",
+   "U2.EPAD",
+   "U2.TEMP",
    "J2.2",
    "U3.GND",
    "C1.2",
@@ -399,7 +390,6 @@
    "C5.2",
    "R5.2",
    "C6.2",
-   "R16.2",
    "R15.2",
    "U4.GND",
    "C7.2",
@@ -413,14 +403,14 @@
    "U5.DGND",
    "C13.2",
    "C14.2",
-   "R12.1",
+   "NT1.1",
    "R13.2",
    "J4.1",
    "J5.3",
    "J6.3"
   ],
   "VBAT": [
-   "U2.V_{BAT}",
+   "U2.BAT",
    "J2.1",
    "Q1.D",
    "C2.1",
@@ -430,15 +420,15 @@
    "U2.PROG",
    "R1.1"
   ],
-  "CHG_STAT_5V": [
-   "U2.STAT",
-   "R2.1"
+  "CHG_STAT": [
+   "U2.~{CHRG}",
+   "U4.IO2"
   ],
   "VSYS": [
    "D1.K",
    "Q1.S",
    "U3.VIN",
-   "U3.CE",
+   "U3.EN",
    "C3.1",
    "U6.VIN",
    "C18.1"
@@ -458,11 +448,6 @@
    "J4.2",
    "J5.1",
    "J6.1"
-  ],
-  "CHG_STAT": [
-   "R2.2",
-   "R16.1",
-   "U4.IO2"
   ],
   "VBAT_ADC": [
    "R4.2",
@@ -593,7 +578,7 @@
    "C16.2",
    "C17.2",
    "C18.2",
-   "R12.2",
+   "NT1.2",
    "J3.1"
   ],
   "EXC_P": [
