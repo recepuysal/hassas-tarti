@@ -47,15 +47,15 @@ CAD'de zorlanıyor → modeli biz kodla üretiyoruz, o STEP'i Shapr3D'de açıyo
 - Su: etek altında damlama oluğu, tartma yüzeyinde 0,5 mm silikon ped cebi; alt kapakta "HASSAS TARTI" yazısı.
 
 ## Elektronik kararlar
-- **DEPO ÖNCELİĞİ (kullanıcı kuralı, 30 Kas):** parça seçerken önce depodaki malzemeyi kullan (LabStock envanter dışa aktarımı, ör. `Downloads\labstock-envanter-2026-11-30.xlsx`); yoksa satın alma. Sayfadaki Malzeme tablosunda `ELDE` listesi = depoda olanlar.
+- **DEPO ÖNCELİĞİ (kullanıcı kuralı, 30 Kas):** parça seçerken önce depodaki malzemeyi kullan (LabStock envanter dışa aktarımı, ör. `Downloads\labstock-envanter-2026-11-30.xlsx`); yoksa satın alma. Sayfadaki Malzeme tablosunda `ELDE` listesi = depoda olanlar. **Dirençler (0603) depoda tam set** — envanterde kaydı olmasa da her değer var, direnç değerini depoya göre değiştirme.
   Depoda YOK (satın alınacak): ESP32-S3-WROOM-1, MLT-5020 buzzer, 10 nF 0603 (C17), JST-PH konnektörler, USB-C kart. TP4056 depoda yalnız 1 adet; 4,9152 MHz kristal 1 adet (kılıfı doğrula, şemada HC49-SD).
 - ESP32-S3-WROOM-1; AD7193 + 4,9152 MHz kristal (2×22 pF).
-- Ayrı analog LDO LP2985-3.3 (+3V3A, Cout 4,7 µF — LP2985 ≥2,2 µF ister); oransal referans REFIN1+ = EXC_P (AO3401A sonrası, gerçek köprü beslemesi; 30 Kas düzeltildi); AD7193 SYNC → +3V3D (boşta kalırsa filtre resetlenir); köprü AO3401A ile P0'dan anahtarlı. Giriş filtresi FB(120R 0805) + 5,1k + 100n. GND–GNDA NetTie (0R yerine).
+- Ayrı analog LDO LP2985-3.3 (+3V3A, Cout 4,7 µF — LP2985 ≥2,2 µF ister); oransal referans REFIN1+ = EXC_P (AO3401A sonrası, gerçek köprü beslemesi; 30 Kas düzeltildi); AD7193 SYNC → +3V3D (boşta kalırsa filtre resetlenir); köprü AO3401A ile P0'dan anahtarlı. Giriş filtresi FB(120R 0805) + 10k + 100n. GND–GNDA NetTie (0R yerine).
   LP2985-4.5 pille çalışmadığı için kullanılmadı.
 - Güç (depodan): USBLC6 ESD → TP4056 (Rprog 3,6k = 333 mA) → yük paylaşımı (SS14 + AO3401A) → AP2112K-3.3 (Iq ~55 µA; XC6220 Iq 8 µA'dan vazgeçildi, uyku ömrü kritikse geri dön).
 - **Açma/kapama anahtarı YOK**: sol TTP223 (IO17) derin uykudan uyandırır; uyku öncesi AD7193 power-down,
-  IO13 = AREG_EN ile LP2985 kapatılır. Uyku ~80 µA (AP2112K 55 + bölücü 21) → 2000 mAh'ta ~3 yıl; LiPo kendi boşalması bu mertebede.
-- Pil/şarj: IO1 = VBAT/2 (100k/100k, ~21 µA), IO14 = VBUS_DET (100k/100k), IO2 = TP4056 CHRG (açık drenaj, harici pull-up YOK:
+  IO13 = AREG_EN ile LP2985 kapatılır. Uyku ~65 µA (AP2112K 55 + bölücü 1M/1M 2) → 2000 mAh'ta ~3,5 yıl; LiPo kendi boşalması bu mertebede.
+- Pil/şarj: IO1 = VBAT/2 (1M/1M, ~2 µA), IO14 = VBUS_DET (100k/100k), IO2 = TP4056 CHRG (açık drenaj, harici pull-up YOK:
   USB yokken TP4056'yı besler; ESP dahili pull-up yalnız VBUS_DET=1 iken). USB yok → %, USB + CHRG 0 → şarj, USB + CHRG 1 → doldu.
 - Pinler: LCD SCK12 MOSI11 CS10 DC9 RST8 BL7 · AD SCK4 DIN5 DOUT6 CS15 · TOUCH 17/18 · LED16 · USB 19/20.
 - **Dil kararı AÇIK:** Rust (esp-idf-svc, std — no_std esp-hal değil) mi Arduino/C++ mı, kullanıcı kararsız. Karşılaştırma yazilim/yapilacaklar.json Kurulum'da.

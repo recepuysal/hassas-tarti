@@ -210,8 +210,8 @@ R("R3", "100k", "VBUS", "GND", s())
 C("C3", "1u", "VSYS", "GND", s())
 C("C4", "1u", "+3V3", "GND", s())
 C("C5", "10u", "+3V3", "GND", s())
-R("R4", "100k", "VBAT", "VBAT_ADC", s())   # depoda 1M yok: 100k/100k ~21 uA
-R("R5", "100k", "VBAT_ADC", "GND", s())
+R("R4", "1M", "VBAT", "VBAT_ADC", s())    # 1M/1M: bolucu surekli ~2 uA ceker
+R("R5", "1M", "VBAT_ADC", "GND", s())
 C("C6", "100n", "VBAT_ADC", "GND", s())
 s = sira(25.4, 140.97, 11.43)
 R("R14", "100k", "VBUS", "VBUS_DET", s())     # USB algilama: 5 V -> 2,5 V
@@ -227,11 +227,11 @@ P("U4", "RF_Module:ESP32-S3-WROOM-1", "ESP32-S3-WROOM-1 (N16R8)", "RF_Module:ESP
    "IO17": "TOUCH1", "IO18": "TOUCH2", "IO1": "VBAT_ADC", "IO2": "CHG_STAT", "IO16": "LED",
    "IO13": "AREG_EN", "IO14": "VBUS_DET", "IO21": "BUZ"}, (213.36, 83.82))
 s = sira(180.34, 137.16, 15.24)
-R("R6", "4.7k", "+3V3", "EN", s())
+R("R6", "10k", "+3V3", "EN", s())
 C("C7", "1u", "EN", "GND", s())
 C("C8", "10u", "+3V3", "GND", s())
 C("C9", "100n", "+3V3", "GND", s())
-R("R7", "1.5k", "LED", "LED_A", s())
+R("R7", "1k", "LED", "LED_A", s())
 s = sira(180.34, 157.48, 27.94)
 P("SW1", "Switch:SW_Push", "RESET (tact 5,1x5,1)", "Button_Switch_SMD:SW_SPST_TL3342", {"1": "EN", "2": "GND"}, s())
 P("SW2", "Switch:SW_Push", "BOOT (tact 5,1x5,1)", "Button_Switch_SMD:SW_SPST_TL3342", {"1": "BOOT", "2": "GND"}, s())
@@ -259,13 +259,13 @@ P("FB1", "Device:FerriteBead_Small", "120R@100MHz", "Inductor_SMD:L_0805_2012Met
 P("FB2", "Device:FerriteBead_Small", "120R@100MHz", "Inductor_SMD:L_0805_2012Metric", {"1": "LC_SP", "2": "LC_SP_F"}, (302.26, 147.32))
 P("FB3", "Device:FerriteBead_Small", "120R@100MHz", "Inductor_SMD:L_0805_2012Metric", {"1": "LC_SN", "2": "LC_SN_F"}, (314.96, 147.32))
 s = sira(292.1, 167.64, 15.24)
-R("R8", "5.1k", "LC_SP_F", "AIN_P", s())   # depo; 5.1k/100n diferansiyel ~160 Hz
-R("R9", "5.1k", "LC_SN_F", "AIN_N", s())
+R("R8", "10k", "LC_SP_F", "AIN_P", s())
+R("R9", "10k", "LC_SN_F", "AIN_N", s())
 C("C10", "100n", "AIN_P", "AIN_N", s())
 C("C11", "22p", "XTAL1", "GNDA", s())
 C("C12", "22p", "XTAL2", "GNDA", s())
-R("R10", "100k", "+3V3", "AD_CS", s())
-R("R11", "100k", "+3V3A", "EXC_EN", s())
+R("R10", "10k", "+3V3", "AD_CS", s())
+R("R11", "10k", "+3V3A", "EXC_EN", s())
 s = sira(292.1, 190.5, 15.24)
 C("C13", "100n", "+3V3D", "GND", s())
 C("C14", "1u", "+3V3D", "GND", s())
@@ -292,9 +292,9 @@ for i, net in enumerate(["VBUS", "VSYS", "GND", "GNDA", "+3V3D"]):
     P(f"#FLG0{i + 1}", "power:PWR_FLAG", "PWR_FLAG", "", {"1": net}, (215.9 + i * 11.43, 220.98))
 yazilar.append(("Tüm bağlantılar net etiketleriyle yapılmıştır; aynı adı taşıyan etiketler birbirine bağlıdır.", 20, 280, 1.5))
 yazilar.append(("Güç yönetimi (anahtarsız): Açma = TTP223 sol (IO17, ext1 uyandırma). Kapama = uzun basma / zaman aşımı -> derin uyku.", 20, 259, 1.5))
-yazilar.append(("Uykuda: AREG_EN (IO13) = 0 -> LP2985 kapalı (AD7193 + köprü susar; önce AD7193 power-down komutu). AP2112K Iq ~55 uA, bölücü 100k/100k ~21 uA.", 20, 264, 1.5))
+yazilar.append(("Uykuda: AREG_EN (IO13) = 0 -> LP2985 kapalı (AD7193 + köprü susar; önce AD7193 power-down komutu). AP2112K Iq ~55 uA, bölücü 1M/1M ~2 uA.", 20, 264, 1.5))
 yazilar.append(("Şarj durumu: IO14 (VBUS_DET) USB var mı; IO2 (TP4056 CHRG, açık drenaj; dahili pull-up yalnız USB varken) 0 = şarj oluyor, 1 = doldu. Pil: IO1 = VBAT/2.", 20, 274, 1.5))
-yazilar.append(("Uyku tüketimi ~80 uA (ESP32-S3 ~8 + 2x TTP223 + AP2112K ~55 + bölücü ~21) -> 2000 mAh pilde ~3 yıl. Parçalar depo önceliğiyle seçildi.", 20, 269, 1.5))
+yazilar.append(("Uyku tüketimi ~65 uA (ESP32-S3 ~8 + 2x TTP223 + AP2112K ~55 + bölücü ~2) -> 2000 mAh pilde ~3,5 yıl. Parçalar depo önceliğiyle seçildi.", 20, 269, 1.5))
 
 
 # ---------------- yazdir ----------------

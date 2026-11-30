@@ -71,7 +71,7 @@
         },
         {
           "metin": "Kanal AIN1–AIN2 diferansiyel, kazanç 128, chop açık, sinc4, ~10–20 Hz",
-          "detay": "Referans REFIN1± (oransal, köprü beslemesi). Giriş tamponu (BUF) AÇIK olmalı: girişte 5,1k seri direnç var",
+          "detay": "Referans REFIN1± (oransal, köprü beslemesi). Giriş tamponu (BUF) AÇIK olmalı: girişte 10k seri direnç var",
           "bitti": false
         },
         {
@@ -136,7 +136,7 @@
       "maddeler": [
         {
           "metin": "Uyku sırası: AD7193 power-down → IO13 (AREG_EN) = 0 → ekran kapat → derin uyku",
-          "detay": "Uyku akımı ~80 µA (AP2112K Iq + 100k/100k pil bölücü); IO2 dahili pull-up kapalı olmalı",
+          "detay": "Uyku akımı ~65 µA (AP2112K Iq ~55 + 1M/1M pil bölücü); IO2 dahili pull-up kapalı olmalı",
           "bitti": false
         },
         {
