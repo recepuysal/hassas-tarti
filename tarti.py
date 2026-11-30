@@ -131,7 +131,8 @@ for ty in TUS_Y:
     govde = govde.union(cer)
     govde = govde.cut(rrect(TTP_X, TTP_Y, TTP_CEP + 0.01, 0.5, SERIT / 2, ty, tavan_alt - 0.01))
 # yuk hucresi hareketli uc takozu (tavandan sarkar) + GOMULU M3 SOMUN (yandan surulur)
-# Normal M3 somun (2,4 mm) +Y yonunden kanala surulur, vida alttan (M3x16) hucrenin deliginden gecip somuna girer.
+# Normal M3 somun (2,4 mm) yandan kanala surulur: uctaki somun -Y'den (+Y'de PCB bosu engel), digeri +Y'den.
+# Vida alttan (M3x16) hucrenin deliginden gecip somuna girer.
 # Guclendirme (30 Kas): takoz 3,8 mm (somun tamamen takozda, altinda 1,2 mm et, tavan saglam);
 # hucreye degen yuz ayni (25 mm), etrafinda hucreye DEGMEYEN yaka: -X ucunda tam boy, +X'te hucreden 1 mm yukarida
 # -> somun kanallarinin uclarinda 1,1 / 2,1 mm olan duvarlar 5+ mm oldu; kenarlar tavana pahli.
@@ -156,7 +157,10 @@ for d in LC_DELIK_UC:
                       .circle(3.4 / 2).extrude(_sz0 + SOMUN_T + 0.2 - ust_takoz_z0))   # vida ucu somun ustunde biter, tavan delinmez
     govde = govde.cut(cq.Workplane("XY").workplane(offset=_sz0).center(hx, lc_cy)
                       .transformed(rotate=(0, 0, 90)).polygon(6, SOMUN_AA / 0.8660254).extrude(SOMUN_T))
-    govde = govde.cut(kutu(hx - SOMUN_AA / 2, hx + SOMUN_AA / 2, lc_cy, _tk_y1 + 1, _sz0, _sz0 + SOMUN_T))  # surme kanali
+    if d == min(LC_DELIK_UC):   # surme kanali: uctaki -Y'den, digeri +Y'den
+        govde = govde.cut(kutu(hx - SOMUN_AA / 2, hx + SOMUN_AA / 2, _tk_y0 - 2, lc_cy, _sz0, _sz0 + SOMUN_T))
+    else:
+        govde = govde.cut(kutu(hx - SOMUN_AA / 2, hx + SOMUN_AA / 2, lc_cy, _tk_y1 + 2, _sz0, _sz0 + SOMUN_T))
 # USB-C: arka duvar (X=L, seridin karsisi), tam ortada = yuk hucresi ekseninde
 govde = govde.cut(cq.Workplane("YZ").workplane(offset=L - DUVAR - 1).center(USB_Y, USB_Z)
                   .rect(9.5, 3.8).extrude(DUVAR + 2).edges("|X").fillet(1.5))
@@ -230,7 +234,7 @@ TUT_T = 2.0
 pil_x0, pil_x1 = pil_cx - pil_x / 2 - 1.2, pil_cx + pil_x / 2 + 1.2
 pil_y0, pil_y1 = pil_cy - pil_y / 2 - 1.2, pil_cy + pil_y / 2 + 1.2
 pil_alt = pil_z1 - PIL_T
-TUT_VIDA = [(pil_x0 - 4.5, pil_cy + 16), (pil_x1 + 4.5, pil_cy - 16)]  # capraz; kablo cikisini bos birakir
+TUT_VIDA = [(pil_x0 - 4.5, pil_cy + 12.5), (pil_x1 + 4.5, pil_cy - 16)]  # capraz; kablo cikisini bos birakir; +12,5: yuk hucresi uc somununun -Y giris yolu acik kalsin
 for vx, vy in TUT_VIDA:
     govde = govde.union(cq.Workplane("XY").workplane(offset=pil_alt).center(vx, vy)
                         .circle(4.5).extrude((ANA_Z - TAVAN) - pil_alt + 0.1))  # ana tavanin altinda biter
