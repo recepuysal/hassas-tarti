@@ -25,6 +25,7 @@
     "AP2112K-3.3 (600 mA)": 0.1,
     "MCP73831 (303 mA, HUZZAH32'den)": 0.5,
     "USBLC6-2SC6": 0.2,
+    "INA219A (pil akımı, 0x40)": 1.0,
     "SS14": 0.03,
     "AO3401A (yük paylaşımı)": 0.05,
     "AO3401A (köprü besleme)": 0.05,

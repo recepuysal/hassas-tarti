@@ -20,7 +20,7 @@
   },
   {
    "ref": "J2",
-   "deger": "LiPo PX505060 (JST-PH 2, HUZZAH32'den)",
+   "deger": "LiPo (HUZZAH32)",
    "kilif": "JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical",
    "lib": "Connector_Generic:Conn_01x02"
   },
@@ -125,6 +125,36 @@
    "deger": "100k",
    "kilif": "R_0603_1608Metric",
    "lib": "Device:R_Small"
+  },
+  {
+   "ref": "RS1",
+   "deger": "0R1",
+   "kilif": "R_2512_6332Metric",
+   "lib": "Device:R_Small"
+  },
+  {
+   "ref": "C19",
+   "deger": "100n",
+   "kilif": "C_0603_1608Metric",
+   "lib": "Device:C_Small"
+  },
+  {
+   "ref": "R18",
+   "deger": "4.7k",
+   "kilif": "R_0603_1608Metric",
+   "lib": "Device:R_Small"
+  },
+  {
+   "ref": "R19",
+   "deger": "4.7k",
+   "kilif": "R_0603_1608Metric",
+   "lib": "Device:R_Small"
+  },
+  {
+   "ref": "U7",
+   "deger": "INA219A (pil akımı, 0x40)",
+   "kilif": "SOT-23-8",
+   "lib": "Sensor_Energy:INA219AxDCN"
   },
   {
    "ref": "U4",
@@ -401,6 +431,10 @@
    "C6.2",
    "R16.2",
    "R15.2",
+   "C19.2",
+   "U7.GND",
+   "U7.A0",
+   "U7.A1",
    "U4.GND",
    "C7.2",
    "C8.2",
@@ -421,10 +455,11 @@
   ],
   "VBAT": [
    "U2.V_{BAT}",
-   "J2.1",
    "Q1.D",
    "C2.1",
-   "R4.1"
+   "R4.1",
+   "RS1.2",
+   "U7.IN-"
   ],
   "CHG_PROG": [
    "U2.PROG",
@@ -433,6 +468,11 @@
   "CHG_STAT_5V": [
    "U2.STAT",
    "R2.1"
+  ],
+  "VBAT_PIL": [
+   "J2.1",
+   "RS1.1",
+   "U7.IN+"
   ],
   "VSYS": [
    "D1.K",
@@ -447,6 +487,10 @@
    "U3.VOUT",
    "C4.1",
    "C5.1",
+   "C19.1",
+   "R18.1",
+   "R19.1",
+   "U7.VS",
    "U4.3V3",
    "R6.1",
    "C8.1",
@@ -474,6 +518,16 @@
    "R14.2",
    "R15.1",
    "U4.IO14"
+  ],
+  "I2C_SDA": [
+   "R18.2",
+   "U7.SDA",
+   "U4.IO38"
+  ],
+  "I2C_SCL": [
+   "R19.2",
+   "U7.SCL",
+   "U4.IO39"
   ],
   "EN": [
    "U4.EN",

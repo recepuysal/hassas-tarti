@@ -35,6 +35,8 @@ YER = {
     # guc (sag alt)
     "J1": (75, 32, 90), "U1": (69.5, 29.5, 0), "D1": (69.5, 35, 90), "Q1": (64, 35.5, 0), "U2": (62.3, 30, 0), "U3": (56, 30, 0),
     "J2": (63, 45.5, 0),
+    # pil akim olcer: INA219 U3-Q1 arasinda, shunt pil soketinin yaninda (kisa, kalin yol)
+    "U7": (57, 35.5, 0), "C19": (60.4, 35.5, 90), "RS1": (55, 46.5, 0), "R18": (47.2, 46.5, 90), "R19": (49.4, 46.5, 90),
     # olcum (sol alt, yuk hucresi tarafi)
     "J3": (23, 45.5, 0), "U5": (23, 32, 90), "Y1": (23, 23.5, 0), "C11": (15, 27, 90), "C12": (31, 27, 90),
     "FB2": (17, 39.5, 90), "FB3": (20, 39.5, 90), "R8": (23, 39.5, 90), "R9": (26, 39.5, 90), "C10": (29, 39.5, 90),
@@ -91,6 +93,8 @@ for ref, (val, fpid) in sorted(comps.items()):
     if ref not in YER:
         eksik.append(f"{ref}: yer tanimli degil")
     fp.SetPosition(V(x, y)); fp.SetOrientationDegrees(a)
+    if fpid.endswith("SOT-23-8"):   # 0,65 mm adim: pedler arasi 0,15 mm (JLCPCB min 0,127) -> yerel aciklik
+        fp.SetLocalClearance(mm(0.15))
     for pad in fp.Pads():
         n = pinnet.get((ref, pad.GetNumber()))
         if n:

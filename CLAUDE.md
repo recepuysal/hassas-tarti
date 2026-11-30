@@ -49,7 +49,7 @@ CAD'de zorlanıyor → modeli biz kodla üretiyoruz, o STEP'i Shapr3D'de açıyo
 ## Elektronik kararlar
 - **DEPO ÖNCELİĞİ (kullanıcı kuralı, 30 Kas):** parça seçerken önce depodaki malzemeyi kullan (LabStock envanter dışa aktarımı, ör. `Downloads\labstock-envanter-2026-11-30.xlsx`); yoksa satın alma. Sayfadaki Malzeme tablosunda `ELDE` listesi = depoda olanlar. **Dirençler (0603) depoda tam set** — envanterde kaydı olmasa da her değer var, direnç değerini depoya göre değiştirme.
   Depoda YOK (satın alınacak): ESP32-S3-WROOM-1, MLT-5020 buzzer, 10 nF 0603 (C17), JST-PH konnektörler (pil soketi hariç), USB-C kart.
-  **HUZZAH32 Feather'dan sökülecek** (kullanıcıda var): MCP73831 şarj (U3) + JST-PH 2 pil soketi (X1). HUZZAH32'nin pil monitörü sadece 100k/100k bölücü (IO35) — bizde 1M/1M zaten var. HUZZAH32'nin ESP32-WROOM-32'si S3 değil, kullanılmaz; 4,9152 MHz kristal 1 adet (kılıfı doğrula, şemada HC49-SD).
+  **HUZZAH32 Feather'dan sökülecek** (kullanıcıda var): MCP73831 şarj (U3) + JST-PH 2 pil soketi (X1). **INA219 modülünden sökülecek**: INA219 çipi (SOT-23-8) + R100 shunt (2512). HUZZAH32'nin pil monitörü sadece 100k/100k bölücü (IO35) — bizde 1M/1M zaten var. HUZZAH32'nin ESP32-WROOM-32'si S3 değil, kullanılmaz; 4,9152 MHz kristal 1 adet (kılıfı doğrula, şemada HC49-SD).
 - ESP32-S3-WROOM-1; AD7193 + 4,9152 MHz kristal (2×22 pF).
 - Ayrı analog LDO LP2985-3.3 (+3V3A, Cout 4,7 µF — LP2985 ≥2,2 µF ister); oransal referans REFIN1+ = EXC_P (AO3401A sonrası, gerçek köprü beslemesi; 30 Kas düzeltildi); AD7193 SYNC → +3V3D (boşta kalırsa filtre resetlenir); köprü AO3401A ile P0'dan anahtarlı. Giriş filtresi FB(120R 0805) + 10k + 100n. GND–GNDA NetTie (0R yerine).
   LP2985-4.5 pille çalışmadığı için kullanılmadı.
@@ -58,7 +58,8 @@ CAD'de zorlanıyor → modeli biz kodla üretiyoruz, o STEP'i Shapr3D'de açıyo
   IO13 = AREG_EN ile LP2985 kapatılır. Uyku ~65 µA (AP2112K 55 + bölücü 1M/1M 2) → 2000 mAh'ta ~3,5 yıl; LiPo kendi boşalması bu mertebede.
 - Pil/şarj: IO1 = VBAT/2 (1M/1M, ~2 µA), IO14 = VBUS_DET (100k/100k), IO2 = MCP73831 STAT (10k/20k bölücü — STAT doluyken
   5 V verir, doğrudan GPIO'ya bağlanmaz). USB yok → %, USB + STAT 0 → şarj, USB + STAT 1 → doldu.
-- Pinler: LCD SCK12 MOSI11 CS10 DC9 RST8 BL7 · AD SCK4 DIN5 DOUT6 CS15 · TOUCH 17/18 · LED16 · USB 19/20.
+- **Pil ölçümü = INA219 coulomb sayacı** (MAX17048 yerine, kullanıcı kararı 30 Kas): shunt 0,1 Ω pil(+) J2 → VBAT arasında (şarj ve tüketim ikisi de geçer), U7 INA219A 0x40, I2C IO38 SDA / IO39 SCL, 4,7k pull-up +3V3. Ayar: CONFIG 0x0E67 (PGA/2 ±800 mA, 12 bit ×16), CAL 4096 (0,1 mA/LSB); uykuda 0x0E60 power-down. SOT-23-8 pedlerine PCB'de yerel 0,15 mm açıklık. Ayrıntı: yazilim/yapilacaklar.json "Pil ve şarj". IO1 1M/1M bölücü yedek.
+- Pinler: LCD SCK12 MOSI11 CS10 DC9 RST8 BL7 · AD SCK4 DIN5 DOUT6 CS15 · TOUCH 17/18 · LED16 · USB 19/20 · I2C SDA38 SCL39.
 - **Dil kararı AÇIK:** Rust (esp-idf-svc, std — no_std esp-hal değil) mi Arduino/C++ mı, kullanıcı kararsız. Karşılaştırma yazilim/yapilacaklar.json Kurulum'da.
 - OTA güç kesintisi: A/B yuva + otadata çift kopya → eski sürüm korunur; brownout açık; USB-Serial-JTAG (OTG değil) ile her zaman USB kurtarma; isteğe bağlı factory bölümü; iki test maddesi var.
 - **OTA zorunlu** (kullanıcı kararı): iki OTA yuvalı bölüm tablosu + rollback ilk günden; geliştirmede espota, kullanıcıda GitHub Releases + HTTPS; pil <%30 ve USB yoksa güncelleme yok.

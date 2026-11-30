@@ -160,7 +160,37 @@
       "baslik": "Pil ve şarj",
       "maddeler": [
         {
-          "metin": "Pil gerilimi: IO1, ADC 11 dB, analogReadMilliVolts × 2, 16 örnek ortalama",
+          "metin": "INA219 ayarı (I2C 0x40, SDA IO38 / SCL IO39, 400 kHz): CONFIG = 0x0E67, CALIBRATION = 4096",
+          "detay": "Shunt 0,1 Ω. CONFIG: BRNG=16 V, PGA /2 (±80 mV → ±800 mA), BADC=SADC=12 bit × 16 ortalama (8,5 ms), mod 111 sürekli. Current_LSB = 0,1 mA → CAL = 0,04096 / (0,0001 × 0,1) = 4096; Power_LSB = 2 mW. Bus gerilimi (IN−) = VBAT, LSB 4 mV.",
+          "bitti": false
+        },
+        {
+          "metin": "İşaret: pozitif akım = pilden çıkan (tüketim), negatif = pile giren (şarj)",
+          "detay": "Shunt pil (+) → VBAT yönünde: IN+ pil tarafı.",
+          "bitti": false
+        },
+        {
+          "metin": "Coulomb sayacı: her 250 ms akım oku, mAh += I × Δt; NVS'e dakikada bir / uyku öncesi yaz",
+          "detay": "Kalan mAh ve öğrenilen kapasite NVS'te. Uykuda INA219 power-down (CONFIG = 0x0E60, ~6 µA); uyku süresi × ~65 µA yazılımla eklenir (RTC zamanından).",
+          "bitti": false
+        },
+        {
+          "metin": "Yüzde = kalan mAh / öğrenilen kapasite; gerilim tablosu ile düzeltme",
+          "detay": "Uzun uykudan uyanınca (pil dinlenmiş) VBAT → LiPo OCV tablosu ile yüzdeyi yumuşakça düzelt. STAT = doldu → %100 ve sayaç sıfır noktası. 3,30 V altı → %0, tam dolu→boş arası harcanan mAh = yeni kapasite (öğrenme). İlk değer 2000 mAh (pil etiketi).",
+          "bitti": false
+        },
+        {
+          "metin": "Ekranda: yüzde + (şarjda) dolma süresi, (pilde) kalan süre",
+          "detay": "Dolma ≈ (kapasite − kalan) / ortalama şarj akımı; kalan süre ≈ kalan mAh / son 10 dk ortalama tüketim. Yüzde pilde yalnız azalır, şarjda yalnız artar.",
+          "bitti": false
+        },
+        {
+          "metin": "Geliştirme: seri porttan anlık akım/gerilim/mAh günlüğü (güç ölçer modu)",
+          "detay": "Hangi özellik ne kadar çekiyor görmek, uyku akımını düşürmek için.",
+          "bitti": false
+        },
+        {
+          "metin": "Yedek pil gerilimi: IO1 (1M/1M), ADC 11 dB, × 2, 16 örnek — INA219 yanıt vermezse",
           "detay": "5–10 sn'de bir ölç, değeri yumuşat",
           "bitti": false
         },
