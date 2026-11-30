@@ -25,7 +25,7 @@ BOSLUK = 1.0                   # alt kapak <-> govde yan boslugu
 LC_L, LC_W, LC_H = 80.0, 12.7, 12.7
 LC_DELIK_UC = (5.0, 20.0)      # delik merkezlerinin uca uzakligi
 ALT_TAKOZ = 2.0               # 3 -> 2: hucre 1 mm alcaldi, ust takoz 2,8 -> 3,8 mm (somun altinda 1,2 mm et)
-M4 = 4.5                       # kapak -> hucre (alttan M4 havsa)
+M4 = 5.0                       # kapak -> hucre (alttan M4 havsa, DIN 7991). 4,5 baskida dar geldi (30 Kas test) -> 5,0
 M3_INSERT = 4.0                # M3 sicak gomme somun: robotizmo Izmo3872, dis cap 4,5 mm, boy 3 mm -> delik O4,0 (derinlik >= 4)
 
 # ---- Ekran: ST7789 1.47" ----
@@ -199,7 +199,7 @@ for d in LC_DELIK_UC:
     hx = lc_x0 + LC_L - d
     kapak = kapak.cut(cq.Workplane("XY").center(hx, lc_cy).circle(M4 / 2).extrude(lc_z0 + 1))
     kapak = kapak.cut(cq.Workplane("XY").workplane(offset=-0.01).center(hx, lc_cy).circle(4.5)
-                      .workplane(offset=2.26).circle(M4 / 2).loft())  # havsa
+                      .workplane(offset=(9.0 - M4) / 2).circle(M4 / 2).loft())  # havsa 90 derece, O9 -> M4 deligi (bas O8)
 for fx, fy in [(14, 14), (L - 14, 14), (14, W - 14), (L - 14, W - 14)]:
     kapak = kapak.cut(cq.Workplane("XY").workplane(offset=-0.01).center(fx, fy).circle(5).extrude(1.0))
 # hareketli uctaki M3 vida baslari icin kapakta cep (bas kapaga degmesin -> tarti yanlis olcmesin)
