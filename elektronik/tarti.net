@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "C:\\Users\\Monster\\OneDrive - 3BFAB TEKNOLOJİ A.Ş\\Belgeler\\hassas-tarti\\elektronik\\tarti.kicad_sch")
-		(date "2026-11-30T13:38:11")
+		(date "2026-11-30T13:58:41")
 		(tool "Eeschema 10.0.8")
 		(sheet
 			(number "1")
@@ -93,7 +93,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "2be5df48-641f-4a65-86c7-08d7212851df")
+			(tstamps "df2f59f9-3398-4195-84d8-b2a230035a3c")
 			(units
 				(unit
 					(name "A")
@@ -147,7 +147,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "82fa307d-7862-4b85-af95-7409c058da28")
+			(tstamps "e39d4c51-b7d2-4c7f-9054-04ec81459a85")
 			(units
 				(unit
 					(name "A")
@@ -201,7 +201,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "b497645c-06cb-429f-83d5-1003170c4b30")
+			(tstamps "79933968-5517-4e15-bddc-b80952431872")
 			(units
 				(unit
 					(name "A")
@@ -255,7 +255,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "4c22c9cc-5410-483d-946a-debfe22f936b")
+			(tstamps "3c9cdfed-b346-49af-985f-6abb6a82b850")
 			(units
 				(unit
 					(name "A")
@@ -309,7 +309,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "a0b58c6f-0338-417e-a5be-b39902193141")
+			(tstamps "1aa09b09-fdbf-46e3-aead-47f348a69cb1")
 			(units
 				(unit
 					(name "A")
@@ -363,7 +363,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "83b870c3-a247-49d1-8016-20feb87be26c")
+			(tstamps "4749ab02-c39c-4778-87c8-044a91f0c9ea")
 			(units
 				(unit
 					(name "A")
@@ -417,7 +417,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "41124230-51fd-4aeb-b54b-d09b059b3f2d")
+			(tstamps "36f18b25-3e42-40d2-899a-51ecf081a76c")
 			(units
 				(unit
 					(name "A")
@@ -471,7 +471,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "95b4b2c7-fc04-409d-b725-dba5a6d0dba5")
+			(tstamps "a6073413-e385-4eb9-88b6-b242e21c3113")
 			(units
 				(unit
 					(name "A")
@@ -525,7 +525,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "fb3d6c58-e977-4f9b-8f89-cc03106e5946")
+			(tstamps "e271c274-20ea-435f-83f9-8151805a2bb9")
 			(units
 				(unit
 					(name "A")
@@ -579,7 +579,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "cc87d6ef-4e1b-4683-8455-75a839213e84")
+			(tstamps "731d062a-954d-4237-b654-d846627fa000")
 			(units
 				(unit
 					(name "A")
@@ -633,7 +633,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c3a38e1f-a1c7-4fb9-9c8b-2db203a8fca4")
+			(tstamps "2e6876ab-e52b-4e7d-b007-8138996cadab")
 			(units
 				(unit
 					(name "A")
@@ -687,7 +687,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "7eb4fb7c-9cf5-427f-afe3-6336f9799627")
+			(tstamps "f2c49bbc-b2af-44ca-b561-6b04c480962b")
 			(units
 				(unit
 					(name "A")
@@ -741,7 +741,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "afc48a38-630e-4772-a7c0-33898f2f6469")
+			(tstamps "c7fa16cc-bcb8-448c-a54b-a92c1d954f72")
 			(units
 				(unit
 					(name "A")
@@ -795,7 +795,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "fdb002a9-7002-4726-971b-d6fcb3938a7d")
+			(tstamps "7544fd41-3e9f-4227-9373-a02751479e5f")
 			(units
 				(unit
 					(name "A")
@@ -849,7 +849,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "28048636-3ee8-4a0a-a986-5a30e43fffbf")
+			(tstamps "6f52e277-f9b2-40f3-b686-bcbf6f2b998a")
 			(units
 				(unit
 					(name "A")
@@ -903,7 +903,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "175a78d3-6202-4ee1-aa8e-e017b7c4cf81")
+			(tstamps "b9bb7153-5728-4ae9-a44b-eac1fcb322b4")
 			(units
 				(unit
 					(name "A")
@@ -957,7 +957,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "3a77cb3b-5110-4de9-b426-fe6a6243b0e9")
+			(tstamps "e3ef66e6-49b5-443d-a6ac-6440807a1444")
 			(units
 				(unit
 					(name "A")
@@ -1011,7 +1011,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "26f24cff-9675-4e95-b065-f5584f2fc029")
+			(tstamps "7e4969df-23ff-44e3-871b-cb632da040a3")
 			(units
 				(unit
 					(name "A")
@@ -1065,7 +1065,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c0efd03f-e368-407e-b2aa-89f6f9133bf2")
+			(tstamps "c4d299c4-6f1b-4311-b2bb-8dc3235b41bb")
 			(units
 				(unit
 					(name "A")
@@ -1119,7 +1119,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "aa56b1a3-d110-4892-9ab9-29f027ccc378")
+			(tstamps "cfef7a63-b636-48d7-a9d0-739b59ffedcd")
 			(units
 				(unit
 					(name "A")
@@ -1173,7 +1173,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "7ecba4bd-181e-4203-aabe-32c4037124af")
+			(tstamps "7cbab8ea-98be-483b-8072-39492bdb1b15")
 			(units
 				(unit
 					(name "A")
@@ -1227,7 +1227,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "3e183e37-e80e-4110-ace7-15cf4f7dc979")
+			(tstamps "1acf80ee-c8e6-4071-8464-5ae113807719")
 			(units
 				(unit
 					(name "A")
@@ -1281,7 +1281,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "2b80cc39-7262-47c3-8aa9-8058f8950e30")
+			(tstamps "fb20b784-c0fc-475c-9191-4304930c4ca4")
 			(units
 				(unit
 					(name "A")
@@ -1335,7 +1335,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "e70d5e6b-cd31-469b-80f3-186c7340f1fe")
+			(tstamps "39d2c8ce-48cf-4aba-84c6-f79e9bcab69e")
 			(units
 				(unit
 					(name "A")
@@ -1389,7 +1389,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "20a78a73-adce-4651-bc21-9a62d786e266")
+			(tstamps "47e2b0ec-9d46-43cc-aad8-408538a5540f")
 			(units
 				(unit
 					(name "A")
@@ -1443,7 +1443,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "4a52f44a-fcb4-4cde-94a4-112ba85801c3")
+			(tstamps "c79e2bb6-1d95-465d-9747-ffbbf4e7f8f8")
 			(units
 				(unit
 					(name "A")
@@ -1466,7 +1466,7 @@
 		)
 		(comp
 			(ref "J2")
-			(value "LiPo PX505060")
+			(value "LiPo PX505060 (JST-PH 2, HUZZAH32'den)")
 			(footprint "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical")
 			(fields
 				(field
@@ -1503,7 +1503,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "eaeda7bd-c129-497f-9a68-8b57f34733a8")
+			(tstamps "ebc0b982-c775-478a-969f-a0f655d7ca19")
 			(units
 				(unit
 					(name "A")
@@ -1557,7 +1557,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "b196dfa3-3e54-4a06-a9e8-3cd28f40551e")
+			(tstamps "c8788e32-ffda-4e58-a78d-247d38834766")
 			(units
 				(unit
 					(name "A")
@@ -1617,7 +1617,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "4a42990d-f61d-4dcd-b42c-6f220cb22366")
+			(tstamps "458adcb1-f847-4fbf-8964-9458b4b6c003")
 			(units
 				(unit
 					(name "A")
@@ -1689,7 +1689,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "5b835f8c-0945-4742-bb0b-8f41b0759b40")
+			(tstamps "a59f3aa2-2757-4bbf-9964-2e735b2ef8ad")
 			(units
 				(unit
 					(name "A")
@@ -1746,7 +1746,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "8f39ccc8-99c4-48da-81e5-9e2d719b13e8")
+			(tstamps "54e6bb6f-b57d-41e5-ab1a-f88252746c01")
 			(units
 				(unit
 					(name "A")
@@ -1803,7 +1803,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "f234021d-9ae7-4bc4-8147-a04e8631714e")
+			(tstamps "03731be7-26e5-4437-88d4-ac8312f809a9")
 			(units
 				(unit
 					(name "A")
@@ -1857,7 +1857,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "922af439-f905-4cb5-9705-89491f1f7b92")
+			(tstamps "3ec5857e-0cc5-496a-884e-2021a79b2b63")
 			(units
 				(unit
 					(name "A")
@@ -1914,7 +1914,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "36c4353a-8c7d-4fa2-a0f9-0057f858d4c8")
+			(tstamps "8cae54f7-aed2-44db-b1cf-8f09708e5bf8")
 			(units
 				(unit
 					(name "A")
@@ -1971,7 +1971,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "758d2ed0-09ad-4f69-873d-a196ede41968")
+			(tstamps "8956cece-be0c-485e-9cc7-b80dc913b202")
 			(units
 				(unit
 					(name "A")
@@ -1991,7 +1991,7 @@
 		)
 		(comp
 			(ref "R1")
-			(value "3.6k")
+			(value "3.3k")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
@@ -2028,7 +2028,61 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "828761d0-c21d-4f9d-819b-d9df2aaed15b")
+			(tstamps "64bb26ec-e44c-43ca-a711-8c8bed3caea0")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R2")
+			(value "10k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R_Small")
+				(description "Resistor, small symbol")
+			)
+			(property
+				(name "Sheetname")
+				(value "tarti")
+			)
+			(property
+				(name "Sheetfile")
+				(value "tarti.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a893bcfa-0ad9-4d6b-a787-72b19d871e83")
 			(units
 				(unit
 					(name "A")
@@ -2082,7 +2136,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "b7ca810f-f69e-47c0-83af-c6507e95ddf2")
+			(tstamps "ef977fbb-2d56-4017-ae74-9510c1c7f79d")
 			(units
 				(unit
 					(name "A")
@@ -2136,7 +2190,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "a7caa43e-9746-4035-9761-aedf781cb279")
+			(tstamps "56b7270f-9fef-4e87-bd96-a5d918a679bc")
 			(units
 				(unit
 					(name "A")
@@ -2190,7 +2244,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "ceea5bf4-1951-4c30-9f1c-23cbb59c9666")
+			(tstamps "2c746b32-843b-4dbb-8491-0b6a5a1d4c15")
 			(units
 				(unit
 					(name "A")
@@ -2244,7 +2298,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "9752252b-aacc-4101-8f87-b96720e4e8b9")
+			(tstamps "c3299a8a-9017-4747-806b-ae30d251dd4f")
 			(units
 				(unit
 					(name "A")
@@ -2298,7 +2352,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "99589a85-1059-4a4c-9214-e496a2cb40fd")
+			(tstamps "b299e595-ed04-406a-85a4-97619d3c4472")
 			(units
 				(unit
 					(name "A")
@@ -2352,7 +2406,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "9de6b8de-0835-41ed-95d2-730f895abf31")
+			(tstamps "d407d946-1376-43f2-81c2-d385403961ac")
 			(units
 				(unit
 					(name "A")
@@ -2406,7 +2460,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "f7716b40-8549-498f-ade0-20b1532b0b5c")
+			(tstamps "386473a4-bf14-4514-a783-2530969183e0")
 			(units
 				(unit
 					(name "A")
@@ -2460,7 +2514,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "0ce63ecc-fa68-472b-8a7b-d062449b10a6")
+			(tstamps "1ba7bc02-ddd9-4c5d-b661-0a2af72b34c0")
 			(units
 				(unit
 					(name "A")
@@ -2514,7 +2568,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "2ba78934-961f-4cbd-8a2d-84ec7d8895db")
+			(tstamps "64449adf-dbcf-4399-aa91-26a965b2a408")
 			(units
 				(unit
 					(name "A")
@@ -2568,7 +2622,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "8b65e9e5-099d-4d81-9bf5-73282fc2a062")
+			(tstamps "3ff24e96-fe45-43c8-baba-097e53b91955")
 			(units
 				(unit
 					(name "A")
@@ -2622,7 +2676,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "1dd3e5f9-d302-484f-ac00-e501a81f94a5")
+			(tstamps "6f7bb57a-025e-421d-8eb1-b901094a1ea1")
 			(units
 				(unit
 					(name "A")
@@ -2676,7 +2730,61 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "9a26a01e-7a40-44f8-9284-beb75c8c5663")
+			(tstamps "df423836-3fb4-47f3-99cb-0c0decad9464")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R16")
+			(value "20k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R_Small")
+				(description "Resistor, small symbol")
+			)
+			(property
+				(name "Sheetname")
+				(value "tarti")
+			)
+			(property
+				(name "Sheetfile")
+				(value "tarti.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "27766141-ceab-40bd-9a8e-b0bfff723c2f")
 			(units
 				(unit
 					(name "A")
@@ -2730,7 +2838,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "2dda05f5-d73b-4a42-9348-b129f3698e37")
+			(tstamps "132ed812-9239-4cd4-9c46-aa61d7666012")
 			(units
 				(unit
 					(name "A")
@@ -2780,7 +2888,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "807d2444-adc6-44f3-8d56-b53d613e50bd")
+			(tstamps "d1eea4a8-7f2d-416a-89e8-24d4d5fda1cc")
 			(units
 				(unit
 					(name "A")
@@ -2830,7 +2938,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "33bec644-21d4-4ac7-bc73-99e9ae2024cf")
+			(tstamps "258d38c1-a000-4679-8eb1-c6acc69bfc69")
 			(units
 				(unit
 					(name "A")
@@ -2884,7 +2992,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "773dec52-a0ed-43ac-8eb4-f930ff57b2ce")
+			(tstamps "90fc6b70-b524-422a-97e4-a1ef4621ebbc")
 			(units
 				(unit
 					(name "A")
@@ -2913,11 +3021,11 @@
 		)
 		(comp
 			(ref "U2")
-			(value "TP4056 (333 mA)")
-			(footprint "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm_ThermalVias")
+			(value "MCP73831 (303 mA, HUZZAH32'den)")
+			(footprint "Package_TO_SOT_SMD:SOT-23-5")
 			(fields
 				(field
-					(name "Footprint") "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm_ThermalVias")
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-5")
 				(field
 					(name "Datasheet")
 				)
@@ -2927,8 +3035,8 @@
 			)
 			(libsource
 				(lib "Battery_Management")
-				(part "TP4056-42-ESOP8")
-				(description "1A Standalone Linear Li-ion/LiPo single-cell battery charger, 4.2V ±1% charge voltage, VCC = 4.0..8.0V, SOIC-8 (SOP-8)")
+				(part "MCP73831-2-OT")
+				(description "Single cell, Li-Ion/Li-Po charge management controller, 4.20V, Tri-State Status Output, in SOT23-5 package")
 			)
 			(property
 				(name "Sheetname")
@@ -2940,47 +3048,35 @@
 			)
 			(property
 				(name "ki_keywords")
-				(value "lithium-ion lithium-polymer Li-Poly")
+				(value "battery charger lithium")
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "*SO*3.9x4.*P1.27mm*EP2.4*x3.3*mm*")
+				(value "SOT?23*")
 			)
 			(sheetpath
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "7969bdd5-25b2-4029-9a89-576c1d8c51fd")
+			(tstamps "f6723f46-3bb4-479f-8f81-ae7895b3817b")
 			(units
 				(unit
 					(name "A")
 					(pins
 						(pin
-							(num "8")
-						)
-						(pin
-							(num "7")
-						)
-						(pin
-							(num "6")
-						)
-						(pin
-							(num "9")
+							(num "5")
 						)
 						(pin
 							(num "4")
 						)
 						(pin
+							(num "2")
+						)
+						(pin
 							(num "3")
 						)
 						(pin
-							(num "5")
-						)
-						(pin
 							(num "1")
-						)
-						(pin
-							(num "2")
 						)
 					)
 				)
@@ -3025,7 +3121,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "1c5f9778-5061-458d-a257-9383a521f68a")
+			(tstamps "68d6ffd5-2245-45f3-9cf7-a46eb47ea91f")
 			(units
 				(unit
 					(name "A")
@@ -3088,7 +3184,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "18d90af7-e96b-4696-b495-662476536556")
+			(tstamps "d4de6486-529f-4d6e-8382-88ac9a4d87af")
 			(units
 				(unit
 					(name "A")
@@ -3259,7 +3355,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "530598d2-3b94-450b-b063-059d820028b7")
+			(tstamps "ffeec15a-bb2d-401b-b478-44488df3880f")
 			(units
 				(unit
 					(name "A")
@@ -3391,7 +3487,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "8a07b716-2317-4bae-8692-16e9d36de5ff")
+			(tstamps "b6a4aa24-43e5-4b2a-8910-3bbe100c39f3")
 			(units
 				(unit
 					(name "A")
@@ -3454,7 +3550,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "ab99b6e2-361d-4c33-8f90-0cafe87ef104")
+			(tstamps "7fd97d53-36ac-4f56-b268-927f4d2d67fe")
 			(units
 				(unit
 					(name "A")
@@ -3475,69 +3571,49 @@
 	(libparts
 		(libpart
 			(lib "Battery_Management")
-			(part "TP4056-42-ESOP8")
-			(description "1A Standalone Linear Li-ion/LiPo single-cell battery charger, 4.2V ±1% charge voltage, VCC = 4.0..8.0V, SOIC-8 (SOP-8)")
-			(docs "https://www.lcsc.com/datasheet/lcsc_datasheet_2410121619_TOPPOWER-Nanjing-Extension-Microelectronics-TP4056-42-ESOP8_C16581.pdf")
+			(part "MCP73831-2-OT")
+			(description "Single cell, Li-Ion/Li-Po charge management controller, 4.20V, Tri-State Status Output, in SOT23-5 package")
+			(docs "http://ww1.microchip.com/downloads/en/DeviceDoc/20001984g.pdf")
 			(footprints
-				(fp "*SO*3.9x4.*P1.27mm*EP2.4*x3.3*mm*")
+				(fp "SOT?23*")
 			)
 			(fields
 				(field
 					(name "Reference") "U")
 				(field
-					(name "Value") "TP4056-42-ESOP8")
+					(name "Value") "MCP73831-2-OT")
 				(field
-					(name "Footprint") "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm_ThermalVias")
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-5")
 				(field
-					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_2410121619_TOPPOWER-Nanjing-Extension-Microelectronics-TP4056-42-ESOP8_C16581.pdf")
+					(name "Datasheet") "http://ww1.microchip.com/downloads/en/DeviceDoc/20001984g.pdf")
 				(field
-					(name "Description") "1A Standalone Linear Li-ion/LiPo single-cell battery charger, 4.2V ±1% charge voltage, VCC = 4.0..8.0V, SOIC-8 (SOP-8)")
+					(name "Description") "Single cell, Li-Ion/Li-Po charge management controller, 4.20V, Tri-State Status Output, in SOT23-5 package")
 			)
 			(pins
 				(pin
 					(num "1")
-					(name "TEMP")
-					(type "input")
+					(name "STAT")
+					(type "tri_state")
 				)
 				(pin
 					(num "2")
-					(name "PROG")
-					(type "passive")
-				)
-				(pin
-					(num "3")
-					(name "GND")
+					(name "V_{SS}")
 					(type "power_in")
 				)
 				(pin
+					(num "3")
+					(name "V_{BAT}")
+					(type "power_out")
+				)
+				(pin
 					(num "4")
-					(name "V_{CC}")
+					(name "V_{DD}")
 					(type "power_in")
 				)
 				(pin
 					(num "5")
-					(name "BAT")
-					(type "power_out")
-				)
-				(pin
-					(num "6")
-					(name "~{STDBY}")
-					(type "open_collector")
-				)
-				(pin
-					(num "7")
-					(name "~{CHRG}")
-					(type "open_collector")
-				)
-				(pin
-					(num "8")
-					(name "CE")
+					(name "PROG")
 					(type "input")
-				)
-				(pin
-					(num "9")
-					(name "EPAD")
-					(type "passive")
 				)
 			)
 		)
@@ -5105,9 +5181,9 @@
 			)
 			(node
 				(ref "U2")
-				(pin "2")
-				(pinfunction "PROG_2")
-				(pintype "passive")
+				(pin "5")
+				(pinfunction "PROG_5")
+				(pintype "input")
 			)
 		)
 		(net
@@ -5115,10 +5191,14 @@
 			(name "/CHG_STAT")
 			(class "Default")
 			(node
-				(ref "U2")
-				(pin "7")
-				(pinfunction "~{CHRG}_7")
-				(pintype "open_collector")
+				(ref "R16")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R2")
+				(pin "2")
+				(pintype "passive")
 			)
 			(node
 				(ref "U4")
@@ -5129,6 +5209,22 @@
 		)
 		(net
 			(code "17")
+			(name "/CHG_STAT_5V")
+			(class "Default")
+			(node
+				(ref "R2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "1")
+				(pinfunction "STAT_1")
+				(pintype "tri_state")
+			)
+		)
+		(net
+			(code "18")
 			(name "/EN")
 			(class "Default")
 			(node
@@ -5155,7 +5251,7 @@
 			)
 		)
 		(net
-			(code "18")
+			(code "19")
 			(name "/EXC_EN")
 			(class "Default")
 			(node
@@ -5177,7 +5273,7 @@
 			)
 		)
 		(net
-			(code "19")
+			(code "20")
 			(name "/EXC_P")
 			(class "Default")
 			(node
@@ -5200,7 +5296,7 @@
 			)
 		)
 		(net
-			(code "20")
+			(code "21")
 			(name "/GND")
 			(class "Default")
 			(node
@@ -5322,6 +5418,11 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "R16")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
 				(ref "R17")
 				(pin "2")
 				(pintype "passive")
@@ -5356,21 +5457,9 @@
 			)
 			(node
 				(ref "U2")
-				(pin "1")
-				(pinfunction "TEMP_1")
-				(pintype "input")
-			)
-			(node
-				(ref "U2")
-				(pin "3")
-				(pinfunction "GND_3")
+				(pin "2")
+				(pinfunction "V_{SS}_2")
 				(pintype "power_in")
-			)
-			(node
-				(ref "U2")
-				(pin "9")
-				(pinfunction "EPAD_9")
-				(pintype "passive")
 			)
 			(node
 				(ref "U3")
@@ -5404,7 +5493,7 @@
 			)
 		)
 		(net
-			(code "21")
+			(code "22")
 			(name "/GNDA")
 			(class "Default")
 			(node
@@ -5475,7 +5564,7 @@
 			)
 		)
 		(net
-			(code "22")
+			(code "23")
 			(name "/LCD_BL")
 			(class "Default")
 			(node
@@ -5492,7 +5581,7 @@
 			)
 		)
 		(net
-			(code "23")
+			(code "24")
 			(name "/LCD_CS")
 			(class "Default")
 			(node
@@ -5509,7 +5598,7 @@
 			)
 		)
 		(net
-			(code "24")
+			(code "25")
 			(name "/LCD_DC")
 			(class "Default")
 			(node
@@ -5526,7 +5615,7 @@
 			)
 		)
 		(net
-			(code "25")
+			(code "26")
 			(name "/LCD_MOSI")
 			(class "Default")
 			(node
@@ -5543,7 +5632,7 @@
 			)
 		)
 		(net
-			(code "26")
+			(code "27")
 			(name "/LCD_RST")
 			(class "Default")
 			(node
@@ -5560,7 +5649,7 @@
 			)
 		)
 		(net
-			(code "27")
+			(code "28")
 			(name "/LCD_SCK")
 			(class "Default")
 			(node
@@ -5577,7 +5666,7 @@
 			)
 		)
 		(net
-			(code "28")
+			(code "29")
 			(name "/LC_SN")
 			(class "Default")
 			(node
@@ -5593,7 +5682,7 @@
 			)
 		)
 		(net
-			(code "29")
+			(code "30")
 			(name "/LC_SN_F")
 			(class "Default")
 			(node
@@ -5608,7 +5697,7 @@
 			)
 		)
 		(net
-			(code "30")
+			(code "31")
 			(name "/LC_SP")
 			(class "Default")
 			(node
@@ -5624,7 +5713,7 @@
 			)
 		)
 		(net
-			(code "31")
+			(code "32")
 			(name "/LC_SP_F")
 			(class "Default")
 			(node
@@ -5639,7 +5728,7 @@
 			)
 		)
 		(net
-			(code "32")
+			(code "33")
 			(name "/LED")
 			(class "Default")
 			(node
@@ -5655,7 +5744,7 @@
 			)
 		)
 		(net
-			(code "33")
+			(code "34")
 			(name "/LED_A")
 			(class "Default")
 			(node
@@ -5671,7 +5760,7 @@
 			)
 		)
 		(net
-			(code "34")
+			(code "35")
 			(name "/TOUCH1")
 			(class "Default")
 			(node
@@ -5688,7 +5777,7 @@
 			)
 		)
 		(net
-			(code "35")
+			(code "36")
 			(name "/TOUCH2")
 			(class "Default")
 			(node
@@ -5705,7 +5794,7 @@
 			)
 		)
 		(net
-			(code "36")
+			(code "37")
 			(name "/USB_DN")
 			(class "Default")
 			(node
@@ -5734,7 +5823,7 @@
 			)
 		)
 		(net
-			(code "37")
+			(code "38")
 			(name "/USB_DP")
 			(class "Default")
 			(node
@@ -5763,7 +5852,7 @@
 			)
 		)
 		(net
-			(code "38")
+			(code "39")
 			(name "/VBAT")
 			(class "Default")
 			(node
@@ -5790,13 +5879,13 @@
 			)
 			(node
 				(ref "U2")
-				(pin "5")
-				(pinfunction "BAT_5")
+				(pin "3")
+				(pinfunction "V_{BAT}_3")
 				(pintype "power_out")
 			)
 		)
 		(net
-			(code "39")
+			(code "40")
 			(name "/VBAT_ADC")
 			(class "Default")
 			(node
@@ -5822,7 +5911,7 @@
 			)
 		)
 		(net
-			(code "40")
+			(code "41")
 			(name "/VBUS")
 			(class "Default")
 			(node
@@ -5867,18 +5956,12 @@
 			(node
 				(ref "U2")
 				(pin "4")
-				(pinfunction "V_{CC}_4")
+				(pinfunction "V_{DD}_4")
 				(pintype "power_in")
-			)
-			(node
-				(ref "U2")
-				(pin "8")
-				(pinfunction "CE_8")
-				(pintype "input")
 			)
 		)
 		(net
-			(code "41")
+			(code "42")
 			(name "/VBUS_DET")
 			(class "Default")
 			(node
@@ -5899,7 +5982,7 @@
 			)
 		)
 		(net
-			(code "42")
+			(code "43")
 			(name "/VSYS")
 			(class "Default")
 			(node
@@ -5944,7 +6027,7 @@
 			)
 		)
 		(net
-			(code "43")
+			(code "44")
 			(name "/XTAL1")
 			(class "Default")
 			(node
@@ -5966,7 +6049,7 @@
 			)
 		)
 		(net
-			(code "44")
+			(code "45")
 			(name "/XTAL2")
 			(class "Default")
 			(node
@@ -5985,17 +6068,6 @@
 				(pin "2")
 				(pinfunction "2_2")
 				(pintype "passive")
-			)
-		)
-		(net
-			(code "45")
-			(name "unconnected-(U2-~{STDBY}-Pad6)")
-			(class "Default")
-			(node
-				(ref "U2")
-				(pin "6")
-				(pinfunction "~{STDBY}_6")
-				(pintype "open_collector+no_connect")
 			)
 		)
 		(net

@@ -14,13 +14,13 @@
   },
   {
    "ref": "U2",
-   "deger": "TP4056 (333 mA)",
-   "kilif": "SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm_ThermalVias",
-   "lib": "Battery_Management:TP4056-42-ESOP8"
+   "deger": "MCP73831 (303 mA, HUZZAH32'den)",
+   "kilif": "SOT-23-5",
+   "lib": "Battery_Management:MCP73831-2-OT"
   },
   {
    "ref": "J2",
-   "deger": "LiPo PX505060",
+   "deger": "LiPo PX505060 (JST-PH 2, HUZZAH32'den)",
    "kilif": "JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical",
    "lib": "Connector_Generic:Conn_01x02"
   },
@@ -56,7 +56,13 @@
   },
   {
    "ref": "R1",
-   "deger": "3.6k",
+   "deger": "3.3k",
+   "kilif": "R_0603_1608Metric",
+   "lib": "Device:R_Small"
+  },
+  {
+   "ref": "R2",
+   "deger": "10k",
    "kilif": "R_0603_1608Metric",
    "lib": "Device:R_Small"
   },
@@ -101,6 +107,12 @@
    "deger": "100n",
    "kilif": "C_0603_1608Metric",
    "lib": "Device:C_Small"
+  },
+  {
+   "ref": "R16",
+   "deger": "20k",
+   "kilif": "R_0603_1608Metric",
+   "lib": "Device:R_Small"
   },
   {
    "ref": "R14",
@@ -353,8 +365,7 @@
   "VBUS": [
    "J1.1",
    "U1.5",
-   "U2.V_{CC}",
-   "U2.CE",
+   "U2.V_{DD}",
    "D1.A",
    "Q1.G",
    "C1.1",
@@ -376,9 +387,7 @@
   "GND": [
    "J1.4",
    "U1.2",
-   "U2.GND",
-   "U2.EPAD",
-   "U2.TEMP",
+   "U2.V_{SS}",
    "J2.2",
    "U3.GND",
    "C1.2",
@@ -390,6 +399,7 @@
    "C5.2",
    "R5.2",
    "C6.2",
+   "R16.2",
    "R15.2",
    "U4.GND",
    "C7.2",
@@ -410,7 +420,7 @@
    "J6.3"
   ],
   "VBAT": [
-   "U2.BAT",
+   "U2.V_{BAT}",
    "J2.1",
    "Q1.D",
    "C2.1",
@@ -420,9 +430,9 @@
    "U2.PROG",
    "R1.1"
   ],
-  "CHG_STAT": [
-   "U2.~{CHRG}",
-   "U4.IO2"
+  "CHG_STAT_5V": [
+   "U2.STAT",
+   "R2.1"
   ],
   "VSYS": [
    "D1.K",
@@ -448,6 +458,11 @@
    "J4.2",
    "J5.1",
    "J6.1"
+  ],
+  "CHG_STAT": [
+   "R2.2",
+   "R16.1",
+   "U4.IO2"
   ],
   "VBAT_ADC": [
    "R4.2",

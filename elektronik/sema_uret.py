@@ -189,12 +189,11 @@ P("J1", "Connector_Generic:Conn_01x04", "USB-C kart (V D- D+ G)", PH(4),
   {"1": "VBUS", "2": "USB_DN", "3": "USB_DP", "4": "GND"}, (27.94, 45.72))
 P("U1", "Power_Protection:USBLC6-2SC6", "USBLC6-2SC6", "Package_TO_SOT_SMD:SOT-23-6",
   {"1": "USB_DN", "6": "USB_DN", "3": "USB_DP", "4": "USB_DP", "2": "GND", "5": "VBUS"}, (60.96, 45.72))
-# DEPO ONCELIGI (labstock 30 Kas): MCP73831 yerine depodaki TP4056 (ESOP-8). CHRG acik-drenaj -> dogrudan GPIO,
-# pull-up YAZILIMDA (ESP dahili) ve yalniz USB varken: harici pull-up USB yokken TP4056'yi besler, VBUS_DET'i bozar.
-P("U2", "Battery_Management:TP4056-42-ESOP8", "TP4056 (333 mA)", "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm_ThermalVias",
-  {"V_{CC}": "VBUS", "CE": "VBUS", "GND": "GND", "EPAD": "GND", "TEMP": "GND", "BAT": "VBAT", "PROG": "CHG_PROG",
-   "~{CHRG}": "CHG_STAT"}, (104.14, 45.72))
-P("J2", "Connector_Generic:Conn_01x02", "LiPo PX505060", PH(2), {"1": "VBAT", "2": "GND"}, (139.7, 45.72))
+# Sarj: MCP73831, kullanicinin HUZZAH32 Feather'indan sokulecek (U3 MCP73831T-2ACI/OT). Depoda yok; TP4056 yalniz 1 adet.
+# STAT itme-cekme: sarjda 0, doldu = VDD (5 V!) -> 10k/20k bolucu; USB yokken Hi-Z -> R16 ile 0.
+P("U2", "Battery_Management:MCP73831-2-OT", "MCP73831 (303 mA, HUZZAH32'den)", "Package_TO_SOT_SMD:SOT-23-5",
+  {"V_{DD}": "VBUS", "V_{SS}": "GND", "V_{BAT}": "VBAT", "PROG": "CHG_PROG", "STAT": "CHG_STAT_5V"}, (104.14, 45.72))
+P("J2", "Connector_Generic:Conn_01x02", "LiPo PX505060 (JST-PH 2, HUZZAH32'den)", PH(2), {"1": "VBAT", "2": "GND"}, (139.7, 45.72))
 P("D1", "Device:D_Schottky", "SS14", "Diode_SMD:D_SMA", {"A": "VBUS", "K": "VSYS"}, (40.64, 76.2))
 P("Q1", "Transistor_FET:AO3401A", "AO3401A (yük paylaşımı)", "Package_TO_SOT_SMD:SOT-23",
   {"G": "VBUS", "S": "VSYS", "D": "VBAT"}, (71.12, 78.74))
@@ -205,7 +204,8 @@ P("U3", "Regulator_Linear:AP2112K-3.3", "AP2112K-3.3 (600 mA)", "Package_TO_SOT_
 s = sira(25.4, 106.68, 11.43)
 C("C1", "4.7u", "VBUS", "GND", s())
 C("C2", "4.7u", "VBAT", "GND", s())
-R("R1", "3.6k", "CHG_PROG", "GND", s())   # TP4056: 1200/R = 333 mA (USB-A portu + sistem < 500 mA)
+R("R1", "3.3k", "CHG_PROG", "GND", s())   # MCP73831: 1000/R = 303 mA (USB-A portu + sistem < 500 mA)
+R("R2", "10k", "CHG_STAT_5V", "CHG_STAT", s())   # STAT doluyken 5 V -> bolucu ile 3,3 V
 R("R3", "100k", "VBUS", "GND", s())
 C("C3", "1u", "VSYS", "GND", s())
 C("C4", "1u", "+3V3", "GND", s())
@@ -214,6 +214,7 @@ R("R4", "1M", "VBAT", "VBAT_ADC", s())    # 1M/1M: bolucu surekli ~2 uA ceker
 R("R5", "1M", "VBAT_ADC", "GND", s())
 C("C6", "100n", "VBAT_ADC", "GND", s())
 s = sira(25.4, 140.97, 11.43)
+R("R16", "20k", "CHG_STAT", "GND", s())       # STAT bolucu alt direnci (Hi-Z -> 0)
 R("R14", "100k", "VBUS", "VBUS_DET", s())     # USB algilama: 5 V -> 2,5 V
 R("R15", "100k", "VBUS_DET", "GND", s())
 
@@ -293,7 +294,7 @@ for i, net in enumerate(["VBUS", "VSYS", "GND", "GNDA", "+3V3D"]):
 yazilar.append(("Tüm bağlantılar net etiketleriyle yapılmıştır; aynı adı taşıyan etiketler birbirine bağlıdır.", 20, 280, 1.5))
 yazilar.append(("Güç yönetimi (anahtarsız): Açma = TTP223 sol (IO17, ext1 uyandırma). Kapama = uzun basma / zaman aşımı -> derin uyku.", 20, 259, 1.5))
 yazilar.append(("Uykuda: AREG_EN (IO13) = 0 -> LP2985 kapalı (AD7193 + köprü susar; önce AD7193 power-down komutu). AP2112K Iq ~55 uA, bölücü 1M/1M ~2 uA.", 20, 264, 1.5))
-yazilar.append(("Şarj durumu: IO14 (VBUS_DET) USB var mı; IO2 (TP4056 CHRG, açık drenaj; dahili pull-up yalnız USB varken) 0 = şarj oluyor, 1 = doldu. Pil: IO1 = VBAT/2.", 20, 274, 1.5))
+yazilar.append(("Şarj durumu: IO14 (VBUS_DET) USB var mı; IO2 (MCP73831 STAT, 10k/20k bölücü) 0 = şarj oluyor, 1 = doldu. Pil: IO1 = VBAT/2.", 20, 274, 1.5))
 yazilar.append(("Uyku tüketimi ~65 uA (ESP32-S3 ~8 + 2x TTP223 + AP2112K ~55 + bölücü ~2) -> 2000 mAh pilde ~3,5 yıl. Parçalar depo önceliğiyle seçildi.", 20, 269, 1.5))
 
 
