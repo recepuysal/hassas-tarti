@@ -234,7 +234,7 @@ TUT_T = 2.0
 pil_x0, pil_x1 = pil_cx - pil_x / 2 - 1.2, pil_cx + pil_x / 2 + 1.2
 pil_y0, pil_y1 = pil_cy - pil_y / 2 - 1.2, pil_cy + pil_y / 2 + 1.2
 pil_alt = pil_z1 - PIL_T
-TUT_VIDA = [(pil_x0 - 4.5, pil_cy + 12.5), (pil_x1 + 4.5, pil_cy - 16)]  # capraz; kablo cikisini bos birakir; +12,5: yuk hucresi uc somununun -Y giris yolu acik kalsin
+TUT_VIDA = [(pil_x0 - 4.5, pil_cy - 16), (pil_x1 + 4.5, pil_cy + 16)]  # capraz; kablo cikisini bos birakir; serit tarafi asagida: yuk hucresi uc somununun -Y girisinde parmak payi
 for vx, vy in TUT_VIDA:
     govde = govde.union(cq.Workplane("XY").workplane(offset=pil_alt).center(vx, vy)
                         .circle(4.5).extrude((ANA_Z - TAVAN) - pil_alt + 0.1))  # ana tavanin altinda biter
