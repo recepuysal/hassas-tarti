@@ -38,7 +38,7 @@ CAD'de zorlanıyor → modeli biz kodla üretiyoruz, o STEP'i Shapr3D'de açıyo
   cam 0,94 mm pin tarafına kayık; 2× Ø3,5 delik → gövdede hizalama pimleri). Pencere 17,6×32,55.
 - Pleksi 24×39×**1 mm** R3, cebinde üst yüzeyle aynı hizada; altında 0,7 mm dudak.
 - 2× TTP223 (15×11) ekranın iki yanında, tavanda 0,9 mm plastik kalacak cep; üstte eğimli kavisli kare oyuk.
-- Pil PX505060, vidalı tutucu (2× M3), ana bölmede ortalı (önde). Ana PCB 80×50 R3, yük hücresinin arkasında,
+- Pil **Power-Xtra PX603450 1170 mAh** (30 Kas kararı; eski PX505060 2000 mAh bırakıldı): 6,0×34×50 mm pil kodundan, üretici belgesi YOK → kumpasla ölçülüp tarti.py PIL_T/PIL_G/PIL_U/PIL_PCM'e yazılacak. 3 kablo + T (NTC). Vidalı tutucu (2× M3), ana bölmede ortalı (önde). Ana PCB 80×50 R3, yük hücresinin arkasında,
   4× M3 tavandan sarkan bos (üst yüz tavana bakar, 8 mm bileşen payı).
 - USB-C: ayrı 12×15 mm 4P kart (robiz RBZ.100.026: V D− D+ G, **CC dirençleri yok**), raf + kelepçe 2× M3.
 - Yük hücresi gövde bağlantısı (30 Kas güçlendirildi): ALT_TAKOZ 3→2 ile hücre 1 mm alçaldı, üst takoz 3,8 mm; somun altında 1,2 mm et, vida deliği tavanı delmez (M3x16, daha uzun KULLANMA); takozun etrafında hücreye değmeyen yaka (-X 4 mm, +X 6 mm hücreden 1 mm yukarıda) + tavana pah. Somun girişleri: uçtaki somun -Y'den (+Y'de PCB bosu engel), diğeri +Y'den; -Y yolunda parmak payı için pil tutucu vidaları yer değiştirdi: şerit tarafı pil_cy−16, karşı taraf pil_cy+16 (önü ~40 mm açık). Kapak altındaki M4 vidalar 1 mm kısaldı. Önceden: takoz yalnız 2,8 mm → sıcak gömme somun YOK; yandan sürülen normal M3 somun cebi, alttan M3×16 vida; kapakta vida başı cepleri (baş kapağa değmesin). Sıcak gömme somun: https://www.robotizmo.net/insert-cakma-somun-m3-yukseklik-3mm (İzmo3872, M3, dış Ø4,5, boy 3 mm, pirinç) → delik Ø4,0 (M3_INSERT), derinlik ≥ 4 mm; PCB bosları Ø8.
@@ -55,11 +55,12 @@ CAD'de zorlanıyor → modeli biz kodla üretiyoruz, o STEP'i Shapr3D'de açıyo
   LP2985-4.5 pille çalışmadığı için kullanılmadı.
 - Güç: USBLC6 ESD → MCP73831 (HUZZAH32'den, Rprog 3,3k = 303 mA) → yük paylaşımı (SS14 + AO3401A, depodan) → AP2112K-3.3 (Iq ~55 µA; XC6220 Iq 8 µA'dan vazgeçildi, uyku ömrü kritikse geri dön).
 - **Açma/kapama anahtarı YOK**: sol TTP223 (IO17) derin uykudan uyandırır; uyku öncesi AD7193 power-down,
-  IO13 = AREG_EN ile LP2985 kapatılır. Uyku ~65 µA (AP2112K 55 + bölücü 1M/1M 2) → 2000 mAh'ta ~3,5 yıl; LiPo kendi boşalması bu mertebede.
-- Pil/şarj: IO1 = VBAT/2 (1M/1M, ~2 µA), IO14 = VBUS_DET (100k/100k), IO2 = MCP73831 STAT (10k/20k bölücü — STAT doluyken
+  IO13 = AREG_EN ile LP2985 kapatılır. Uyku ~65 µA (AP2112K 55 + bölücü 1M/1M 2) → 1170 mAh'ta ~2 yıl; LiPo kendi boşalması bu mertebede.
+- Pil/şarj: IO1 = VBAT/2 (1M/1M, ~2 µA), IO14 = VBUS_DET (100k/100k), IO40 = MCP73831 STAT (10k/20k bölücü — STAT doluyken
   5 V verir, doğrudan GPIO'ya bağlanmaz). USB yok → %, USB + STAT 0 → şarj, USB + STAT 1 → doldu.
 - **Pil ölçümü = INA219 coulomb sayacı** (MAX17048 yerine, kullanıcı kararı 30 Kas): shunt 0,1 Ω pil(+) J2 → VBAT arasında (şarj ve tüketim ikisi de geçer), U7 INA219A 0x40, I2C IO38 SDA / IO39 SCL, 4,7k pull-up +3V3. Ayar: CONFIG 0x0E67 (PGA/2 ±800 mA, 12 bit ×16), CAL 4096 (0,1 mA/LSB); uykuda 0x0E60 power-down. SOT-23-8 pedlerine PCB'de yerel 0,15 mm açıklık. Ayrıntı: yazilim/yapilacaklar.json "Pil ve şarj". IO1 1M/1M bölücü yedek.
-- Pinler: LCD SCK12 MOSI11 CS10 DC9 RST8 BL7 · AD SCK4 DIN5 DOUT6 CS15 · TOUCH 17/18 · LED16 · USB 19/20 · I2C SDA38 SCL39.
+- **Pil sıcaklığı:** MCP73831'de NTC girişi yok → J2 3 pin (+, T, −); NTC IO2'den okunur (R21 10k, IO41 = NTC_EN yalnız ölçümde 1 → uykuda 0 akım); 0–45 °C dışında IO42 = CHG_EN 0 → Q4 2N7002 PROG'u (R1) boşa alır → şarj durur. CHG_EN varsayılan 1 (R20 100k). STAT IO2'den IO40'a taşındı. NTC 10k B3435 varsayıldı (doğrula).
+- Pinler: LCD SCK12 MOSI11 CS10 DC9 RST8 BL7 · AD SCK4 DIN5 DOUT6 CS15 · TOUCH 17/18 · LED16 · USB 19/20 · I2C SDA38 SCL39 · NTC2 STAT40 NTC_EN41 CHG_EN42.
 - **Dil kararı AÇIK:** Rust (esp-idf-svc, std — no_std esp-hal değil) mi Arduino/C++ mı, kullanıcı kararsız. Karşılaştırma yazilim/yapilacaklar.json Kurulum'da.
 - OTA güç kesintisi: A/B yuva + otadata çift kopya → eski sürüm korunur; brownout açık; USB-Serial-JTAG (OTG değil) ile her zaman USB kurtarma; isteğe bağlı factory bölümü; iki test maddesi var.
 - **OTA zorunlu** (kullanıcı kararı): iki OTA yuvalı bölüm tablosu + rollback ilk günden; geliştirmede espota, kullanıcıda GitHub Releases + HTTPS; pil <%30 ve USB yoksa güncelleme yok.

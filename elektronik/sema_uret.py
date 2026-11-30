@@ -193,18 +193,19 @@ P("U1", "Power_Protection:USBLC6-2SC6", "USBLC6-2SC6", "Package_TO_SOT_SMD:SOT-2
 # STAT itme-cekme: sarjda 0, doldu = VDD (5 V!) -> 10k/20k bolucu; USB yokken Hi-Z -> R16 ile 0.
 P("U2", "Battery_Management:MCP73831-2-OT", "MCP73831 (303 mA, HUZZAH32'den)", "Package_TO_SOT_SMD:SOT-23-5",
   {"V_{DD}": "VBUS", "V_{SS}": "GND", "V_{BAT}": "VBAT", "PROG": "CHG_PROG", "STAT": "CHG_STAT_5V"}, (104.14, 45.72))
-P("J2", "Connector_Generic:Conn_01x02", "LiPo (HUZZAH32)", PH(2), {"1": "VBAT_PIL", "2": "GND"}, (139.7, 45.72))
+# Pil: Power-Xtra PX603450 1170 mAh, 3 kablo (+, T = NTC, -). NTC muhtemelen 10k B3435 (dogrula).
+P("J2", "Connector_Generic:Conn_01x03", "PX603450 (+ T -)", PH(3), {"1": "VBAT_PIL", "2": "NTC", "3": "GND"}, (139.7, 45.72))
 P("D1", "Device:D_Schottky", "SS14", "Diode_SMD:D_SMA", {"A": "VBUS", "K": "VSYS"}, (40.64, 76.2))
 P("Q1", "Transistor_FET:AO3401A", "AO3401A (yük paylaşımı)", "Package_TO_SOT_SMD:SOT-23",
   {"G": "VBUS", "S": "VSYS", "D": "VBAT"}, (71.12, 78.74))
-# DEPO ONCELIGI: XC6220 (Iq 8 uA) yerine depodaki AP2112K-3.3 (Iq ~55 uA). 2000 mAh pilde uyku yine yillar
+# DEPO ONCELIGI: XC6220 (Iq 8 uA) yerine depodaki AP2112K-3.3 (Iq ~55 uA). 1170 mAh pilde uyku yine ~2 yil
 # mertebesi; LiPo kendi kendine bosalmasi (~%2-3/ay) zaten bu mertebede. Uyku omru kritikse XC6220'ye don.
 P("U3", "Regulator_Linear:AP2112K-3.3", "AP2112K-3.3 (600 mA)", "Package_TO_SOT_SMD:SOT-23-5",
   {"VIN": "VSYS", "EN": "VSYS", "GND": "GND", "VOUT": "+3V3"}, (111.76, 78.74))
 s = sira(25.4, 106.68, 11.43)
 C("C1", "4.7u", "VBUS", "GND", s())
 C("C2", "4.7u", "VBAT", "GND", s())
-R("R1", "3.3k", "CHG_PROG", "GND", s())   # MCP73831: 1000/R = 303 mA (USB-A portu + sistem < 500 mA)
+R("R1", "3.3k", "CHG_PROG", "PROG_SW", s())   # MCP73831: 1000/R = 303 mA (0,26C @1170 mAh); Q4 kesince PROG bosta -> sarj durur
 R("R2", "10k", "CHG_STAT_5V", "CHG_STAT", s())   # STAT doluyken 5 V -> bolucu ile 3,3 V
 R("R3", "100k", "VBUS", "GND", s())
 C("C3", "1u", "VSYS", "GND", s())
@@ -235,7 +236,7 @@ P("U4", "RF_Module:ESP32-S3-WROOM-1", "ESP32-S3-WROOM-1 (N16R8)", "RF_Module:ESP
    "USB_D-": "USB_DN", "USB_D+": "USB_DP",
    "IO12": "LCD_SCK", "IO11": "LCD_MOSI", "IO10": "LCD_CS", "IO9": "LCD_DC", "IO8": "LCD_RST", "IO7": "LCD_BL",
    "IO4": "AD_SCK", "IO5": "AD_DIN", "IO6": "AD_DOUT", "IO15": "AD_CS",
-   "IO17": "TOUCH1", "IO18": "TOUCH2", "IO1": "VBAT_ADC", "IO2": "CHG_STAT", "IO16": "LED",
+   "IO17": "TOUCH1", "IO18": "TOUCH2", "IO1": "VBAT_ADC", "IO2": "NTC", "IO40": "CHG_STAT", "IO41": "NTC_EN", "IO42": "CHG_EN", "IO16": "LED",
    "IO13": "AREG_EN", "IO14": "VBUS_DET", "IO21": "BUZ", "IO38": "I2C_SDA", "IO39": "I2C_SCL"}, (213.36, 83.82))
 s = sira(180.34, 137.16, 15.24)
 R("R6", "10k", "+3V3", "EN", s())
@@ -298,14 +299,23 @@ P("J4", "Connector_Generic:Conn_01x08", "GMT147-01M ekran", PH(8),
 P("J5", "Connector_Generic:Conn_01x03", "TTP223 sol", PH(3), {"1": "+3V3", "2": "TOUCH1", "3": "GND"}, (139.7, 215.9))
 P("J6", "Connector_Generic:Conn_01x03", "TTP223 sağ", PH(3), {"1": "+3V3", "2": "TOUCH2", "3": "GND"}, (180.34, 215.9))
 
+# Pil sicakligi: MCP73831'de NTC girisi yok -> ESP okur, 0-45 C disinda Q4 ile sarji keser (PROG bosta = sarj kapali).
+# CHG_EN varsayilan 1 (R20): ESP uyurken/acilista sarj serbest. NTC bolucusu yalniz olcumde beslenir (IO41) -> uykuda 0 akim.
+P("Q4", "Transistor_FET:2N7002", "2N7002 (şarj izni)", "Package_TO_SOT_SMD:SOT-23",
+  {"G": "CHG_EN", "S": "GND", "D": "PROG_SW"}, (139.7, 86.36))
+s = sira(127.0, 66.04, 10.16)
+R("R20", "100k", "+3V3", "CHG_EN", s())
+R("R21", "10k", "NTC_EN", "NTC", s())        # NTC 10k ile yarim bolucu: 25 C -> 1/2
+C("C20", "100n", "NTC", "GND", s())
+
 # guc bayraklari (ERC: bu netleri pasif parcalar suruyor)
 for i, net in enumerate(["VBUS", "VSYS", "GND", "GNDA", "+3V3D"]):
     P(f"#FLG0{i + 1}", "power:PWR_FLAG", "PWR_FLAG", "", {"1": net}, (215.9 + i * 11.43, 220.98))
 yazilar.append(("Tüm bağlantılar net etiketleriyle yapılmıştır; aynı adı taşıyan etiketler birbirine bağlıdır.", 20, 280, 1.5))
 yazilar.append(("Güç yönetimi (anahtarsız): Açma = TTP223 sol (IO17, ext1 uyandırma). Kapama = uzun basma / zaman aşımı -> derin uyku.", 20, 259, 1.5))
 yazilar.append(("Uykuda: AREG_EN (IO13) = 0 -> LP2985 kapalı (AD7193 + köprü susar; önce AD7193 power-down komutu). AP2112K Iq ~55 uA, bölücü 1M/1M ~2 uA.", 20, 264, 1.5))
-yazilar.append(("Şarj durumu: IO14 (VBUS_DET) USB var mı; IO2 (MCP73831 STAT, 10k/20k bölücü) 0 = şarj oluyor, 1 = doldu. Pil: INA219 (I2C IO38/IO39) akım + gerilim -> coulomb sayacı; IO1 = VBAT/2 yedek.", 20, 274, 1.5))
-yazilar.append(("Uyku tüketimi ~65 uA (ESP32-S3 ~8 + 2x TTP223 + AP2112K ~55 + bölücü ~2) -> 2000 mAh pilde ~3,5 yıl. Parçalar depo önceliğiyle seçildi.", 20, 269, 1.5))
+yazilar.append(("Şarj durumu: IO14 (VBUS_DET) USB var mı; IO40 (MCP73831 STAT, 10k/20k bölücü) 0 = şarj oluyor, 1 = doldu. Pil NTC: IO41 besler, IO2 okur; 0-45 C dışında IO42 = 0 şarjı keser. Pil: INA219 (I2C IO38/IO39) akım + gerilim -> coulomb sayacı; IO1 = VBAT/2 yedek.", 20, 274, 1.5))
+yazilar.append(("Uyku tüketimi ~65 uA (ESP32-S3 ~8 + 2x TTP223 + AP2112K ~55 + bölücü ~2) -> 1170 mAh pilde ~2 yıl. Parçalar depo önceliğiyle seçildi.", 20, 269, 1.5))
 
 
 # ---------------- yazdir ----------------

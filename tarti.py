@@ -212,10 +212,11 @@ for _txt, _boy, _x in [(YAZI, 9.0, 50.0), (YAZI_ALT, 5.0, 62.0)]:
     _p = cq.Plane(origin=(_x, W / 2, 0), xDir=(0, -1, 0), normal=(0, 0, -1))
     kapak = kapak.cut(cq.Workplane(_p).text(_txt, _boy, -0.6, combine=False, halign="center", valign="center"))
 
-# ================= PIL YUVASI (PX505060: 5 x 50 x 60 mm + koruma devresi) =================
+# ================= PIL YUVASI (Power-Xtra PX603450 1170 mAh: 6,0 x 34 x 50 mm, 3 kablo + - T) =================
+# Olculer pil kodundan (603450 = kalinlik 6,0 / en 34 / boy 50); uretici belgesi bulunamadi -> KUMPASLA OLC, buraya yaz.
 # Pil govdeye (tartilan tarafa) baglanir; boylece kapak ile govde arasinda kablo gecmez.
-PIL_T, PIL_G, PIL_U = 5.0, 50.0, 60.0
-PIL_PCM = 6.0                   # koruma kartinin ekledigi boy (olc)
+PIL_T, PIL_G, PIL_U = 6.0, 34.0, 50.0
+PIL_PCM = 3.0                   # koruma karti / kablo cikisi payi: 50 mm PCM'yi icermiyorsa (olc)
 PIL_TOL = 0.8
 pil_x, pil_y = PIL_U + PIL_PCM + PIL_TOL, PIL_G + PIL_TOL
 pil_cx = (SERIT + L - DUVAR) / 2  # ana bolmede ortali
