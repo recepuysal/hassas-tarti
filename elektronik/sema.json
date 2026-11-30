@@ -14,9 +14,9 @@
   },
   {
    "ref": "U2",
-   "deger": "MCP73831 (303 mA, HUZZAH32'den)",
-   "kilif": "SOT-23-5",
-   "lib": "Battery_Management:MCP73831-2-OT"
+   "deger": "TP4056 (333 mA, NTC)",
+   "kilif": "SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm_ThermalVias",
+   "lib": "Battery_Management:TP4056-42-ESOP8"
   },
   {
    "ref": "J2",
@@ -56,13 +56,13 @@
   },
   {
    "ref": "R1",
-   "deger": "3.3k",
+   "deger": "3.6k",
    "kilif": "R_0603_1608Metric",
    "lib": "Device:R_Small"
   },
   {
-   "ref": "R2",
-   "deger": "10k",
+   "ref": "R22",
+   "deger": "6.2k",
    "kilif": "R_0603_1608Metric",
    "lib": "Device:R_Small"
   },
@@ -107,12 +107,6 @@
    "deger": "100n",
    "kilif": "C_0603_1608Metric",
    "lib": "Device:C_Small"
-  },
-  {
-   "ref": "R16",
-   "deger": "20k",
-   "kilif": "R_0603_1608Metric",
-   "lib": "Device:R_Small"
   },
   {
    "ref": "R14",
@@ -389,40 +383,18 @@
    "deger": "TTP223 sağ",
    "kilif": "JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical",
    "lib": "Connector_Generic:Conn_01x03"
-  },
-  {
-   "ref": "Q4",
-   "deger": "2N7002 (şarj izni)",
-   "kilif": "SOT-23",
-   "lib": "Transistor_FET:2N7002"
-  },
-  {
-   "ref": "R20",
-   "deger": "100k",
-   "kilif": "R_0603_1608Metric",
-   "lib": "Device:R_Small"
-  },
-  {
-   "ref": "R21",
-   "deger": "10k",
-   "kilif": "R_0603_1608Metric",
-   "lib": "Device:R_Small"
-  },
-  {
-   "ref": "C20",
-   "deger": "100n",
-   "kilif": "C_0603_1608Metric",
-   "lib": "Device:C_Small"
   }
  ],
  "netler": {
   "VBUS": [
    "J1.1",
    "U1.5",
-   "U2.V_{DD}",
+   "U2.V_{CC}",
+   "U2.CE",
    "D1.A",
    "Q1.G",
    "C1.1",
+   "R22.1",
    "R3.1",
    "R14.1"
   ],
@@ -441,18 +413,19 @@
   "GND": [
    "J1.4",
    "U1.2",
-   "U2.V_{SS}",
+   "U2.GND",
+   "U2.EPAD",
    "J2.3",
    "U3.GND",
    "C1.2",
    "C2.2",
+   "R1.2",
    "R3.2",
    "C3.2",
    "C4.2",
    "C5.2",
    "R5.2",
    "C6.2",
-   "R16.2",
    "R15.2",
    "C19.2",
    "U7.GND",
@@ -474,12 +447,15 @@
    "R13.2",
    "J4.1",
    "J5.3",
-   "J6.3",
-   "Q4.S",
-   "C20.2"
+   "J6.3"
+  ],
+  "NTC": [
+   "U2.TEMP",
+   "J2.2",
+   "R22.2"
   ],
   "VBAT": [
-   "U2.V_{BAT}",
+   "U2.BAT",
    "Q1.D",
    "C2.1",
    "R4.1",
@@ -490,20 +466,18 @@
    "U2.PROG",
    "R1.1"
   ],
-  "CHG_STAT_5V": [
-   "U2.STAT",
-   "R2.1"
+  "CHG_STAT": [
+   "U2.~{CHRG}",
+   "U4.IO40"
+  ],
+  "CHG_STDBY": [
+   "U2.~{STDBY}",
+   "U4.IO41"
   ],
   "VBAT_PIL": [
    "J2.1",
    "RS1.1",
    "U7.IN+"
-  ],
-  "NTC": [
-   "J2.2",
-   "U4.IO2",
-   "R21.2",
-   "C20.1"
   ],
   "VSYS": [
    "D1.K",
@@ -532,17 +506,7 @@
    "R10.1",
    "J4.2",
    "J5.1",
-   "J6.1",
-   "R20.1"
-  ],
-  "PROG_SW": [
-   "R1.2",
-   "Q4.D"
-  ],
-  "CHG_STAT": [
-   "R2.2",
-   "R16.1",
-   "U4.IO40"
+   "J6.1"
   ],
   "VBAT_ADC": [
    "R4.2",
@@ -623,15 +587,6 @@
   "TOUCH2": [
    "U4.IO18",
    "J6.2"
-  ],
-  "NTC_EN": [
-   "U4.IO41",
-   "R21.1"
-  ],
-  "CHG_EN": [
-   "U4.IO42",
-   "Q4.G",
-   "R20.2"
   ],
   "LED": [
    "U4.IO16",

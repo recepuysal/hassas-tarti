@@ -16,7 +16,7 @@
         },
         {
           "metin": "Pin tanımlarını tek dosyada topla (pins.h)",
-          "detay": "LCD SCK12 MOSI11 CS10 DC9 RST8 BL7 · AD SCK4 DIN5 DOUT6 CS15 · TOUCH 17/18 · VBAT_ADC 1 · NTC 2 · CHG_STAT 40 · NTC_EN 41 · CHG_EN 42 · I2C SDA 38 SCL 39 · AREG_EN 13 · VBUS_DET 14 · LED 16",
+          "detay": "LCD SCK12 MOSI11 CS10 DC9 RST8 BL7 · AD SCK4 DIN5 DOUT6 CS15 · TOUCH 17/18 · VBAT_ADC 1 · CHRG 40 · STDBY 41 · I2C SDA 38 SCL 39 · AREG_EN 13 · VBUS_DET 14 · LED 16",
           "bitti": false
         },
         {
@@ -170,23 +170,13 @@
           "bitti": false
         },
         {
-          "metin": "Pil sıcaklığı (NTC): ölçümde IO41 = 1, 1 ms bekle, IO2 ADC oku, IO41 = 0",
-          "detay": "Bölücü: 3,3 V – R21 10k – IO2 – NTC – GND. R_ntc = 10k × V/(3,3 − V); T = 1/(1/298,15 + ln(R/10k)/B) − 273,15, B = 3435 (pil belgesiyle doğrula). 10 sn'de bir; T kablosu kopuksa (V ≈ 3,3) → şarjı kapat, uyarı ver.",
-          "bitti": false
-        },
-        {
-          "metin": "Şarj izni: 0–45 °C dışında IO42 (CHG_EN) = 0 → şarj durur; 3 °C histerezisle geri aç",
-          "detay": "IO42 = 0 → Q4 kapanır, MCP73831 PROG boşta kalır = şarj kapalı. Varsayılan R20 ile 1 (ESP uyurken şarj serbest). Pilden çalışırken 60 °C üstü → uyarı + uyku.",
-          "bitti": false
-        },
-        {
           "metin": "Coulomb sayacı: her 250 ms akım oku, mAh += I × Δt; NVS'e dakikada bir / uyku öncesi yaz",
           "detay": "Kalan mAh ve öğrenilen kapasite NVS'te. Uykuda INA219 power-down (CONFIG = 0x0E60, ~6 µA); uyku süresi × ~65 µA yazılımla eklenir (RTC zamanından).",
           "bitti": false
         },
         {
           "metin": "Yüzde = kalan mAh / öğrenilen kapasite; gerilim tablosu ile düzeltme",
-          "detay": "Uzun uykudan uyanınca (pil dinlenmiş) VBAT → LiPo OCV tablosu ile yüzdeyi yumuşakça düzelt. STAT = doldu → %100 ve sayaç sıfır noktası. 3,30 V altı → %0, tam dolu→boş arası harcanan mAh = yeni kapasite (öğrenme). İlk değer 1170 mAh (PX603450 etiketi).",
+          "detay": "Uzun uykudan uyanınca (pil dinlenmiş) VBAT → LiPo OCV tablosu ile yüzdeyi yumuşakça düzelt. STDBY = doldu → %100 ve sayaç sıfır noktası. 3,30 V altı → %0, tam dolu→boş arası harcanan mAh = yeni kapasite (öğrenme). İlk değer 1170 mAh (PX603450 etiketi).",
           "bitti": false
         },
         {
@@ -210,8 +200,8 @@
           "bitti": false
         },
         {
-          "metin": "Şarj durumu: IO14 = 0 → %; IO14 = 1 & IO40 = 0 → şarj; IO14 = 1 & IO40 = 1 → doldu",
-          "detay": "IO40, MCP73831 STAT'tan 10k/20k bölücüyle geliyor (dahili pull/down kapalı)",
+          "metin": "Şarj durumu: IO14 = 0 → %; USB varken IO40 CHRG = 0 → şarj; IO41 STDBY = 0 → doldu; ikisi 1 → \"pil sıcak/soğuk, şarj durdu\"",
+          "detay": "TP4056 açık drenaj: ESP dahili pull-up YALNIZ IO14 = 1 iken aç (USB yokken kapat — pull-up TP4056'yı besler). Sıcaklık koruması donanımda (TEMP + pil NTC, ~1–44 °C).",
           "bitti": false
         },
         {

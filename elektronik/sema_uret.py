@@ -189,10 +189,13 @@ P("J1", "Connector_Generic:Conn_01x04", "USB-C kart (V D- D+ G)", PH(4),
   {"1": "VBUS", "2": "USB_DN", "3": "USB_DP", "4": "GND"}, (27.94, 45.72))
 P("U1", "Power_Protection:USBLC6-2SC6", "USBLC6-2SC6", "Package_TO_SOT_SMD:SOT-23-6",
   {"1": "USB_DN", "6": "USB_DN", "3": "USB_DP", "4": "USB_DP", "2": "GND", "5": "VBUS"}, (60.96, 45.72))
-# Sarj: MCP73831, kullanicinin HUZZAH32 Feather'indan sokulecek (U3 MCP73831T-2ACI/OT). Depoda yok; TP4056 yalniz 1 adet.
-# STAT itme-cekme: sarjda 0, doldu = VDD (5 V!) -> 10k/20k bolucu; USB yokken Hi-Z -> R16 ile 0.
-P("U2", "Battery_Management:MCP73831-2-OT", "MCP73831 (303 mA, HUZZAH32'den)", "Package_TO_SOT_SMD:SOT-23-5",
-  {"V_{DD}": "VBUS", "V_{SS}": "GND", "V_{BAT}": "VBAT", "PROG": "CHG_PROG", "STAT": "CHG_STAT_5V"}, (104.14, 45.72))
+# Sarj: TP4056 (kullanicida modul olarak cok var, sokulecek). Pilin T (NTC) ucu dogrudan TEMP'e:
+# R22 (VBUS->TEMP) + NTC (TEMP->GND) bolucu; TEMP < %45 VCC (sicak) ya da > %80 VCC (soguk) -> sarj donanimca durur.
+# 10k B3435 NTC + 6,2k ile ~1..44 C arasi sarj. CHRG/STDBY acik drenaj -> dogrudan GPIO, pull-up ESP dahili ve
+# YALNIZ USB varken (harici pull-up USB yokken TP4056'yi besler). CHRG=0 sarj, STDBY=0 doldu, ikisi 1 = sicaklik/pil hatasi.
+P("U2", "Battery_Management:TP4056-42-ESOP8", "TP4056 (333 mA, NTC)", "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm_ThermalVias",
+  {"V_{CC}": "VBUS", "CE": "VBUS", "GND": "GND", "EPAD": "GND", "TEMP": "NTC", "BAT": "VBAT", "PROG": "CHG_PROG",
+   "~{CHRG}": "CHG_STAT", "~{STDBY}": "CHG_STDBY"}, (104.14, 45.72))
 # Pil: Power-Xtra PX603450 1170 mAh, 3 kablo (+, T = NTC, -). NTC muhtemelen 10k B3435 (dogrula).
 P("J2", "Connector_Generic:Conn_01x03", "PX603450 (+ T -)", PH(3), {"1": "VBAT_PIL", "2": "NTC", "3": "GND"}, (139.7, 45.72))
 P("D1", "Device:D_Schottky", "SS14", "Diode_SMD:D_SMA", {"A": "VBUS", "K": "VSYS"}, (40.64, 76.2))
@@ -205,8 +208,8 @@ P("U3", "Regulator_Linear:AP2112K-3.3", "AP2112K-3.3 (600 mA)", "Package_TO_SOT_
 s = sira(25.4, 106.68, 11.43)
 C("C1", "4.7u", "VBUS", "GND", s())
 C("C2", "4.7u", "VBAT", "GND", s())
-R("R1", "3.3k", "CHG_PROG", "PROG_SW", s())   # MCP73831: 1000/R = 303 mA (0,26C @1170 mAh); Q4 kesince PROG bosta -> sarj durur
-R("R2", "10k", "CHG_STAT_5V", "CHG_STAT", s())   # STAT doluyken 5 V -> bolucu ile 3,3 V
+R("R1", "3.6k", "CHG_PROG", "GND", s())   # TP4056: 1200/R = 333 mA (0,28C @1170 mAh)
+R("R22", "6.2k", "VBUS", "NTC", s())   # TEMP bolucusu ust direnci (yalniz USB varken akim ceker)
 R("R3", "100k", "VBUS", "GND", s())
 C("C3", "1u", "VSYS", "GND", s())
 C("C4", "1u", "+3V3", "GND", s())
@@ -215,7 +218,6 @@ R("R4", "1M", "VBAT", "VBAT_ADC", s())    # 1M/1M: bolucu surekli ~2 uA ceker
 R("R5", "1M", "VBAT_ADC", "GND", s())
 C("C6", "100n", "VBAT_ADC", "GND", s())
 s = sira(25.4, 140.97, 11.43)
-R("R16", "20k", "CHG_STAT", "GND", s())       # STAT bolucu alt direnci (Hi-Z -> 0)
 R("R14", "100k", "VBUS", "VBUS_DET", s())     # USB algilama: 5 V -> 2,5 V
 R("R15", "100k", "VBUS_DET", "GND", s())
 # Pil akim/gerilim olcer (gercek coulomb sayaci): INA219, kullanicinin modulunden sokulecek (cip + R100 shunt).
@@ -236,7 +238,7 @@ P("U4", "RF_Module:ESP32-S3-WROOM-1", "ESP32-S3-WROOM-1 (N16R8)", "RF_Module:ESP
    "USB_D-": "USB_DN", "USB_D+": "USB_DP",
    "IO12": "LCD_SCK", "IO11": "LCD_MOSI", "IO10": "LCD_CS", "IO9": "LCD_DC", "IO8": "LCD_RST", "IO7": "LCD_BL",
    "IO4": "AD_SCK", "IO5": "AD_DIN", "IO6": "AD_DOUT", "IO15": "AD_CS",
-   "IO17": "TOUCH1", "IO18": "TOUCH2", "IO1": "VBAT_ADC", "IO2": "NTC", "IO40": "CHG_STAT", "IO41": "NTC_EN", "IO42": "CHG_EN", "IO16": "LED",
+   "IO17": "TOUCH1", "IO18": "TOUCH2", "IO1": "VBAT_ADC", "IO40": "CHG_STAT", "IO41": "CHG_STDBY", "IO16": "LED",
    "IO13": "AREG_EN", "IO14": "VBUS_DET", "IO21": "BUZ", "IO38": "I2C_SDA", "IO39": "I2C_SCL"}, (213.36, 83.82))
 s = sira(180.34, 137.16, 15.24)
 R("R6", "10k", "+3V3", "EN", s())
@@ -299,22 +301,13 @@ P("J4", "Connector_Generic:Conn_01x08", "GMT147-01M ekran", PH(8),
 P("J5", "Connector_Generic:Conn_01x03", "TTP223 sol", PH(3), {"1": "+3V3", "2": "TOUCH1", "3": "GND"}, (139.7, 215.9))
 P("J6", "Connector_Generic:Conn_01x03", "TTP223 sağ", PH(3), {"1": "+3V3", "2": "TOUCH2", "3": "GND"}, (180.34, 215.9))
 
-# Pil sicakligi: MCP73831'de NTC girisi yok -> ESP okur, 0-45 C disinda Q4 ile sarji keser (PROG bosta = sarj kapali).
-# CHG_EN varsayilan 1 (R20): ESP uyurken/acilista sarj serbest. NTC bolucusu yalniz olcumde beslenir (IO41) -> uykuda 0 akim.
-P("Q4", "Transistor_FET:2N7002", "2N7002 (şarj izni)", "Package_TO_SOT_SMD:SOT-23",
-  {"G": "CHG_EN", "S": "GND", "D": "PROG_SW"}, (139.7, 86.36))
-s = sira(127.0, 66.04, 10.16)
-R("R20", "100k", "+3V3", "CHG_EN", s())
-R("R21", "10k", "NTC_EN", "NTC", s())        # NTC 10k ile yarim bolucu: 25 C -> 1/2
-C("C20", "100n", "NTC", "GND", s())
-
 # guc bayraklari (ERC: bu netleri pasif parcalar suruyor)
 for i, net in enumerate(["VBUS", "VSYS", "GND", "GNDA", "+3V3D"]):
     P(f"#FLG0{i + 1}", "power:PWR_FLAG", "PWR_FLAG", "", {"1": net}, (215.9 + i * 11.43, 220.98))
 yazilar.append(("Tüm bağlantılar net etiketleriyle yapılmıştır; aynı adı taşıyan etiketler birbirine bağlıdır.", 20, 280, 1.5))
 yazilar.append(("Güç yönetimi (anahtarsız): Açma = TTP223 sol (IO17, ext1 uyandırma). Kapama = uzun basma / zaman aşımı -> derin uyku.", 20, 259, 1.5))
 yazilar.append(("Uykuda: AREG_EN (IO13) = 0 -> LP2985 kapalı (AD7193 + köprü susar; önce AD7193 power-down komutu). AP2112K Iq ~55 uA, bölücü 1M/1M ~2 uA.", 20, 264, 1.5))
-yazilar.append(("Şarj durumu: IO14 (VBUS_DET) USB var mı; IO40 (MCP73831 STAT, 10k/20k bölücü) 0 = şarj oluyor, 1 = doldu. Pil NTC: IO41 besler, IO2 okur; 0-45 C dışında IO42 = 0 şarjı keser. Pil: INA219 (I2C IO38/IO39) akım + gerilim -> coulomb sayacı; IO1 = VBAT/2 yedek.", 20, 274, 1.5))
+yazilar.append(("Şarj durumu: IO14 (VBUS_DET) USB var mı; TP4056: IO40 CHRG = 0 şarj, IO41 STDBY = 0 doldu, ikisi 1 = sıcaklık/pil hatası (pull-up yalnız USB varken). Pil NTC (T) TP4056 TEMP: ~1-44 C dışında şarj durur. Pil: INA219 (I2C IO38/IO39) akım + gerilim -> coulomb sayacı; IO1 = VBAT/2 yedek.", 20, 274, 1.5))
 yazilar.append(("Uyku tüketimi ~65 uA (ESP32-S3 ~8 + 2x TTP223 + AP2112K ~55 + bölücü ~2) -> 1170 mAh pilde ~2 yıl. Parçalar depo önceliğiyle seçildi.", 20, 269, 1.5))
 
 
