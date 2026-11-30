@@ -127,7 +127,7 @@ def sym(lib_id):
         s[1] = Q(lib_id)
         if lib_id == "Tarti:AD7193":   # is yeri sembolunde pin tipleri bidirectional; ERC icin duzelt
             tip = {"AVDD": "power_in", "DVDD": "power_in", "AGND": "power_in", "DGND": "power_in",
-                   "REFIN1+": "input", "REFIN1-": "input", "BPDSW": "passive"}
+                   "REFIN1+": "input", "REFIN1-": "input", "BPDSW": "passive", "SYNC": "input"}
             for sub in find(s, "symbol"):
                 for p in find(sub, "pin"):
                     n = str(find(p, "name")[0][1])
@@ -246,7 +246,7 @@ kutular.append(("ÖLÇÜM KATI  ·  AD7193, kristal, analog 3,3 V", 278, 16, 408
 P("U5", "Tarti:AD7193", "AD7193", "Package_SO:TSSOP-28_4.4x9.7mm_P0.65mm",
   {"MCLK1": "XTAL1", "MCLK2": "XTAL2", "SCLK": "AD_SCK", "CS": "AD_CS", "DIN": "AD_DIN", "DOUT/RDY": "AD_DOUT",
    "DVDD": "+3V3D", "DGND": "GND", "AVDD": "+3V3A", "AGND": "GNDA",
-   "REFIN1+": "+3V3A", "REFIN1-": "GNDA", "BPDSW": "GNDA",
+   "REFIN1+": "EXC_P", "REFIN1-": "GNDA", "BPDSW": "GNDA", "SYNC": "+3V3D",
    "AIN1": "AIN_P", "AIN2": "AIN_N", "P0/REFIN2-": "EXC_EN"}, (337.82, 76.2))
 P("Y1", "Device:Crystal", "4.9152MHz", "Crystal:Crystal_SMD_HC49-SD", {"1": "XTAL1", "2": "XTAL2"}, (297.18, 121.92))
 P("U6", "Regulator_Linear:LP2985-3.3", "LP2985-3.3 (analog)", "Package_TO_SOT_SMD:SOT-23-5",
@@ -268,7 +268,7 @@ s = sira(292.1, 190.5, 15.24)
 C("C13", "100n", "+3V3D", "GND", s())
 C("C14", "1u", "+3V3D", "GND", s())
 C("C15", "100n", "+3V3A", "GNDA", s())
-C("C16", "1u", "+3V3A", "GNDA", s())
+C("C16", "4.7u", "+3V3A", "GNDA", s())   # LP2985 kararlilik: Cout >= 2,2 uF
 C("C17", "10n", "AREG_BP", "GNDA", s())
 C("C18", "1u", "VSYS", "GNDA", s())
 R("R12", "0R", "GND", "GNDA", s())

@@ -48,7 +48,7 @@ CAD'de zorlanıyor → modeli biz kodla üretiyoruz, o STEP'i Shapr3D'de açıyo
 
 ## Elektronik kararlar
 - ESP32-S3-WROOM-1; AD7193 + 4,9152 MHz kristal (2×22 pF) — parçaların çoğu iş yerindeki AmplifierBoard'dan elde.
-- Ayrı analog LDO LP2985-3.3 (+3V3A); oransal referans REFIN1± = köprü beslemesi; köprü CJ2301 ile P0'dan anahtarlı.
+- Ayrı analog LDO LP2985-3.3 (+3V3A, Cout 4,7 µF — LP2985 ≥2,2 µF ister); oransal referans REFIN1+ = EXC_P (CJ2301 sonrası, gerçek köprü beslemesi; 30 Kas düzeltildi); AD7193 SYNC → +3V3D (boşta kalırsa filtre resetlenir); köprü CJ2301 ile P0'dan anahtarlı.
   LP2985-4.5 pille çalışmadığı için kullanılmadı.
 - Güç: USBLC6 ESD → MCP73831 (455 mA) → yük paylaşımı (B5819W + CJ2301) → XC6220B331 (Iq 8 µA).
 - **Açma/kapama anahtarı YOK**: sol TTP223 (IO17) derin uykudan uyandırır; uyku öncesi AD7193 power-down,
