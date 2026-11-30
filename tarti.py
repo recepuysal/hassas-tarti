@@ -24,7 +24,7 @@ BOSLUK = 1.0                   # alt kapak <-> govde yan boslugu
 # ---- Yuk hucresi (2 kg tek nokta, 80x12.7x12.7) - KENDI HUCRENI OLC ----
 LC_L, LC_W, LC_H = 80.0, 12.7, 12.7
 LC_DELIK_UC = (5.0, 20.0)      # delik merkezlerinin uca uzakligi
-ALT_TAKOZ = 3.0
+ALT_TAKOZ = 2.0               # 3 -> 2: hucre 1 mm alcaldi, ust takoz 2,8 -> 3,8 mm (somun altinda 1,2 mm et)
 M4 = 4.5                       # kapak -> hucre (alttan M4 havsa)
 M3_INSERT = 4.0                # M3 sicak gomme somun: robotizmo Izmo3872, dis cap 4,5 mm, boy 3 mm -> delik O4,0 (derinlik >= 4)
 
@@ -131,17 +131,29 @@ for ty in TUS_Y:
     govde = govde.union(cer)
     govde = govde.cut(rrect(TTP_X, TTP_Y, TTP_CEP + 0.01, 0.5, SERIT / 2, ty, tavan_alt - 0.01))
 # yuk hucresi hareketli uc takozu (tavandan sarkar) + GOMULU M3 SOMUN (yandan surulur)
-# Takoz sadece ~2,8 mm: sicak gomme somuna yetmez. Normal M3 somun (2,4 mm) +Y yonunden kanala surulur,
-# vida alttan (M3x16) yuk hucresinin deliginden gecip somuna girer.
+# Normal M3 somun (2,4 mm) +Y yonunden kanala surulur, vida alttan (M3x16) hucrenin deliginden gecip somuna girer.
+# Guclendirme (30 Kas): takoz 3,8 mm (somun tamamen takozda, altinda 1,2 mm et, tavan saglam);
+# hucreye degen yuz ayni (25 mm), etrafinda hucreye DEGMEYEN yaka: -X ucunda tam boy, +X'te hucreden 1 mm yukarida
+# -> somun kanallarinin uclarinda 1,1 / 2,1 mm olan duvarlar 5+ mm oldu; kenarlar tavana pahli.
 SOMUN_AA, SOMUN_T = 5.5 + 0.25, 2.4 + 0.2
-_tk_y1 = lc_cy + LC_W / 2 + 2
-govde = govde.union(kutu(lc_x0, lc_x0 + 25, lc_cy - LC_W / 2 - 2, _tk_y1,
-                         ust_takoz_z0, ANA_Z - TAVAN + 0.1))
+SOMUN_TABAN = 1.2
+TK_YAKA_X0, TK_YAKA_X1 = 4.0, 6.0          # yakanin hucre ucunun disina / temas yuzunun otesine tasmasi
+_tk_y0, _tk_y1 = lc_cy - LC_W / 2 - 2, lc_cy + LC_W / 2 + 2
+_tav = ANA_Z - TAVAN
+govde = govde.union(kutu(lc_x0, lc_x0 + 25, _tk_y0, _tk_y1, ust_takoz_z0, _tav + 0.1))            # temas yuzu
+govde = govde.union(kutu(lc_x0 - TK_YAKA_X0, lc_x0, _tk_y0, _tk_y1, ust_takoz_z0, _tav + 0.1))     # -X yaka (hucre disi)
+govde = govde.union(kutu(lc_x0 + 25, lc_x0 + 25 + TK_YAKA_X1, _tk_y0, _tk_y1, ust_takoz_z0 + 1.0, _tav + 0.1))  # +X yaka, hucreye degmez
+for _x0, _x1, _z0 in [(lc_x0 - TK_YAKA_X0, lc_x0 + 25 + TK_YAKA_X1, ust_takoz_z0 + 1.0)]:
+    for _yy, _sg in ((_tk_y0, -1), (_tk_y1, 1)):   # 45 derece pah (dikme ucu kok guclendirme), -Y'de pil, +Y'de PCB payi icinde
+        _pah = min(1.2, _tav - _z0)
+        govde = govde.union(cq.Workplane("YZ").workplane(offset=_x0)
+                            .polyline([(_yy, _tav + 0.1), (_yy + _sg * _pah, _tav + 0.1), (_yy, _tav - _pah)]).close()
+                            .extrude(_x1 - _x0))
 for d in LC_DELIK_UC:
     hx = lc_x0 + d
+    _sz0 = ust_takoz_z0 + SOMUN_TABAN
     govde = govde.cut(cq.Workplane("XY").workplane(offset=ust_takoz_z0 - 0.1).center(hx, lc_cy)
-                      .circle(3.4 / 2).extrude((ANA_Z - TAVAN) + 0.6 - ust_takoz_z0 + 0.1))   # vida ucu payi
-    _sz0 = ust_takoz_z0 + 0.4
+                      .circle(3.4 / 2).extrude(_sz0 + SOMUN_T + 0.2 - ust_takoz_z0))   # vida ucu somun ustunde biter, tavan delinmez
     govde = govde.cut(cq.Workplane("XY").workplane(offset=_sz0).center(hx, lc_cy)
                       .transformed(rotate=(0, 0, 90)).polygon(6, SOMUN_AA / 0.8660254).extrude(SOMUN_T))
     govde = govde.cut(kutu(hx - SOMUN_AA / 2, hx + SOMUN_AA / 2, lc_cy, _tk_y1 + 1, _sz0, _sz0 + SOMUN_T))  # surme kanali
