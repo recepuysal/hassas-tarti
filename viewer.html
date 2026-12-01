@@ -22,10 +22,12 @@
        background:#ffffffeb;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:20}
   #marka{display:flex;align-items:center;gap:10px;text-decoration:none}
   #logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,#3c3d42,#141518);display:grid;place-items:center;color:var(--acc2);font-weight:800;font-size:15px}
-  #marka b{font-size:15.5px}
+  #marka b{font-size:15.5px;white-space:nowrap}
+  #marka small{white-space:nowrap}
   #marka small{display:block;color:var(--mut);font-size:11.5px;margin-top:-2px}
-  #sekmeler{display:flex;gap:2px;margin-left:8px}
-  #sekmeler a{text-decoration:none;font-weight:600;color:var(--mut);padding:7px 12px;border-radius:9px;font-size:13.5px}
+  #sekmeler{display:flex;gap:2px;margin-left:8px;min-width:0;overflow-x:auto;scrollbar-width:none}
+  #sekmeler::-webkit-scrollbar{display:none}
+  #sekmeler a{white-space:nowrap;flex:none;text-decoration:none;font-weight:600;color:var(--mut);padding:7px 12px;border-radius:9px;font-size:13.5px}
   #sekmeler a:hover{background:var(--soft);color:var(--ink)}
   #sekmeler a.on{background:var(--ink);color:#fff}
   .bosluk{flex:1}
@@ -220,13 +222,17 @@
   .madde.bitti b,.madde.bitti span{color:#a4a19a;text-decoration:line-through}
   .madde .sil{margin-left:auto;border:0;background:none;color:#bbb;cursor:pointer;font-size:16px;line-height:1;padding:0 4px}
   .madde .sil:hover{color:#d33}
+  .yzSag{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 84px);overflow:auto;border-radius:var(--r);scrollbar-width:thin}
+  .yzSag #ekranOnizleme{max-width:560px;margin-left:auto!important;margin-right:auto!important}
   .ekle{display:flex;gap:6px;margin-top:10px}
   .ekle input{flex:1;font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:#fff}
   .ekle button{font:inherit;font-weight:600;padding:7px 12px;border:1px solid #d6d2c9;background:#fff;border-radius:9px;cursor:pointer}
   .ekle button:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+  @media (max-width:1180px){ #marka small{display:none} #sekmeler a{padding:7px 9px} #durumChip{display:none} }
+  @media (max-width:1000px){ #bar .btn.ana span{display:none} #bar .btn.ana{padding:8px 10px} }
   @media (max-width:980px){
-    #hero,.iki{grid-template-columns:1fr} .izgara{grid-template-columns:1fr 1fr} .katlar{grid-template-columns:1fr 1fr}
-    #sekmeler a{padding:7px 8px} #marka small,#durumChip{display:none}
+    #hero,.iki{grid-template-columns:1fr} .yzSag{display:contents} .yzSag > .kart:first-child{order:-1;margin-bottom:2px} .izgara{grid-template-columns:1fr 1fr} .katlar{grid-template-columns:1fr 1fr}
+    #sekmeler a{padding:7px 8px} #marka small,#durumChip{display:none} #bar{gap:10px;padding:0 12px}
     #araclar{display:none} #parcaPanel{width:calc(100% - 28px);top:auto;bottom:14px;max-height:45%} #elkPanel{display:none}
   }
   @media (max-width:640px){ .izgara,.katlar{grid-template-columns:1fr} #sekmeler{overflow:auto} .btn.ana span{display:none} }
@@ -269,7 +275,7 @@
         <div class="olcular">
           <div class="olcu"><b>152 × 130 × 26</b><span>mm · dış ölçü</span></div>
           <div class="olcu"><b>2 kg / 0,1 g</b><span>kapasite / çözünürlük</span></div>
-          <div class="olcu"><b>2000 mAh</b><span>LiPo · USB-C şarj</span></div>
+          <div class="olcu"><b>1170 mAh</b><span>LiPo · USB-C şarj</span></div>
           <div class="olcu"><b>~15–20 µA</b><span>uyku tüketimi (hedef)</span></div>
         </div>
         <div class="eylem">
@@ -287,7 +293,7 @@
         <div class="kart ozellik"><div class="ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="5" width="16" height="12" rx="2"/><path d="M8 21h8"/></svg></div><b>1,47" IPS ekran</b><p>172×320 ST7789, pleksi altında yüzeyle aynı hizada; gramaj, süre ve akış hızı.</p></div>
         <div class="kart ozellik"><div class="ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 11V6a3 3 0 016 0v5M6 11h12l-1 9H7z"/></svg></div><b>Dokunmatik tuşlar</b><p>2× TTP223 plastiğin arkasında; tuş deliği yok, yüzey tamamen kapalı.</p></div>
         <div class="kart ozellik"><div class="ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v9"/><path d="M6.5 7a8 8 0 1011 0"/></svg></div><b>Anahtarsız güç</b><p>Dokununca uyanır, kullanılmayınca derin uykuya geçer. Uykuda analog kat tamamen kapanır.</p></div>
-        <div class="kart ozellik"><div class="ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M22 11v2M7 10v4M11 10v4"/></svg></div><b>USB-C şarj</b><p>MCP73831 şarj, yük paylaşımı: şarj olurken kullanılabilir, pil yorulmaz.</p></div>
+        <div class="kart ozellik"><div class="ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M22 11v2M7 10v4M11 10v4"/></svg></div><b>USB-C şarj</b><p>TP4056 şarj (pil sıcaklık korumalı), yük paylaşımı: şarj olurken kullanılabilir, pil yorulmaz.</p></div>
         <div class="kart ozellik"><div class="ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.5 6-11 6-11z"/></svg></div><b>Dökülmeye karşı</b><p>Pleksi pencere, damlama oluğu ve silikon ped; gövde ile taban arasında temas yok.</p></div>
       </div>
     </section>
@@ -295,7 +301,7 @@
     <section class="bolum">
       <h3>Elektronik katları</h3>
       <div class="katlar">
-        <div class="kat" style="background:var(--g-guc)"><b>Güç katı</b><p>USB-C, ESD, LiPo şarj, yük paylaşımı, XC6220 3,3 V</p></div>
+        <div class="kat" style="background:var(--g-guc)"><b>Güç katı</b><p>USB-C, ESD, LiPo şarj, yük paylaşımı, AP2112K 3,3 V</p></div>
         <div class="kat" style="background:var(--g-isl)"><b>İşlemci katı</b><p>ESP32-S3-WROOM-1, yerel USB, RESET/BOOT, LED, buzzer</p></div>
         <div class="kat" style="background:var(--g-olc)"><b>Ölçüm katı</b><p>AD7193, kristal, ayrı analog LDO, köprü anahtarı</p></div>
         <div class="kat" style="background:var(--g-kon)"><b>Konnektörler</b><p>Yük hücresi, ekran, 2× TTP223, LiPo, USB-C kart</p></div>
@@ -385,10 +391,10 @@
       <div class="satir" style="margin-bottom:12px;gap:6px">
         <span class="etiket ok">ERC temiz</span><span class="etiket ok" id="elkDogru">bağlantılar doğrulandı</span><span class="etiket" id="elkOzet"></span>
       </div>
-      <div class="blok" style="background:var(--g-guc)"><b>Güç katı</b>USB-C kart → USBLC6 ESD → MCP73831 şarj (455 mA). Yük paylaşımı: USB varken B5819W ile VSYS, yokken CJ2301 ile pilden. XC6220B331 (1 A, Iq 8 µA) ESP32 için. Pil gerilimi 1M/1M bölücüyle IO1'den. Şarj durumu: USB algılama IO14 (100k/100k), MCP73831 STAT → 10k/20k bölücü → IO2 (0 = şarj oluyor, 1 = doldu).<div class="m">VBUS · VBAT · VSYS · +3V3 · VBUS_DET · CHG_STAT</div></div>
-      <div class="blok" style="background:var(--g-guc)"><b>Güç yönetimi (anahtarsız)</b>Açma: sol TTP223 (IO17, ext1). Kapama: uzun basma / zaman aşımı → derin uyku. Uykuda IO13 = 0 ile LP2985 kapanır; AD7193 ve köprü tamamen susar. Hedef ~15–20 µA.<div class="m">AREG_EN · TOUCH1</div></div>
-      <div class="blok" style="background:var(--g-isl)"><b>İşlemci katı · ESP32-S3-WROOM-1</b>Yerel USB (IO19/20), RESET + BOOT, durum LED'i, buzzer (IO21, 2N7002). Ekran SPI IO7–IO12, AD7193 ayrı SPI IO4/5/6/15, dokunmatik IO17/IO18.<div class="m">+3V3 · GND</div></div>
-      <div class="blok" style="background:var(--g-olc)"><b>Ölçüm katı · AD7193</b>4,9152 MHz kristal (2×22 pF), ayrı analog LP2985-3.3, oransal referans REFIN1±. Girişte FB + 10k + 100n. Köprü beslemesi CJ2301 ile P0'dan anahtarlanır. GND–GNDA tek noktada 0R.<div class="m">+3V3A · +3V3D · GNDA</div></div>
+      <div class="blok" style="background:var(--g-guc)"><b>Güç katı</b>USB-C kart → USBLC6 ESD → TP4056 şarj (333 mA, modülden; pil NTC'si TEMP'te, ~1–44 °C dışında şarj durur). Yük paylaşımı: USB varken SS14 ile VSYS, yokken AO3401A ile pilden. AP2112K-3.3 (600 mA, Iq ~55 µA) ESP32 için. Pil akımı ve gerilimi INA219 ile (0,1 Ω shunt, I2C IO38/IO39) → coulomb sayacı; 1M/1M bölücü (IO1) yedek. Şarj durumu: USB algılama IO14 (100k/100k), TP4056 CHRG → IO40, STDBY → IO41 (açık drenaj; 0 = şarj / 0 = doldu).<div class="m">VBUS · VBAT · VSYS · +3V3 · VBUS_DET · CHG_STAT</div></div>
+      <div class="blok" style="background:var(--g-guc)"><b>Güç yönetimi (anahtarsız)</b>Açma: sol TTP223 (IO1, ext1). Kapama: uzun basma / zaman aşımı → derin uyku. Uykuda IO14 = 0 ile LP2985 kapanır; AD7193 ve köprü tamamen susar. Uyku ~65 µA.<div class="m">AREG_EN · TOUCH1</div></div>
+      <div class="blok" style="background:var(--g-isl)"><b>İşlemci katı · ESP32-S3-WROOM-1</b>Yerel USB (IO19/20), RESET + BOOT, durum LED'i (TXD0), Ø12 pasif buzzer (IO1, 2N7002). Ekran SPI BL38 CS39 DC40 RST41 MOSI42 SCK RXD0, AD7193 ayrı SPI CS12 SCK13 DIN14 DOUT21, AREG_EN IO47, dokunmatik IO48/IO2, I2C SDA10/SCL11, VBUS_DET IO3, CHRG IO9, STDBY IO46.<div class="m">+3V3 · GND</div></div>
+      <div class="blok" style="background:var(--g-olc)"><b>Ölçüm katı · AD7193</b>4,9152 MHz kristal (2×22 pF), ayrı analog LP2985-3.3, oransal referans REFIN1±. Girişte FB + 10k + 100n. Köprü beslemesi AO3401A ile P0'dan anahtarlanır; REFIN1+ köprü beslemesinden. GND–GNDA tek noktada bakır köprü (NetTie).<div class="m">+3V3A · +3V3D · GNDA</div></div>
       <div class="blok" style="background:var(--g-kon)"><b>Konnektörler · JST-PH 2 mm</b>Yük hücresi 4 pin (E− S+ S− E+), ekran 8 pin, 2× TTP223 3 pin, LiPo 2 pin, USB-C kart 4 pin.</div>
       <div class="blok" style="background:#eef3ee"><b>PCB · yerleşim taslağı</b>80 × 50 mm, 2 katman, R3 köşe, 4× M3. ESP32 anteni arka kenarda, altı ve çevresi boş (sağ-arka delik bu yüzden 9 mm içeride). Ölçüm katı yük hücresi tarafında, güç katı USB tarafında. DRC: hata yok, yalnızca serigrafi uyarıları. <b style="display:inline">Yollar henüz çizilmedi</b> (hava telleri).<div class="m">tarti.kicad_pcb · pcb_uret.py</div></div>
       <div class="satir" style="gap:6px;margin-top:10px">
@@ -463,8 +469,8 @@
     </div>
     <div class="iki">
       <div id="yzGruplar"></div>
-      <div>
-        <div class="kart" style="padding:14px 16px;position:sticky;top:12px;z-index:1">
+      <div class="yzSag">
+        <div class="kart" style="padding:14px 16px">
           <h3 style="font-size:15.5px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center">Ekran tasarımı <button class="k" id="acilisBtn2">▶ Açılış</button></h3>
           <canvas id="ekranOnizleme" width="640" height="344" style="width:100%;border-radius:10px;background:#050608;display:block;margin:6px 0 10px;box-shadow:0 0 0 6px #141518"></canvas>
           <p style="margin:0;color:var(--mut);font-size:13px">Arayüz, 3B modeldeki ekran demosundaki tasarımla aynı olacak: mod adı, süre, pil göstergesi köşede, büyük gramaj, ilerleme çubuğu, akış hızı.</p>
@@ -594,7 +600,7 @@ const PARCALAR = [
   {ad:'usb_kelepce', isim:'USB kelepçe', renk:0xd9dbe0, bas:true,  bilgi:'USB-C kartını rafa bastırır, 2× M3'},
   {ad:'pleksi',      isim:'Pleksi',      renk:0xd8ecff, bas:false, saydam:true, bilgi:'24 × 39 × 1 mm, R3 · lazer kesim'},
   {ad:'yuk_hucresi', isim:'Yük hücresi', renk:0xd09a3a, bas:false, bilgi:'2 kg tek nokta (önerilen), 80 × 12,7 × 12,7'},
-  {ad:'pil',         isim:'Pil',         renk:0x4a80d9, bas:false, bilgi:'PX505060 · 3,7 V 2000 mAh'},
+  {ad:'pil',         isim:'Pil',         renk:0x4a80d9, bas:false, bilgi:'PX603450 · 3,7 V 1170 mAh · 6 × 34 × 50 mm'},
   {ad:'pcb_alani',   isim:'Ana PCB',     renk:0x2fae4e, bas:false, bilgi:'80 × 50 mm, R3, 4× M3'},
   {ad:'usb_kart',    isim:'USB-C kart',  renk:0x2a4db3, bas:false, bilgi:'12 × 15 mm, V D− D+ G'},
   {ad:'ekran_cam',   isim:'Ekran',       renk:0x0b0b0d, bas:false, bilgi:'GMT147-01M · 172×320 ST7789'},
@@ -604,22 +610,22 @@ const MEKANIK = [
   ['Yük hücresi 2 kg', '80 × 12,7 × 12,7 mm · 5 kg’dan daha hassas (0,05 g kararlı, ±0,5 g); eldeki 5 kg geçici olarak da çalışır', 1, 'Modül'],
   ['GMT147-01M ekran', '1,47" ST7789 172×320', 1, 'Modül'],
   ['TTP223 dokunmatik modül', '15 × 11 mm', 2, 'Modül'],
-  ['LiPo PX505060', '3,7 V 2000 mAh', 1, 'Modül'],
+  ['LiPo PX603450 (Power-Xtra)', '3,7 V 1170 mAh · 6 × 34 × 50 mm · + − T (NTC)', 1, 'Modül'],
   ['USB-C 4P DIP kart', '12 × 15 mm · 5,1 kΩ CC dirençli tercih et', 1, 'Modül'],
   ['M3 sıcak gömme somun', 'robotizmo İzmo3872 · Ø4,5 × 3 mm pirinç · delik Ø4,0 · pil 2, USB 2, PCB 4', 8, 'Bağlantı'],
   ['M3 somun (normal, altıgen)', 'yük hücresi takozunda yandan sürülen cep', 2, 'Bağlantı'],
   ['M3 × 6 vida', 'pil tutucu, USB kelepçe, PCB', 8, 'Bağlantı'],
   ['M3 × 16 vida', 'yük hücresi → gövde takozundaki somun (alttan)', 2, 'Bağlantı'],
-  ['M4 × 8 havşa başlı vida', 'alt kapak → yük hücresi', 2, 'Bağlantı'],
+  ['M4 × 10 havşa başlı vida', 'DIN 7991 · alt kapak → yük hücresi (5 mm et + 5 mm diş)', 2, 'Bağlantı'],
   ['Pleksi (şeffaf akrilik)', '24 × 39 × 1 mm, R3', 1, 'Malzeme'],
   ['Silikon ped', '136 × 122 × 0,5 mm, R6', 1, 'Malzeme'],
-  ['Lastik ayak', 'Ø10 × 1 mm', 4, 'Malzeme'],
+  ['Lastik ayak', 'Ø12 × 1 mm', 4, 'Malzeme'],
   ['EVA / sünger', '1 mm, pil altı', 1, 'Malzeme'],
   ['Filament', 'PETG ya da PLA · yaklaşık 180 g', 1, 'Malzeme'],
   ['PCB üretimi (5 adet, JLCPCB)', '80 × 50 mm, 2 katman, 1,6 mm · fiyat 5 adetlik toplam', 5, 'Malzeme'],
 ];
-// is yerindeki AmplifierBoard'dan elde olan parcalar
-const ELDE = [/AD7193/i, /4\.9152/, /^22p$/, /LP2985/, /CJ2301/, /^FB$/, /^10k$/, /^100n$/, /^1u$/, /^0R$/i];
+// depoda (labstock envanteri 30 Kas 2026) olan parcalar
+const ELDE = [/AD7193/i, /4\.9152/, /^22p$/, /LP2985/, /AO3401A/, /^120R/, /USBLC6/, /TP4056/, /INA219/, /^0R1$/, /^SS14$/, /AP2112/, /2N7002/, /1N4148WS/, /LED kırmızı/, /tact/, /^(4\.7u|1u|10u|100n)$/, /^[\d.]+[kMR]$/];   // direncler: depoda tam set
 const KATRENK = {Güç:'var(--g-guc)', İşlemci:'var(--g-isl)', Ölçüm:'var(--g-olc)', Konnektör:'var(--g-kon)', Modül:'#fde7e4', Bağlantı:'#eceae4', Malzeme:'#e6f1f4'};
 
 // ================= 3B sahne =================
@@ -1167,7 +1173,9 @@ function bomSatirlar(){
   for (const x of elkGrup(semaVeri)) {
     if (/^J/.test(x.r[0])) {
       const pin = (x.k.match(/1x0?(\d+)/) || [, '?'])[1];
-      rows.push({id:'e:' + x.k + x.d, ad:`JST-PH ${pin} pin (kart soketi + kablo)`, acik:`${x.d} · ${x.r.join(', ')}`, adet:x.r.length, tur:'elektronik', kat:'Konnektör', elde:pin === '4'});
+      rows.push({id:'e:' + x.k + x.d, ad:`JST-PH ${pin} pin (kart soketi + kablo)`, acik:`${x.d} · ${x.r.join(', ')}`, adet:x.r.length, tur:'elektronik', kat:'Konnektör', elde:false});   // depoda JST-PH yok
+    } else if (/^NT/.test(x.r[0])) {
+      continue;   // NetTie: bakir kopru, parca degil
     } else {
       rows.push({id:'e:' + x.d + x.k, ad:x.d, acik:`${x.k} · ${x.r.join(', ')}`, adet:x.r.length, tur:'elektronik', kat:katBul(x.r[0]), elde:ELDE.some(r => r.test(x.d))});
     }
@@ -1197,9 +1205,9 @@ function bomCiz(){
   const goster = rows.filter(r => bomFiltre === 'hepsi' || r.tur === bomFiltre || (bomFiltre === 'al' && !r.elde && !alinan[r.id]));
   const elde = rows.filter(r => r.elde).length, al = rows.filter(r => alinan[r.id]).length;
   const top = rows.reduce((a, r) => a + r.tutar, 0), alTop = rows.filter(r => !r.elde).reduce((a, r) => a + r.tutar, 0);
-  $('#bomOzet').innerHTML = `<span class="etiket">${rows.length} kalem</span><span class="etiket ok">${elde} kalem elde (iş yeri kartı)</span><span class="etiket sira">${al} kalem işaretlendi</span>
+  $('#bomOzet').innerHTML = `<span class="etiket">${rows.length} kalem</span><span class="etiket ok">${elde} kalem depoda</span><span class="etiket sira">${al} kalem işaretlendi</span>
     <span class="etiket" style="margin-left:auto">Toplam ≈ <b>${para(top)}</b>${tl(top)}</span><span class="etiket sira">Alınacaklar ≈ <b>${para(alTop)}</b>${tl(alTop)}</span>
-    <label class="etiket" title="1 USD kaç TL? 0 = gizle">Kur ₺/$ <input id="kurInput" type="number" min="0" step="0.1" value="${fiyatlar.kur || ''}" style="width:64px;font:inherit;border:1px solid var(--line);border-radius:6px;padding:1px 4px"></label>`;
+    <label class="etiket" title="1 USD kaç TL? 0 = gizle">Kur ₺/$ <input id="kurInput" type="number" min="0" step="0.1" value="${fiyatlar.kur || ''}" placeholder="—" style="width:64px;font:inherit;border:1px solid var(--line);border-radius:6px;padding:1px 4px"></label>`;
   $('#bomTablo').innerHTML = '<tr><th></th><th>Parça</th><th>Kat</th><th>Durum</th><th style="text-align:right">Adet</th><th style="text-align:right">Birim $</th><th style="text-align:right">Tutar</th></tr>' + goster.map(r => `
     <tr class="${alinan[r.id] ? 'alindi' : ''}">
       <td><input type="checkbox" data-id="${r.id}" ${alinan[r.id] ? 'checked' : ''} title="Alındı / hazır"></td>

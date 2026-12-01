@@ -46,7 +46,10 @@ def pcb_uret():
     if not os.path.exists(kpy):
         return
     durum["mesaj"] = "pcb uretiliyor..."
-    r = subprocess.run([kpy, os.path.join(ELK, "pcb_uret.py")], cwd=ELK, capture_output=True, text=True)
+    # oto_yol.py = pcb_uret.py (yerlesim) + Freerouting + GND dokumu; jar/java yoksa yalniz yerlesim
+    betik = "oto_yol.py" if os.path.exists(os.path.join(os.path.expanduser("~"), "Tools", "freerouting")) else "pcb_uret.py"
+    durum["mesaj"] = "pcb uretiliyor (%s)..." % betik
+    r = subprocess.run([kpy, os.path.join(ELK, betik)], cwd=ELK, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if r.returncode != 0:
         durum["mesaj"] = "HATA (pcb): " + (r.stdout + r.stderr).strip().splitlines()[-1]
         return
@@ -76,7 +79,8 @@ def pcb_uret():
     except Exception as e:
         print("yerlesim png:", e)
     shutil.rmtree(gecici, ignore_errors=True)
-    durum["mesaj"] = "pcb: " + r.stdout.strip().splitlines()[0]
+    _son = [l for l in (r.stdout or "").splitlines() if "->" in l]
+    durum["mesaj"] = "pcb: " + (_son[-1] if _son else "tamam")
     durum["elk"] += 1
 
 
@@ -95,9 +99,14 @@ def uret():
     print(durum["mesaj"])
 
 
+def pcb_mtime():
+    """pcb_uret.py + yerlesim tablosu pcb_yer.py: hangisi degisirse PCB yeniden uretilir"""
+    return max(mtime(os.path.join("elektronik", f)) for f in ("pcb_uret.py", "pcb_yer.py", "oto_yol.py"))
+
+
 def izle():
     son_sema = mtime(os.path.join("elektronik", "sema_uret.py"))
-    son_pcb = mtime(os.path.join("elektronik", "pcb_uret.py"))
+    son_pcb = pcb_mtime()
     son_py = mtime("tarti.py")
     son_stl = [mtime(f) for f in STLS]
     if not all(son_stl):
@@ -107,9 +116,9 @@ def izle():
         if mtime(os.path.join("elektronik", "sema_uret.py")) != son_sema:
             son_sema = mtime(os.path.join("elektronik", "sema_uret.py"))
             elk_uret()
-            son_pcb = mtime(os.path.join("elektronik", "pcb_uret.py"))
-        if mtime(os.path.join("elektronik", "pcb_uret.py")) != son_pcb:
-            son_pcb = mtime(os.path.join("elektronik", "pcb_uret.py"))
+            son_pcb = pcb_mtime()
+        if pcb_mtime() != son_pcb:
+            son_pcb = pcb_mtime()
             pcb_uret()
         if mtime("tarti.py") != son_py:
             son_py = mtime("tarti.py")
@@ -213,9 +222,19 @@ class H(http.server.SimpleHTTPRequestHandler):
 
 if __name__ == "__main__":
     threading.Thread(target=izle, daemon=True).start()
-    srv = http.server.ThreadingHTTPServer(("127.0.0.1", PORT), H)
+    # Agda paylasmak icin: set TARTI_HOST=0.0.0.0 (varsayilan yalniz bu PC)
+    host = os.environ.get("TARTI_HOST", "127.0.0.1")
+    srv = http.server.ThreadingHTTPServer((host, PORT), H)
     url = f"http://127.0.0.1:{PORT}/"
     print("Goruntuleyici:", url, " (kapatmak icin bu pencereyi kapat)")
+    if host == "0.0.0.0":
+        import socket
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        try:
+            s.connect(("10.255.255.255", 1))
+            print("Agdaki adres: http://%s:%d/" % (s.getsockname()[0], PORT))
+        finally:
+            s.close()
     webbrowser.open(url)
     srv.serve_forever()
 

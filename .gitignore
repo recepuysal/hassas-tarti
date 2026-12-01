@@ -8,3 +8,7 @@ elektronik/erc.json
 # is yerine ait kaynak semalar repoya girmesin
 elektronik/kaynak/*.kicad_sch
 elektronik/drc.json
+elektronik/tarti.dsn
+elektronik/tarti.ses
+elektronik/drc_oto.json
+elektronik/tarti_yolsuz.kicad_pcb

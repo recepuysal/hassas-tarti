@@ -18,6 +18,7 @@ CAD'de zorlanıyor → modeli biz kodla üretiyoruz, o STEP'i Shapr3D'de açıyo
 | `Goruntule.bat` / `Kur.bat` | Sayfayı başlat / yeni PC'de kurulum (Python 3.12 + CadQuery) |
 | `elektronik/sema_uret.py` | KiCad şemasını kodla üretir → `tarti.kicad_sch`, `sema.json` |
 | `elektronik/pcb_uret.py` | KiCad python (`C:\Program Files\KiCad\10.0\bin\python.exe`) ile `tarti.net` → `tarti.kicad_pcb` yerleşim taslağı (YER sözlüğü); sunucu render PNG + GLB üretir (`elektronik/pcb/`). Yollar henüz çizilmedi. Sağ-arka M3 delik anten bölgesi yüzünden kenardan 9 mm (tarti.py ile eşleşik) |
+| `elektronik/oto_yol.py` | KiCad python: DSN → Freerouting 2.5 (taşınabilir Java 25: `C:\Users\Monster\Tools\jdk-25.0.5.1+2-jre`, jar `C:\Users\Monster\Tools\freerouting`) → SES → GND/GNDA dökümü (analog bölge GNDA). Güç netleri 0,4 mm, pil 0,3 mm. pcb_uret.py yolları SİLER: yerleşim değişince bunu tekrar çalıştır |
 | `elektronik/kontrol.py` | KiCad ERC + netlist'i tasarımla (`sema.json`) karşılaştırır — her şema değişikliğinden sonra çalıştır |
 | `yazilim/yapilacaklar.json` | Yazılım yapılacaklar listesi; sayfadaki "Yazılım" sekmesinden işaretlenir/eklenir (POST /yazilim/kaydet). Yeni yazılım kararı çıkınca buraya madde ekle |
 | `malzeme/fiyatlar.json` | Birim fiyatlar (USD, tahmini) + kur; sayfadaki Malzeme tablosundan düzenlenir (POST /malzeme/kaydet) |
@@ -49,7 +50,7 @@ CAD'de zorlanıyor → modeli biz kodla üretiyoruz, o STEP'i Shapr3D'de açıyo
 
 ## Elektronik kararlar
 - **DEPO ÖNCELİĞİ (kullanıcı kuralı, 30 Kas):** parça seçerken önce depodaki malzemeyi kullan (LabStock envanter dışa aktarımı, ör. `Downloads\labstock-envanter-2026-11-30.xlsx`); yoksa satın alma. Sayfadaki Malzeme tablosunda `ELDE` listesi = depoda olanlar. **Dirençler (0603) depoda tam set** — envanterde kaydı olmasa da her değer var, direnç değerini depoya göre değiştirme.
-  Depoda YOK (satın alınacak): ESP32-S3-WROOM-1, MLT-5020 buzzer, 10 nF 0603 (C17), JST-PH konnektörler (pil soketi hariç), USB-C kart.
+  Depoda YOK (satın alınacak): ESP32-S3-WROOM-1, Ø12×9,5 pasif buzzer, 10 nF 0603 (C17), JST-PH konnektörler (pil soketi hariç), USB-C kart.
   **TP4056 modülünden sökülecek** (kullanıcıda çok var): TP4056 (ESOP-8). HUZZAH32/MCP73831 planı bırakıldı (NTC girişi yok). **INA219 modülünden sökülecek**: INA219 çipi (SOT-23-8) + R100 shunt (2512). HUZZAH32'nin pil monitörü sadece 100k/100k bölücü (IO35) — bizde 1M/1M zaten var. HUZZAH32'nin ESP32-WROOM-32'si S3 değil, kullanılmaz; 4,9152 MHz kristal 1 adet (kılıfı doğrula, şemada HC49-SD).
 - ESP32-S3-WROOM-1; AD7193 + 4,9152 MHz kristal (2×22 pF).
 - Ayrı analog LDO LP2985-3.3 (+3V3A, Cout 4,7 µF — LP2985 ≥2,2 µF ister); oransal referans REFIN2 (P1/REFIN2+ = EXC_P, P0/REFIN2− = GNDA; REFIN1± GNDA'ya) — köprü tarafında olduğu için (PCB); köprü anahtarı AD7193 P3; AIN_P → AIN2, AIN_N → AIN1 (yazılımda işaret); AD7193 SYNC → +3V3D (boşta kalırsa filtre resetlenir); köprü AO3401A ile P0'dan anahtarlı. Giriş filtresi FB(120R 0805) + 10k + 100n. GND–GNDA NetTie (0R yerine).
@@ -65,19 +66,29 @@ CAD'de zorlanıyor → modeli biz kodla üretiyoruz, o STEP'i Shapr3D'de açıyo
 - **Dil kararı AÇIK:** Rust (esp-idf-svc, std — no_std esp-hal değil) mi Arduino/C++ mı, kullanıcı kararsız. Karşılaştırma yazilim/yapilacaklar.json Kurulum'da.
 - OTA güç kesintisi: A/B yuva + otadata çift kopya → eski sürüm korunur; brownout açık; USB-Serial-JTAG (OTG değil) ile her zaman USB kurtarma; isteğe bağlı factory bölümü; iki test maddesi var.
 - **OTA zorunlu** (kullanıcı kararı): iki OTA yuvalı bölüm tablosu + rollback ilk günden; geliştirmede espota, kullanıcıda GitHub Releases + HTTPS; pil <%30 ve USB yoksa güncelleme yok.
-- Buzzer: MLT-5020 (3 V manyetik) + 2N7002 + 1N4148WS, IO1 LEDC PWM. Sıcaklık telafisi AD7193 dahili sensörüyle (yazılım).
+- Buzzer: **Ø12×9,5 yuvarlak pasif manyetik 3 V** (THT, RM7,6; 1 Ara kullanıcı isteği, MLT-5020 bırakıldı) + 2N7002 + 1N4148WS, IO1 LEDC PWM. Boyu 9,5 mm → tarti.py PCB_PAY 8 → 10,5 (kart üst yüzü Z=11, çakışma 0). Sıcaklık telafisi AD7193 dahili sensörüyle (yazılım).
 - Proje sayfasında Kılavuz sekmesi (taslak) var; yazılım davranışı değişince orayı da güncelle.
 - Tuşlar: sol = güç/dara (kısa dara, uzun kapat), sağ = sayaç/mod (kısa başlat/durdur, çift sıfırla, uzun mod).
 
-## Son durum (29 Kas 2026)
-- Mekanik model, şema (ERC temiz, 183 bağlantı doğrulandı), PCB yerleşim taslağı (DRC temiz) ve proje sayfası
-  (Genel, 3B Model + patlatma, Elektronik: Şematik/PCB/3B Kart, Malzeme + maliyet, Baskı & Montaj, Yazılım, Kılavuz, İndir) hazır.
+## Son durum (1 Ara 2026)
+- Mekanik model, şema (ERC temiz, 208 uç doğrulandı) ve proje sayfası hazır.
+- **PCB yönlendirildi** (oto_yol.py: Freerouting + GND/GNDA dökümü + dikiş via). DRC: açık bağlantı 0; kalan tek hata CHG_STAT'ta
+  2 yol parçası 0,15 mm (U2 pininden çapraz çıkış) — kullanıcı proje min yol kuralını 0,2 → 0,15 yapmayı henüz onaylamadı.
+- Serigrafi (kullanıcı stili): yalnız küçük referans; konnektör önünde pin hizasında kutulu pin adları + konnektör adı
+  (pcb_yer.py PIN_ETIKET), RESET/BOOT yazılı aynı hizada butonlar (BUTON_ADI), montaj deliği beyaz çember,
+  Novafab logosu kaynak/Novafab.png'den (sol alt) + altında "HASSAS TARTI v1".
+- Kristal Y1 AD7193 XTAL pinlerinin hemen altında (1 Ara inceleme önerisi). U2 3B modeli: kütüphane yolu yanlış, pcb_uret.py MODEL_DUZELT.
+- Kullanıcının KiCad'de açtığı kopya: `OneDrive…\Masaüstü\Hassas Tarti KiCad` (kendi .kicad_pro'su, kurallar orada) — üretimden sonra
+  sch/pcb/pdf oraya kopyalanır, .kicad_pro'ya dokunulmaz.
+- Modül kararı: **ESP32-S3-WROOM-1-N16R8 kalıyor** (WROOM-32D/ESP-12F değerlendirildi, vazgeçildi); kullanıcı Özdisan'dan alacak.
 - Yük hücresi gövde bağlantısı yandan sürülen M3 somunla; sıcak gömme somun İzmo3872'ye göre Ø4,0.
 
 ## Sıradaki işler
 1. Deneme baskısı parçası: ekran şeridi kesiti (pleksi, ekran pimleri, TTP223 cepleri) + USB yuvası + sıcak gömme somun test delikleri
    Ø3,8 / 4,0 / 4,2 + yük hücresi M3 somun cebi. (Kullanıcıya önerildi, henüz yapılmadı.)
-2. PCB: yerleşimi iyileştir, yolları çiz (Freerouting ya da elle; analog giriş, kristal, USB D+/D− elle), GND dökümü, anten bölgesi bakırsız.
+2. PCB inceleme (1 Ara) açık maddeleri: (a) buzzer +3V3'ten → VSYS'e taşı ya da seri ~22 Ω (bobin direnci öğrenilecek);
+   (b) ekran BL doğrudan IO38 — modülde transistör var mı doğrula; (c) AD7193 kristal yük kondansatörü gereği datasheet'ten doğrula;
+   (d) 0,15 mm kural kararı; (e) pilin kendi koruma kartı (PCM) olduğunu doğrula. Datasheet/MPN yok → pin kontrolleri tutarlılık düzeyinde.
 3. ESP32-S3 yazılımı — DİL KARARI AÇIK (Rust esp-idf-svc / Arduino C++). Notlar: yazilim/yapilacaklar.json (45+ madde).
 4. 2 kg yük hücresi al; deliklerini ölç (M4, uçtan 5/20 mm varsayım), modele işle.
 5. USB-C kartı şimdilik 4 pinli (CC direnci yok) — sadece USB-A → C kabloyla şarj/yükleme. İleride CC dirençli 6 pinli kart.

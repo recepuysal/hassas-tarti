@@ -20,6 +20,7 @@ TAVAN = 2.5                    # ust yuzey kalinligi
 ETEK_Z = 1.5                   # ust govdenin alt kenari (masadan + ayak)
 KAPAK_T = 3.0                  # alt kapak kalinligi
 BOSLUK = 1.0                   # alt kapak <-> govde yan boslugu
+AYAK_CAP = 12.0                # alt kapak koselerindeki ayak cebi capi (1 mm derin); 10 -> 12 (1 Ara)
 
 # ---- Yuk hucresi (2 kg tek nokta, 80x12.7x12.7) - KENDI HUCRENI OLC ----
 LC_L, LC_W, LC_H = 80.0, 12.7, 12.7
@@ -201,7 +202,7 @@ for d in LC_DELIK_UC:
     kapak = kapak.cut(cq.Workplane("XY").workplane(offset=-0.01).center(hx, lc_cy).circle(4.5)
                       .workplane(offset=(9.0 - M4) / 2).circle(M4 / 2).loft())  # havsa 90 derece, O9 -> M4 deligi (bas O8)
 for fx, fy in [(14, 14), (L - 14, 14), (14, W - 14), (L - 14, W - 14)]:
-    kapak = kapak.cut(cq.Workplane("XY").workplane(offset=-0.01).center(fx, fy).circle(5).extrude(1.0))
+    kapak = kapak.cut(cq.Workplane("XY").workplane(offset=-0.01).center(fx, fy).circle(AYAK_CAP / 2).extrude(1.0))
 # hareketli uctaki M3 vida baslari icin kapakta cep (bas kapaga degmesin -> tarti yanlis olcmesin)
 for d in LC_DELIK_UC:
     kapak = kapak.cut(cq.Workplane("XY").workplane(offset=KAPAK_T - 1.8).center(lc_x0 + d, lc_cy).circle(7.5 / 2).extrude(2))
@@ -258,7 +259,7 @@ pil = kutu(pil_cx - pil_x / 2 + PIL_TOL / 2, pil_cx + pil_x / 2 - PIL_TOL / 2,
 # ================= PCB ALANI (referans, basilmaz) =================
 # ana PCB; USB-C kucuk kart ve kelepce vidalarinin altinda centik var
 PCB_T = 1.6
-PCB_PAY = 8.0                  # PCB ust yuzu ile tavan arasi (bilesen/soket yuksekligi)
+PCB_PAY = 10.5                 # PCB ust yuzu ile tavan arasi: en uzun bilesen O12x9,5 buzzer (1 Ara: 8 -> 10,5)
 PCB_UST = (ANA_Z - TAVAN) - PCB_PAY
 PCB_EN, PCB_BOY = 80.0, 50.0   # ana PCB (X x Y) - ESP32-S3 + ADC + sarj + LDO icin yeterli
 PCB_X0, PCB_X1 = lc_cx - PCB_EN / 2, lc_cx + PCB_EN / 2  # yuk hucresinin arkasinda, ortali

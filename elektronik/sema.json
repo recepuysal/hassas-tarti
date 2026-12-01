@@ -194,8 +194,8 @@
   },
   {
    "ref": "BZ1",
-   "deger": "MLT-5020 (3 V manyetik)",
-   "kilif": "MagneticBuzzer_CUI_CMT-8504-100-SMT",
+   "deger": "Ø12x9,5 pasif manyetik 3 V",
+   "kilif": "Buzzer_12x9.5RM7.6",
    "lib": "Device:Buzzer"
   },
   {

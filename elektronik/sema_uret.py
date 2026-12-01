@@ -253,7 +253,7 @@ P("SW1", "Switch:SW_Push", "RESET (tact 5,1x5,1)", "Button_Switch_SMD:SW_SPST_TL
 P("SW2", "Switch:SW_Push", "BOOT (tact 5,1x5,1)", "Button_Switch_SMD:SW_SPST_TL3342", {"1": "BOOT", "2": "GND"}, s())
 P("D2", "Device:LED", "LED kırmızı", "LED_SMD:LED_0603_1608Metric", {"A": "LED_A", "K": "GND"}, s())
 # buzzer: dokunmatik tuslara sesli geri bildirim (dara, hedef, mod, dusuk pil). IO1 LEDC PWM ~2-4 kHz
-P("BZ1", "Device:Buzzer", "MLT-5020 (3 V manyetik)", "Buzzer_Beeper:MagneticBuzzer_CUI_CMT-8504-100-SMT",
+P("BZ1", "Device:Buzzer", "Ø12x9,5 pasif manyetik 3 V", "Buzzer_Beeper:Buzzer_12x9.5RM7.6",
   {"+": "+3V3", "-": "BUZ_N"}, (182.88, 177.8))
 P("D3", "Device:D_Small", "1N4148WS", "Diode_SMD:D_SOD-323", {"A": "BUZ_N", "K": "+3V3"}, (213.36, 177.8))
 P("Q3", "Transistor_FET:2N7002", "2N7002", "Package_TO_SOT_SMD:SOT-23", {"G": "BUZ", "S": "GND", "D": "BUZ_N"}, (236.22, 177.8))
