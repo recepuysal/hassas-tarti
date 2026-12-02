@@ -3,6 +3,8 @@
 2 kg kapasiteli, 0,1 g çözünürlüklü, dokunmatik kontrollü, şarj edilebilir masaüstü tartı — 152 × 130 × 26 mm.
 Kasa CadQuery ile parametrik, elektronik KiCad 10 ile; ikisi de kodla üretilir.
 
+**▶ Proje sayfası (3B model, kart, şema, malzeme): https://recepuysal.github.io/hassas-tarti/**
+
 **Durum (2 Ara 2026):** PCB hazır (DRC 0 hata, açık bağlantı 0) · prototip sırada · yazılım başlamadı.
 
 ![Proje sayfası](docs/sayfa.png)

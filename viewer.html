@@ -394,7 +394,7 @@
       <div class="blok" style="background:var(--g-guc)"><b>Güç katı</b>USB-C kart → USBLC6 ESD → TP4056 şarj (333 mA, modülden; pil NTC'si kullanılmıyor, 2 pinli pil soketi). Yük paylaşımı: USB varken SS14 ile VSYS, yokken AO3401A ile pilden. AP2112K-3.3 (600 mA, Iq ~55 µA) ESP32 için. Pil akımı ve gerilimi INA219 ile (0,1 Ω shunt, I2C IO10/IO11) → coulomb sayacı. Şarj durumu: USB algılama IO3 (100k/100k), TP4056 CHRG → IO9, STDBY → IO46 (açık drenaj; 0 = şarj / 0 = doldu).<div class="m">VBUS · VBAT · VSYS · +3V3 · VBUS_DET · CHG_STAT</div></div>
       <div class="blok" style="background:var(--g-guc)"><b>Güç yönetimi (anahtarsız)</b>Açma: sağ TTP223 (IO2, ext1). Kapama: uzun basma / zaman aşımı → derin uyku. Uykuda IO47 = 0 ile LP2985 kapanır; AD7193 ve köprü tamamen susar. Uyku ~65 µA.<div class="m">AREG_EN · TOUCH2</div></div>
       <div class="blok" style="background:var(--g-isl)"><b>İşlemci katı · ESP32-S3-WROOM-1</b>Yerel USB (IO19/20), RESET + BOOT, durum LED'i (TXD0), Ø12 aktif buzzer TMB12A05 (IO1 aç/kapa, 2N7002, VSYS). Ekran SPI BL38 (Q4 P-MOSFET, aktif düşük) CS39 DC40 RST41 MOSI42 SCK RXD0, AD7193 ayrı SPI CS12 SCK13 DIN14 DOUT21, AREG_EN IO47, dokunmatik IO48/IO2, I2C SDA10/SCL11, VBUS_DET IO3, CHRG IO9, STDBY IO46.<div class="m">+3V3 · GND</div></div>
-      <div class="blok" style="background:var(--g-olc)"><b>Ölçüm katı · AD7193</b>4,9152 MHz kristal (2×22 pF), ayrı analog LP2985-3.3, oransal referans REFIN1±. Girişte FB + 10k + 100n. Köprü beslemesi AO3401A ile P0'dan anahtarlanır; REFIN1+ köprü beslemesinden. GND–GNDA tek noktada bakır köprü (NetTie).<div class="m">+3V3A · +3V3D · GNDA</div></div>
+      <div class="blok" style="background:var(--g-olc)"><b>Ölçüm katı · AD7193</b>4,9152 MHz kristal (2×22 pF), ayrı analog LP2985-3.3, oransal referans REFIN2± (P1/P0 pinleri; REFIN2+ köprü beslemesinden). Girişte FB + 10k + 100n (BUF açık). Köprü beslemesi AO3401A ile P3'ten anahtarlanır. Pinler datasheet Tablo 5 ile 28/28 doğrulandı. GND–GNDA tek noktada bakır köprü (NetTie).<div class="m">+3V3A · +3V3D · GNDA</div></div>
       <div class="blok" style="background:var(--g-kon)"><b>Konnektörler · JST-XH 2,5 mm</b>Yük hücresi 4 pin (E− S+ S− E+), ekran 8 pin, 2× TTP223 3 pin, LiPo 2 pin, USB-C kart 4 pin.</div>
       <div class="blok" style="background:#eef3ee"><b>PCB · yerleşim taslağı</b>80 × 50 mm, 2 katman, R3 köşe, 4× M3. ESP32 anteni arka kenarda, altı ve çevresi boş (sağ-arka delik bu yüzden 9 mm içeride). Ölçüm katı yük hücresi tarafında, güç katı USB tarafında. DRC: hata yok, yalnızca serigrafi uyarıları. <b style="display:inline">Yollar henüz çizilmedi</b> (hava telleri).<div class="m">tarti.kicad_pcb · pcb_uret.py</div></div>
       <div class="satir" style="gap:6px;margin-top:10px">
@@ -1323,10 +1323,18 @@ async function kontrol(){
       fetch('/boyut').then(r => r.json()).then(indirCiz).catch(() => {});
     }
     if (d.elk !== undefined && d.elk !== elkSurum) { const ilk = elkSurum === -1; elkSurum = d.elk; if (!ilk) semaYukle(); }
-  } catch { $('#durum').textContent = 'sunucu kapalı'; $('#durumChip i').style.background = '#999'; }
+  } catch {
+    if (STATIK) {   // GitHub Pages: sunucu yok, dosyalari bir kez yukle
+      if (surum === -1) { surum = 0; yukle(); sahneYukle(); }
+      $('#durum').textContent = 'GitHub sürümü'; $('#durumChip i').style.background = '#2e9e57'; clearInterval(kontrolZaman);
+    } else { $('#durum').textContent = 'sunucu kapalı'; $('#durumChip i').style.background = '#999'; }
+  }
 }
+// yerel sunucu (goruntule.py) disinda = statik yayin (GitHub Pages): zip indirmeleri GitHub arsivine
+const STATIK = !/^(127\.0\.0\.1|localhost)$/.test(location.hostname);
+if (STATIK) $$('a[href^="/indir/"]').forEach(a => a.href = 'https://github.com/recepuysal/hassas-tarti/archive/refs/heads/main.zip');
 semaYukle();
-git(); kontrol(); setInterval(kontrol, 1500);
+git(); const kontrolZaman = setInterval(kontrol, 1500); kontrol();
 { const em = location.search.match(/elk=(sema|pcb|3d)/); if (em) { elkMod = em[1]; setTimeout(elkGoster, 300); } }   // ?elk=pcb / ?elk=3d
 if (/patlat/.test(location.search)) setTimeout(() => { $('#patlatBtn').click(); pT = 1; }, 800);   // ?patlat ile acik baslat
 </script>
