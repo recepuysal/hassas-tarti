@@ -75,6 +75,8 @@ CAD'de zorlanıyor → modeli biz kodla üretiyoruz, o STEP'i Shapr3D'de açıyo
 - Mekanik model, şema (ERC temiz, 208 uç doğrulandı) ve proje sayfası hazır.
 - **PCB yönlendirildi** (oto_yol.py: Freerouting + GND/GNDA dökümü + dikiş via). DRC: açık bağlantı 0, hata 0 (repo kuralı min yol 0,15);
   masaüstü kuralında (0,2) AD_DOUT'ta 2 kısa 0,15 mm parça hata verir. Termal via delikleri pcb_uret.py'de 0,2 → 0,3 mm (JLCPCB 2 katman en küçük delik).
+- Yollar yay köşeli (kullanıcı stili): elektronik/yuvarlat.py, oto_yol.py dökümden önce çağırır (R ≤ 1,5 mm, boşluk denetimli).
+  iBOM: KiCad Python ile `elektronik/ibom_uret.py` → elektronik/ibom/tarti_ibom.html (pip --user InteractiveHtmlBom; wx uyarıları susturulur).
 - Serigrafi (kullanıcı stili): yalnız küçük referans; konnektör önünde pin hizasında kutulu pin adları + konnektör adı
   (pcb_yer.py PIN_ETIKET), RESET/BOOT yazılı aynı hizada butonlar (BUTON_ADI), montaj deliği beyaz çember,
   Novafab logosu kaynak/Novafab.png'den (sol alt) + altında "HASSAS TARTI v1".

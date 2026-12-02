@@ -103,6 +103,10 @@ DAR = []
 for t in board.GetTracks():
     if t.GetClass() == "PCB_TRACK" and t.GetWidth() < mm(0.2):
         DAR.append((t, t.GetWidth())); t.SetWidth(mm(0.2))
+# kullanici stili: koseler yay (R 1,5 mm'ye kadar, bosluk denetimli) - dokumden once
+sys.path.insert(0, D)
+from yuvarlat import yuvarlat
+print("yay: %d kose yuvarlatildi, %d kose bosluk icin atlandi" % yuvarlat(board))
 
 # termal ped + ped alti vialari olan entegreler dokume tam baglansin (TP4056 EP, ESP32 GND ped)
 for ref in ("U2", "U4", "J6"):   # J6 GND pini: termal kollari yollarla tikaniyordu
