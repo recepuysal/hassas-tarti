@@ -14,15 +14,15 @@
   },
   {
    "ref": "U2",
-   "deger": "TP4056 (333 mA, NTC)",
+   "deger": "TP4056 (333 mA)",
    "kilif": "SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm_ThermalVias",
    "lib": "Battery_Management:TP4056-42-ESOP8"
   },
   {
    "ref": "J2",
-   "deger": "PX603450 (+ T -)",
-   "kilif": "JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical",
-   "lib": "Connector_Generic:Conn_01x03"
+   "deger": "PX603450 (+ -)",
+   "kilif": "JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical",
+   "lib": "Connector_Generic:Conn_01x02"
   },
   {
    "ref": "D1",
@@ -57,12 +57,6 @@
   {
    "ref": "R1",
    "deger": "3.6k",
-   "kilif": "R_0603_1608Metric",
-   "lib": "Device:R_Small"
-  },
-  {
-   "ref": "R22",
-   "deger": "6.2k",
    "kilif": "R_0603_1608Metric",
    "lib": "Device:R_Small"
   },
@@ -430,7 +424,6 @@
    "D1.A",
    "Q1.G",
    "C1.1",
-   "R22.1",
    "R3.1",
    "R14.1",
    "C21.1"
@@ -452,7 +445,8 @@
    "U1.2",
    "U2.GND",
    "U2.EPAD",
-   "J2.3",
+   "U2.TEMP",
+   "J2.2",
    "U3.GND",
    "C1.2",
    "C2.2",
@@ -485,11 +479,6 @@
    "J5.3",
    "J6.3",
    "TP1.1"
-  ],
-  "NTC": [
-   "U2.TEMP",
-   "J2.2",
-   "R22.2"
   ],
   "VBAT": [
    "U2.BAT",
@@ -686,6 +675,8 @@
    "U5.REFIN1+",
    "U5.REFIN1-",
    "U5.BPDSW",
+   "U5.NC",
+   "U5.AINCOM",
    "U5.P0/REFIN2-",
    "U6.GND",
    "C11.2",

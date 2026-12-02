@@ -391,7 +391,7 @@
       <div class="satir" style="margin-bottom:12px;gap:6px">
         <span class="etiket ok">ERC temiz</span><span class="etiket ok" id="elkDogru">bağlantılar doğrulandı</span><span class="etiket" id="elkOzet"></span>
       </div>
-      <div class="blok" style="background:var(--g-guc)"><b>Güç katı</b>USB-C kart → USBLC6 ESD → TP4056 şarj (333 mA, modülden; pil NTC'si TEMP'te, ~1–44 °C dışında şarj durur). Yük paylaşımı: USB varken SS14 ile VSYS, yokken AO3401A ile pilden. AP2112K-3.3 (600 mA, Iq ~55 µA) ESP32 için. Pil akımı ve gerilimi INA219 ile (0,1 Ω shunt, I2C IO10/IO11) → coulomb sayacı. Şarj durumu: USB algılama IO3 (100k/100k), TP4056 CHRG → IO9, STDBY → IO46 (açık drenaj; 0 = şarj / 0 = doldu).<div class="m">VBUS · VBAT · VSYS · +3V3 · VBUS_DET · CHG_STAT</div></div>
+      <div class="blok" style="background:var(--g-guc)"><b>Güç katı</b>USB-C kart → USBLC6 ESD → TP4056 şarj (333 mA, modülden; pil NTC'si kullanılmıyor, 2 pinli pil soketi). Yük paylaşımı: USB varken SS14 ile VSYS, yokken AO3401A ile pilden. AP2112K-3.3 (600 mA, Iq ~55 µA) ESP32 için. Pil akımı ve gerilimi INA219 ile (0,1 Ω shunt, I2C IO10/IO11) → coulomb sayacı. Şarj durumu: USB algılama IO3 (100k/100k), TP4056 CHRG → IO9, STDBY → IO46 (açık drenaj; 0 = şarj / 0 = doldu).<div class="m">VBUS · VBAT · VSYS · +3V3 · VBUS_DET · CHG_STAT</div></div>
       <div class="blok" style="background:var(--g-guc)"><b>Güç yönetimi (anahtarsız)</b>Açma: sağ TTP223 (IO2, ext1). Kapama: uzun basma / zaman aşımı → derin uyku. Uykuda IO47 = 0 ile LP2985 kapanır; AD7193 ve köprü tamamen susar. Uyku ~65 µA.<div class="m">AREG_EN · TOUCH2</div></div>
       <div class="blok" style="background:var(--g-isl)"><b>İşlemci katı · ESP32-S3-WROOM-1</b>Yerel USB (IO19/20), RESET + BOOT, durum LED'i (TXD0), Ø12 pasif buzzer (IO1, 2N7002, VSYS + 10 Ω). Ekran SPI BL38 (Q4 P-MOSFET, aktif düşük) CS39 DC40 RST41 MOSI42 SCK RXD0, AD7193 ayrı SPI CS12 SCK13 DIN14 DOUT21, AREG_EN IO47, dokunmatik IO48/IO2, I2C SDA10/SCL11, VBUS_DET IO3, CHRG IO9, STDBY IO46.<div class="m">+3V3 · GND</div></div>
       <div class="blok" style="background:var(--g-olc)"><b>Ölçüm katı · AD7193</b>4,9152 MHz kristal (2×22 pF), ayrı analog LP2985-3.3, oransal referans REFIN1±. Girişte FB + 10k + 100n. Köprü beslemesi AO3401A ile P0'dan anahtarlanır; REFIN1+ köprü beslemesinden. GND–GNDA tek noktada bakır köprü (NetTie).<div class="m">+3V3A · +3V3D · GNDA</div></div>
@@ -610,7 +610,7 @@ const MEKANIK = [
   ['Yük hücresi 2 kg', '80 × 12,7 × 12,7 mm · 5 kg’dan daha hassas (0,05 g kararlı, ±0,5 g); eldeki 5 kg geçici olarak da çalışır', 1, 'Modül'],
   ['GMT147-01M ekran', '1,47" ST7789 172×320', 1, 'Modül'],
   ['TTP223 dokunmatik modül', '15 × 11 mm', 2, 'Modül'],
-  ['LiPo PX603450 (Power-Xtra)', '3,7 V 1170 mAh · 6 × 34 × 50 mm · + − T (NTC)', 1, 'Modül'],
+  ['LiPo PX603450 (Power-Xtra)', '3,7 V 1170 mAh · 6 × 34 × 50 mm · + − (T kablosu boşta)', 1, 'Modül'],
   ['USB-C 4P DIP kart', '12 × 15 mm · 5,1 kΩ CC dirençli tercih et', 1, 'Modül'],
   ['M3 sıcak gömme somun', 'robotizmo İzmo3872 · Ø4,5 × 3 mm pirinç · delik Ø4,0 · pil 2, USB 2, PCB 4', 8, 'Bağlantı'],
   ['M3 somun (normal, altıgen)', 'yük hücresi takozunda yandan sürülen cep', 2, 'Bağlantı'],

@@ -10,7 +10,7 @@ YER = {
     # ===== KULLANICI KILITLI (KiCad'de elle konumlandi, 30 Kas) =====
     "U4": (73.56, 26.4, -90.0),     # ESP32-S3, anten sag kenardan disari; ust sira y17.65, sol sutun x61.06, alt sira y35.15
     "J1": (62.5, 3.0, 0.0),         # USB: VBUS 62.5, D- 64.5, D+ 66.5, GND 68.5  (D+/D- sirasi ESP'ye gore ters -> D+ via ile)
-    "J2": (46.0, 3.0, 0.0),         # pil: VBAT_PIL 46, NTC 48, GND 50
+    "J2": (46.0, 3.0, 0.0),         # pil (2 pin): VBAT_PIL 46, GND 48
     "J3": (29.0, 3.0, 0.0),         # yuk hucresi: GNDA 29, SP 31, SN 33, EXC 35
     "J4": (3.5, 32.5, 90.0),        # ekran: BL 18.5 ... SCK 28.5, 3V3 30.5, GND 32.5
     "J5": (14.5, 3.0, 0.0),         # dokunmatik 1: 3V3 14.5, T 16.5, GND 18.5
@@ -21,7 +21,7 @@ YER = {
     "U1": (64.0, 12.0, 270), "C21": (68.2, 12.0, 90),      # USB ESD, J1 ile ESP arasinda
     "C1": (61.3, 14.8, 270),                                 # TP4056 VBUS girisi
     # ===== sarj: TP4056 (J1-J2 arasi) =====
-    "U2": (56.0, 12.0, 0), "C2": (55.0, 7.5, 0), "R22": (51.5, 16.5, 90), "R1": (56.0, 17.0, 0),
+    "U2": (56.0, 12.0, 0), "C2": (55.0, 7.5, 0), "R1": (56.0, 17.0, 0),
     # ===== pil olcumu: shunt + INA219 (J2 alti) =====
     "RS1": (46.5, 12.8, 0), "U7": (47.0, 18.0, 0), "C19": (47.0, 22.0, 0), "TP4": (42.0, 19.0, 0),
     # ===== ESP sol sutun yaninda: VBUS_DET, I2C pull-up, AD_CS pull-up =====
@@ -60,7 +60,7 @@ ETIKET = {"Q4": (3.5, 9.3), "R24": (6.3, 9.3), "U4": (65.5, 30.5), "Y1": (35.4, 
 # yon: etiket seridinin konnektore gore tarafi (alt = +y, ust = -y, sag = +x, sol = -x)
 PIN_ETIKET = {
     "J1": ("alt", {"1": "5V", "2": "D-", "3": "D+", "4": "GND"}, "USB-C"),          # USB-C kart (V D- D+ G)
-    "J2": ("alt", {"1": "B+", "2": "NTC", "3": "B-"}, "BATARYA"),                     # pil (+ T -)
+    "J2": ("alt", {"1": "B+", "2": "B-"}, "BATARYA"),                                    # pil (+ -)
     "J3": ("alt", {"1": "E-", "2": "S+", "3": "S-", "4": "E+"}, "LOADCELL"),           # yuk hucresi
     "J4": ("sag", {"1": "GND", "2": "3V3", "3": "SCL", "4": "SDA", "5": "RST", "6": "DC", "7": "CS", "8": "BL"}, "EKRAN"),  # ekran (modul yazilari)
     "J5": ("alt", {"1": "VCC", "2": "I/O", "3": "GND"}, "SOL BUTON"),                   # TTP223 sol

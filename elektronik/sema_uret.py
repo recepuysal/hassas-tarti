@@ -128,7 +128,7 @@ def sym(lib_id):
         if lib_id == "Tarti:AD7193":   # is yeri sembolunde pin tipleri bidirectional; ERC icin duzelt
             tip = {"AVDD": "power_in", "DVDD": "power_in", "AGND": "power_in", "DGND": "power_in",
                    "REFIN1+": "input", "REFIN1-": "input", "BPDSW": "passive", "SYNC": "input",
-                   "P0/REFIN2-": "input", "P1/REFIN2+": "input"}
+                   "P0/REFIN2-": "input", "P1/REFIN2+": "input", "NC": "passive", "AINCOM": "passive"}
             for sub in find(s, "symbol"):
                 for p in find(sub, "pin"):
                     n = str(find(p, "name")[0][1])
@@ -190,15 +190,14 @@ P("J1", "Connector_Generic:Conn_01x04", "USB-C kart (V D- D+ G)", PH(4),
   {"1": "VBUS", "2": "USB_DN", "3": "USB_DP", "4": "GND"}, (27.94, 45.72))
 P("U1", "Power_Protection:USBLC6-2SC6", "USBLC6-2SC6", "Package_TO_SOT_SMD:SOT-23-6",
   {"1": "USB_DN", "6": "USB_DN", "3": "USB_DP", "4": "USB_DP", "2": "GND", "5": "VBUS"}, (60.96, 45.72))
-# Sarj: TP4056 (kullanicida modul olarak cok var, sokulecek). Pilin T (NTC) ucu dogrudan TEMP'e:
-# R22 (VBUS->TEMP) + NTC (TEMP->GND) bolucu; TEMP < %45 VCC (sicak) ya da > %80 VCC (soguk) -> sarj donanimca durur.
-# 10k B3435 NTC + 6,2k ile ~1..44 C arasi sarj. CHRG/STDBY acik drenaj -> dogrudan GPIO, pull-up ESP dahili ve
+# Sarj: TP4056 (kullanicida modul olarak cok var, sokulecek). Pil NTC'si KULLANILMIYOR (2 Ara kullanici karari, NTC tipi
+# belirsiz): TEMP = GND -> sicaklik denetimi kapali (datasheet). Pilin T kablosu bos kalir (yalitilir). CHRG/STDBY acik drenaj -> dogrudan GPIO, pull-up ESP dahili ve
 # YALNIZ USB varken (harici pull-up USB yokken TP4056'yi besler). CHRG=0 sarj, STDBY=0 doldu, ikisi 1 = sicaklik/pil hatasi.
-P("U2", "Battery_Management:TP4056-42-ESOP8", "TP4056 (333 mA, NTC)", "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm_ThermalVias",
-  {"V_{CC}": "VBUS", "CE": "VBUS", "GND": "GND", "EPAD": "GND", "TEMP": "NTC", "BAT": "VBAT", "PROG": "CHG_PROG",
+P("U2", "Battery_Management:TP4056-42-ESOP8", "TP4056 (333 mA)", "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm_ThermalVias",
+  {"V_{CC}": "VBUS", "CE": "VBUS", "GND": "GND", "EPAD": "GND", "TEMP": "GND", "BAT": "VBAT", "PROG": "CHG_PROG",
    "~{CHRG}": "CHG_STAT", "~{STDBY}": "CHG_STDBY"}, (104.14, 45.72))
-# Pil: Power-Xtra PX603450 1170 mAh, 3 kablo (+, T = NTC, -). NTC muhtemelen 10k B3435 (dogrula).
-P("J2", "Connector_Generic:Conn_01x03", "PX603450 (+ T -)", PH(3), {"1": "VBAT_PIL", "2": "NTC", "3": "GND"}, (139.7, 45.72))
+# Pil: Power-Xtra PX603450 1170 mAh, 2 pinli soket (+ -); pilin T (NTC) kablosu baglanmaz. Pilin kendi PCM'i olmali.
+P("J2", "Connector_Generic:Conn_01x02", "PX603450 (+ -)", PH(2), {"1": "VBAT_PIL", "2": "GND"}, (139.7, 45.72))
 P("D1", "Device:D_Schottky", "SS14", "Diode_SMD:D_SMA", {"A": "VBUS", "K": "VSYS"}, (40.64, 76.2))
 P("Q1", "Transistor_FET:AO3401A", "AO3401A (yük paylaşımı)", "Package_TO_SOT_SMD:SOT-23",
   {"G": "VBUS", "S": "VSYS", "D": "VBAT"}, (71.12, 78.74))
@@ -210,7 +209,6 @@ s = sira(25.4, 106.68, 11.43)
 C("C1", "4.7u", "VBUS", "GND", s())
 C("C2", "4.7u", "VBAT", "GND", s())
 R("R1", "3.6k", "CHG_PROG", "GND", s())   # TP4056: 1200/R = 333 mA (0,28C @1170 mAh)
-R("R22", "6.2k", "VBUS", "NTC", s())   # TEMP bolucusu ust direnci (yalniz USB varken akim ceker)
 R("R3", "100k", "VBUS", "GND", s())
 C("C3", "1u", "VSYS", "GND", s())
 C("C4", "1u", "+3V3", "GND", s())
@@ -273,6 +271,8 @@ P("U5", "Tarti:AD7193", "AD7193", "Package_SO:TSSOP-28_4.4x9.7mm_P0.65mm",
   {"MCLK1": "XTAL1", "MCLK2": "XTAL2", "SCLK": "AD_SCK", "CS": "AD_CS", "DIN": "AD_DIN", "DOUT/RDY": "AD_DOUT",
    "DVDD": "+3V3D", "DGND": "GND", "AVDD": "+3V3A", "AGND": "GNDA",
    "REFIN1+": "GNDA", "REFIN1-": "GNDA", "BPDSW": "GNDA", "SYNC": "+3V3D",
+   # datasheet Tablo 5: pin 9 NC "Tie this pin to AGND"; AINCOM kullanilmiyor (tam diferansiyel) -> GNDA
+   "NC": "GNDA", "AINCOM": "GNDA",
    # REFIN2 (P1/P0) kullanilir: kopru tarafinda (PCB yerlesimi). Kopru anahtari P3. AIN_P -> AIN2 (yazilimda isaret).
    "P1/REFIN2+": "EXC_P", "P0/REFIN2-": "GNDA", "P3": "EXC_EN",
    "AIN1": "AIN_N", "AIN2": "AIN_P"}, (337.82, 76.2))
@@ -323,7 +323,7 @@ for i, net in enumerate(["VBUS", "VSYS", "GND", "GNDA", "+3V3D", "VBAT_PIL"]):
 yazilar.append(("Tüm bağlantılar net etiketleriyle yapılmıştır; aynı adı taşıyan etiketler birbirine bağlıdır.", 20, 280, 1.5))
 yazilar.append(("Güç yönetimi (anahtarsız): Açma = TTP223 J6 (IO2, ext1 uyandırma). Kapama = uzun basma / zaman aşımı -> derin uyku.", 20, 259, 1.5))
 yazilar.append(("Uykuda: AREG_EN (IO47) = 0 -> LP2985 kapalı (AD7193 + köprü susar; önce AD7193 power-down komutu). AP2112K Iq ~55 uA.", 20, 264, 1.5))
-yazilar.append(("Şarj durumu: IO3 (VBUS_DET) USB var mı; TP4056: IO9 CHRG = 0 şarj, IO46 STDBY = 0 doldu, ikisi 1 = sıcaklık/pil hatası (pull-up yalnız USB varken). Pil NTC (T) TP4056 TEMP: ~1-44 C dışında şarj durur. Pil: INA219 (I2C SDA IO10 / SCL IO11) akım + gerilim -> coulomb sayacı.", 20, 274, 1.5))
+yazilar.append(("Şarj durumu: IO3 (VBUS_DET) USB var mı; TP4056: IO9 CHRG = 0 şarj, IO46 STDBY = 0 doldu, ikisi 1 = pil hatası (pull-up yalnız USB varken). Pil NTC'si kullanılmıyor (TEMP = GND). Pil: INA219 (I2C SDA IO10 / SCL IO11) akım + gerilim -> coulomb sayacı.", 20, 274, 1.5))
 yazilar.append(("Uyku tüketimi ~65 uA (ESP32-S3 ~8 + 2x TTP223 + AP2112K ~55 + bölücü ~2) -> 1170 mAh pilde ~2 yıl. Parçalar depo önceliğiyle seçildi.", 20, 269, 1.5))
 
 
