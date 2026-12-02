@@ -16,7 +16,7 @@
         },
         {
           "metin": "Pin tanımlarını tek dosyada topla (pins.h)",
-          "detay": "ekran BL38 CS39 DC40 RST41 MOSI42 SCK RXD0 · AD7193 CS12 SCK13 DIN14 DOUT21 AREG_EN47 · dokunmatik1 IO48, dokunmatik2 IO2 · VBUS_DET3 STDBY46 CHRG9 · I2C SDA10 SCL11 · BUZ1 · LED TXD0 · BOOT0 · USB 19/20 · IO45 boş (30 Kas PCB)",
+          "detay": "ekran BL38 (aktif düşük) CS39 DC40 RST41 MOSI42 SCK RXD0 · AD7193 CS12 SCK13 DIN14 DOUT21 AREG_EN47 · dokunmatik1 IO48, dokunmatik2 IO2 · VBUS_DET3 STDBY46 CHRG9 · I2C SDA10 SCL11 · BUZ1 · LED TXD0 · BOOT0 · USB 19/20 · IO45 boş (30 Kas PCB)",
           "bitti": false
         },
         {
@@ -35,7 +35,7 @@
           "bitti": false
         },
         {
-          "metin": "Arka ışık LCD_BL (IO7) PWM ile parlaklık",
+          "metin": "Arka ışık BL_EN (IO38, Q4 P-MOSFET → AKTİF DÜŞÜK: 0 = açık) LEDC PWM ile parlaklık, duty ters",
           "detay": "LEDC kanalı, ayarlardan parlaklık; uykuda 0",
           "bitti": false
         },

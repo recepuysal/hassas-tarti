@@ -199,6 +199,12 @@
    "lib": "Device:Buzzer"
   },
   {
+   "ref": "R23",
+   "deger": "10",
+   "kilif": "R_0603_1608Metric",
+   "lib": "Device:R_Small"
+  },
+  {
    "ref": "D3",
    "deger": "1N4148WS",
    "kilif": "D_SOD-323",
@@ -213,6 +219,18 @@
   {
    "ref": "R17",
    "deger": "100k",
+   "kilif": "R_0603_1608Metric",
+   "lib": "Device:R_Small"
+  },
+  {
+   "ref": "Q4",
+   "deger": "AO3401A (ekran arka ışık)",
+   "kilif": "SOT-23",
+   "lib": "Transistor_FET:AO3401A"
+  },
+  {
+   "ref": "R24",
+   "deger": "10k",
    "kilif": "R_0603_1608Metric",
    "lib": "Device:R_Small"
   },
@@ -504,6 +522,7 @@
    "U3.VIN",
    "U3.EN",
    "C3.1",
+   "R23.1",
    "U6.VIN",
    "C18.1",
    "TP3.1"
@@ -520,8 +539,8 @@
    "R6.1",
    "C8.1",
    "C9.1",
-   "BZ1.+",
-   "D3.K",
+   "Q4.S",
+   "R24.1",
    "FB1.1",
    "R10.1",
    "J4.2",
@@ -580,9 +599,10 @@
    "U4.IO48",
    "J5.2"
   ],
-  "LCD_BL": [
+  "BL_EN": [
    "U4.IO38",
-   "J4.8"
+   "Q4.G",
+   "R24.2"
   ],
   "LCD_CS": [
    "U4.IO39",
@@ -621,10 +641,19 @@
    "R7.2",
    "D2.A"
   ],
+  "BUZ_V": [
+   "BZ1.+",
+   "R23.2",
+   "D3.K"
+  ],
   "BUZ_N": [
    "BZ1.-",
    "D3.A",
    "Q3.D"
+  ],
+  "LCD_BL": [
+   "Q4.D",
+   "J4.8"
   ],
   "XTAL1": [
    "U5.MCLK1",

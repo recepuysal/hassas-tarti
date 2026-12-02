@@ -62,18 +62,19 @@ CAD'de zorlanıyor → modeli biz kodla üretiyoruz, o STEP'i Shapr3D'de açıyo
   pull-up YOK: USB yokken TP4056'yı besler; ESP dahili pull-up yalnız VBUS_DET=1 iken). USB yok → %, CHRG 0 → şarj, STDBY 0 → doldu, ikisi 1 → sıcaklık/pil hatası.
 - **Pil ölçümü = INA219 coulomb sayacı** (MAX17048 yerine, kullanıcı kararı 30 Kas): shunt 0,1 Ω pil(+) J2 → VBAT arasında (şarj ve tüketim ikisi de geçer), U7 INA219A 0x40, I2C IO10 SDA / IO11 SCL, 4,7k pull-up +3V3. Ayar: CONFIG 0x0E67 (PGA/2 ±800 mA, 12 bit ×16), CAL 4096 (0,1 mA/LSB); uykuda 0x0E60 power-down. SOT-23-8 pedlerine PCB'de yerel 0,15 mm açıklık. Ayrıntı: yazilim/yapilacaklar.json "Pil ve şarj". IO1 1M/1M bölücü yedek.
 - **Pil sıcaklığı:** J2 3 pin (+, T, −); T doğrudan TP4056 TEMP'e, R22 6,2k VBUS→TEMP bölücü (yalnız USB varken akım). TEMP %45–%80 VCC dışında şarj donanımca durur → 10k B3435 NTC ile ~1–44 °C (B3950 ile ~4–41 °C). ESP NTC okumuyor. NTC 10k varsayıldı (doğrula).
-- **Pinler (30 Kas, kullanıcının ESP konumuna göre — ESP 90° döndü, anten sağ kenardan dışarı):** ekran BL38 CS39 DC40 RST41 MOSI42 SCK RXD0 · AD7193 CS12 SCK13 DIN14 DOUT21 AREG_EN47 · dokunmatik1 IO48, dokunmatik2 IO2 · VBUS_DET3 STDBY46 CHRG9 · I2C SDA10 SCL11 · BUZ1 · LED TXD0 · BOOT0 · USB 19/20 · IO45 boş. Sol sütun (batı) → güç + analog + dokunmatik1; alt sıra (güney) → ekran + LED + dokunmatik2 + buzzer; üst sıra yalnız USB/EN/3V3. Uyandırma: IO2 (dokunmatik2) + IO3 (USB), RTC GPIO. IO46 = STDBY (açık drenaj, pull-up yok → BOOT çalışır).
+- **Pinler (30 Kas, kullanıcının ESP konumuna göre — ESP 90° döndü, anten sağ kenardan dışarı):** ekran BL38 (BL_EN, aktif düşük, Q4) CS39 DC40 RST41 MOSI42 SCK RXD0 · AD7193 CS12 SCK13 DIN14 DOUT21 AREG_EN47 · dokunmatik1 IO48, dokunmatik2 IO2 · VBUS_DET3 STDBY46 CHRG9 · I2C SDA10 SCL11 · BUZ1 · LED TXD0 · BOOT0 · USB 19/20 · IO45 boş. Sol sütun (batı) → güç + analog + dokunmatik1; alt sıra (güney) → ekran + LED + dokunmatik2 + buzzer; üst sıra yalnız USB/EN/3V3. Uyandırma: IO2 (dokunmatik2) + IO3 (USB), RTC GPIO. IO46 = STDBY (açık drenaj, pull-up yok → BOOT çalışır).
 - **Dil kararı AÇIK:** Rust (esp-idf-svc, std — no_std esp-hal değil) mi Arduino/C++ mı, kullanıcı kararsız. Karşılaştırma yazilim/yapilacaklar.json Kurulum'da.
 - OTA güç kesintisi: A/B yuva + otadata çift kopya → eski sürüm korunur; brownout açık; USB-Serial-JTAG (OTG değil) ile her zaman USB kurtarma; isteğe bağlı factory bölümü; iki test maddesi var.
 - **OTA zorunlu** (kullanıcı kararı): iki OTA yuvalı bölüm tablosu + rollback ilk günden; geliştirmede espota, kullanıcıda GitHub Releases + HTTPS; pil <%30 ve USB yoksa güncelleme yok.
-- Buzzer: **Ø12×9,5 yuvarlak pasif manyetik 3 V** (THT, RM7,6; 1 Ara kullanıcı isteği, MLT-5020 bırakıldı) + 2N7002 + 1N4148WS, IO1 LEDC PWM. Boyu 9,5 mm → tarti.py PCB_PAY 8 → 10,5 (kart üst yüzü Z=11, çakışma 0). Sıcaklık telafisi AD7193 dahili sensörüyle (yazılım).
+- Buzzer: **Ø12×9,5 yuvarlak pasif manyetik 3 V** (THT, RM7,6; 1 Ara kullanıcı isteği, MLT-5020 bırakıldı) + 2N7002 + 1N4148WS, IO1 LEDC PWM. Besleme VSYS + seri R23 10 Ω (2 Ara: 3V3 rayına darbe binmesin).
+- Ekran arka ışığı (2 Ara): modülde sürücü olup olmadığı bilinmediğinden Q4 AO3401A üst taraf anahtar (+3V3 → J4 BL), kapı IO38 = BL_EN **aktif düşük** (0 = açık, PWM ters), R24 10k pull-up açılışta/uykuda kapalı tutar. Q4/R24 J4'ün üstünde (GNDA dışı). Boyu 9,5 mm → tarti.py PCB_PAY 8 → 10,5 (kart üst yüzü Z=11, çakışma 0). Sıcaklık telafisi AD7193 dahili sensörüyle (yazılım).
 - Proje sayfasında Kılavuz sekmesi (taslak) var; yazılım davranışı değişince orayı da güncelle.
 - Tuşlar: sol = güç/dara (kısa dara, uzun kapat), sağ = sayaç/mod (kısa başlat/durdur, çift sıfırla, uzun mod).
 
-## Son durum (1 Ara 2026)
+## Son durum (2 Ara 2026)
 - Mekanik model, şema (ERC temiz, 208 uç doğrulandı) ve proje sayfası hazır.
-- **PCB yönlendirildi** (oto_yol.py: Freerouting + GND/GNDA dökümü + dikiş via). DRC: açık bağlantı 0; kalan tek hata CHG_STAT'ta
-  2 yol parçası 0,15 mm (U2 pininden çapraz çıkış) — kullanıcı proje min yol kuralını 0,2 → 0,15 yapmayı henüz onaylamadı.
+- **PCB yönlendirildi** (oto_yol.py: Freerouting + GND/GNDA dökümü + dikiş via). DRC: açık bağlantı 0, hata 0 (2 Ara;
+  masaüstü .kicad_pro kuralıyla da). Tüm yollar ≥ 0,2 mm. Termal via delikleri pcb_uret.py'de 0,2 → 0,3 mm (JLCPCB 2 katman en küçük delik).
 - Serigrafi (kullanıcı stili): yalnız küçük referans; konnektör önünde pin hizasında kutulu pin adları + konnektör adı
   (pcb_yer.py PIN_ETIKET), RESET/BOOT yazılı aynı hizada butonlar (BUTON_ADI), montaj deliği beyaz çember,
   Novafab logosu kaynak/Novafab.png'den (sol alt) + altında "HASSAS TARTI v1".
@@ -86,9 +87,9 @@ CAD'de zorlanıyor → modeli biz kodla üretiyoruz, o STEP'i Shapr3D'de açıyo
 ## Sıradaki işler
 1. Deneme baskısı parçası: ekran şeridi kesiti (pleksi, ekran pimleri, TTP223 cepleri) + USB yuvası + sıcak gömme somun test delikleri
    Ø3,8 / 4,0 / 4,2 + yük hücresi M3 somun cebi. (Kullanıcıya önerildi, henüz yapılmadı.)
-2. PCB inceleme (1 Ara) açık maddeleri: (a) buzzer +3V3'ten → VSYS'e taşı ya da seri ~22 Ω (bobin direnci öğrenilecek);
-   (b) ekran BL doğrudan IO38 — modülde transistör var mı doğrula; (c) AD7193 kristal yük kondansatörü gereği datasheet'ten doğrula;
-   (d) 0,15 mm kural kararı; (e) pilin kendi koruma kartı (PCM) olduğunu doğrula. Datasheet/MPN yok → pin kontrolleri tutarlılık düzeyinde.
+2. PCB inceleme (1 Ara) açık maddeleri: buzzer (VSYS + R23) ve ekran BL (Q4) 2 Ara'da çözüldü; 0,15 mm gerek kalmadı.
+   Kalan: (c) AD7193 kristal yük kondansatörü gereği datasheet'ten doğrula; (e) pilin kendi koruma kartı (PCM) olduğunu doğrula;
+   buzzer bobin direnci gelince R23 (10 Ω) gözden geçir. Datasheet/MPN yok → pin kontrolleri tutarlılık düzeyinde.
 3. ESP32-S3 yazılımı — DİL KARARI AÇIK (Rust esp-idf-svc / Arduino C++). Notlar: yazilim/yapilacaklar.json (45+ madde).
 4. 2 kg yük hücresi al; deliklerini ölç (M4, uçtan 5/20 mm varsayım), modele işle.
 5. USB-C kartı şimdilik 4 pinli (CC direnci yok) — sadece USB-A → C kabloyla şarj/yükleme. İleride CC dirençli 6 pinli kart.

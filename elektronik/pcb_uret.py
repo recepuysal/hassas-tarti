@@ -91,6 +91,13 @@ for ref, (val, fpid) in sorted(comps.items()):
         fp.Models().clear()
         for n in yeni:
             fp.Add3DModel(n)
+    for pd in fp.Pads():   # termal via delikleri 0,2 -> 0,3 mm (JLCPCB 2 katman en kucuk delik 0,3 mm, ek ucretsiz)
+        if pd.GetAttribute() == pcbnew.PAD_ATTRIB_PTH and pd.GetDrillSize().x < pcbnew.FromMM(0.3):
+            pd.SetDrillSize(pcbnew.VECTOR2I(mm(0.3), mm(0.3)))
+            try:
+                pd.SetSize(pcbnew.VECTOR2I(mm(0.6), mm(0.6)))
+            except TypeError:   # KiCad 9+: katman basina padstack
+                pd.SetSize(pcbnew.F_Cu, pcbnew.VECTOR2I(mm(0.6), mm(0.6)))
     x, y, a = YER.get(ref, (85, 5 + len(eksik) * 4, 0))   # yeri tanimsizsa kartin disina
     if ref not in YER:
         eksik.append(f"{ref}: yer tanimli degil")

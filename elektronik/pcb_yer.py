@@ -47,10 +47,13 @@ YER = {
     "SW1": (53.0, 44.0, 0), "SW2": (62.0, 44.0, 0),     # ayni hizada
     "D2": (70.0, 41.0, 0), "R7": (70.0, 44.0, 0),
     "TP1": (75.0, 40.0, 0), "TP2": (10.0, 40.0, 0),
+    "R23": (47.5, 45.0, 90),                               # buzzer seri direnci (VSYS)
+    # ===== ekran arka isik anahtari: J4 BL pininin (y18,5) hemen ustu, GNDA disi =====
+    "Q4": (3.5, 11.5, 0), "R24": (6.3, 11.5, 90),
 }
 
 # etiket (referans) konumu, kart koordinati: ust kenardaki konnektorlerin etiketi kenara tasmasin diye solunda
-ETIKET = {"U4": (65.5, 30.5), "Y1": (35.4, 25.5), "U5": (24.0, 11.0), "C11": (23.4, 31.4), "C12": (31.88, 31.4), "U1": (64.0, 14.4), "J6": (23.2, 46.0), "J4": (3.5, 35.6), "J5": (10.8, 3.0), "J3": (24.8, 3.0), "J2": (42.3, 3.0), "J1": (58.6, 3.0)}
+ETIKET = {"Q4": (3.5, 9.3), "R24": (6.3, 9.3), "U4": (65.5, 30.5), "Y1": (35.4, 25.5), "U5": (24.0, 11.0), "C11": (23.4, 31.4), "C12": (31.88, 31.4), "U1": (64.0, 14.4), "J6": (23.2, 46.0), "J4": (3.5, 35.6), "J5": (10.8, 3.0), "J3": (24.8, 3.0), "J2": (42.3, 3.0), "J1": (58.6, 3.0)}
 
 # pin etiketleri (serigrafi): konnektorun onunde, her pinin hizasinda kutu icinde pin adi (kullanici ornegi BME688 karti)
 # (yon, pin adlari, konnektor adi); konnektor adi kutularin hemen otesine yazilir

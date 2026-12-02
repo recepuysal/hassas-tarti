@@ -240,7 +240,7 @@ P("U4", "RF_Module:ESP32-S3-WROOM-1", "ESP32-S3-WROOM-1 (N16R8)", "RF_Module:ESP
    # Uyandirma: IO2 (dokunmatik2, RTC) + IO3 (USB, RTC). IO46 strap: CHG_STDBY (acik drenaj, pull-up yok).
    "IO3": "VBUS_DET", "IO46": "CHG_STDBY", "IO9": "CHG_STAT", "IO10": "I2C_SDA", "IO11": "I2C_SCL",
    "IO12": "AD_CS", "IO13": "AD_SCK", "IO14": "AD_DIN", "IO21": "AD_DOUT", "IO47": "AREG_EN", "IO48": "TOUCH1",
-   "IO38": "LCD_BL", "IO39": "LCD_CS", "IO40": "LCD_DC", "IO41": "LCD_RST", "IO42": "LCD_MOSI", "RXD0": "LCD_SCK",
+   "IO38": "BL_EN", "IO39": "LCD_CS", "IO40": "LCD_DC", "IO41": "LCD_RST", "IO42": "LCD_MOSI", "RXD0": "LCD_SCK",
    "TXD0": "LED", "IO2": "TOUCH2", "IO1": "BUZ"}, (213.36, 83.82))
 s = sira(180.34, 137.16, 15.24)
 R("R6", "10k", "+3V3", "EN", s())
@@ -254,10 +254,18 @@ P("SW2", "Switch:SW_Push", "BOOT (tact 5,1x5,1)", "Button_Switch_SMD:SW_SPST_TL3
 P("D2", "Device:LED", "LED kırmızı", "LED_SMD:LED_0603_1608Metric", {"A": "LED_A", "K": "GND"}, s())
 # buzzer: dokunmatik tuslara sesli geri bildirim (dara, hedef, mod, dusuk pil). IO1 LEDC PWM ~2-4 kHz
 P("BZ1", "Device:Buzzer", "Ø12x9,5 pasif manyetik 3 V", "Buzzer_Beeper:Buzzer_12x9.5RM7.6",
-  {"+": "+3V3", "-": "BUZ_N"}, (182.88, 177.8))
-P("D3", "Device:D_Small", "1N4148WS", "Diode_SMD:D_SOD-323", {"A": "BUZ_N", "K": "+3V3"}, (213.36, 177.8))
+  {"+": "BUZ_V", "-": "BUZ_N"}, (182.88, 177.8))
+# buzzer 3V3 LDO'dan degil VSYS'ten (3,4..4,8 V) beslenir: ~100 mA darbeler ESP/AD7193 rayina binmesin.
+# R23 seri direnc 3 V'luk bobini sinirlar (bobin ~16 ohm varsayimi -> ~2,2..3 V). D3 bobin uclarina (flyback).
+R("R23", "10", "VSYS", "BUZ_V", (167.64, 177.8))
+P("D3", "Device:D_Small", "1N4148WS", "Diode_SMD:D_SOD-323", {"A": "BUZ_N", "K": "BUZ_V"}, (213.36, 177.8))
 P("Q3", "Transistor_FET:2N7002", "2N7002", "Package_TO_SOT_SMD:SOT-23", {"G": "BUZ", "S": "GND", "D": "BUZ_N"}, (236.22, 177.8))
 R("R17", "100k", "BUZ", "GND", (256.54, 177.8))
+# ekran arka isigi: modulun BL pininde surucu olup olmadigi bilinmiyor -> P-MOSFET ust taraf anahtar (3V3 -> BL).
+# IO38 = BL_EN AKTIF DUSUK (0 = isik acik, PWM ters). R24 acilista/uykuda isigi kapali tutar.
+P("Q4", "Transistor_FET:AO3401A", "AO3401A (ekran arka ışık)", "Package_TO_SOT_SMD:SOT-23",
+  {"G": "BL_EN", "S": "+3V3", "D": "LCD_BL"}, (236.22, 165.1))
+R("R24", "10k", "+3V3", "BL_EN", (256.54, 165.1))
 
 # ===== 3) AD7193 olcum =====
 kutular.append(("ÖLÇÜM KATI  ·  AD7193, kristal, analog 3,3 V", 278, 16, 408, 204, (234, 248, 236)))
