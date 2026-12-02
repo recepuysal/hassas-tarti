@@ -91,7 +91,7 @@ CAD'de zorlanıyor → modeli biz kodla üretiyoruz, o STEP'i Shapr3D'de açıyo
    AD7193 pinleri (2 Ara) datasheet Tablo 5 (Rev. A, üçüncü taraf kopya) ile 28/28 eşleşti; pin 9 NC ve AINCOM → GNDA yapıldı.
    Datasheet kristal kondansatöründen söz etmiyor → C11/C12 22 pF ilk kartta takılı denenir; salınmazsa yazılım iç 4,92 MHz saate
    geçer (MODE CLK1:0 = 10, açılış varsayılanı). Yazılım: BUF=1 (açılış varsayılanı) kalmalı, girişte 10k seri var.
-   Kalan: (e) pilin kendi koruma kartı (PCM) olduğunu doğrula; masaüstü .kicad_pro min yol 0,2 → 0,15 (AD_DOUT 1 mm boyun, kullanıcı KiCad'de yapacak);
+   Pil PCM: pilin üstünde küçük koruma devresi var (2 Ara kullanıcı gözlemi; DW01+8205 tipi beklenir). Kalan: masaüstü .kicad_pro min yol 0,2 → 0,15 (AD_DOUT 1 mm boyun, kullanıcı KiCad'de yapacak);
    buzzer bobin direnci gelince R23 (10 Ω) gözden geçir. Datasheet/MPN yok → pin kontrolleri tutarlılık düzeyinde.
 3. ESP32-S3 yazılımı — DİL KARARI AÇIK (Rust esp-idf-svc / Arduino C++). Notlar: yazilim/yapilacaklar.json (45+ madde).
 4. 2 kg yük hücresi al; deliklerini ölç (M4, uçtan 5/20 mm varsayım), modele işle.
