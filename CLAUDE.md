@@ -86,6 +86,8 @@ CAD'de zorlanıyor → modeli biz kodla üretiyoruz, o STEP'i Shapr3D'de açıyo
 - Modül kararı: **ESP32-S3-WROOM-1-N16R8 kalıyor** (WROOM-32D/ESP-12F değerlendirildi, vazgeçildi); kullanıcı Özdisan'dan alacak.
 - Yük hücresi gövde bağlantısı yandan sürülen M3 somunla; sıcak gömme somun İzmo3872'ye göre Ø4,0.
 
+- **Repo HERKESE AÇIK** (2 Ara kullanıcı kararı) + GitHub Pages: https://recepuysal.github.io/hassas-tarti/ (main kökünden; index.html → viewer.html). viewer.html 127.0.0.1/localhost dışında statik modda çalışır (dosyaları bir kez yükler, zip → GitHub arşivi, kaydetme yok). Push = site güncellenir; README görselleri docs/.
+
 ## Sıradaki işler
 1. Deneme baskısı parçası: ekran şeridi kesiti (pleksi, ekran pimleri, TTP223 cepleri) + USB yuvası + sıcak gömme somun test delikleri
    Ø3,8 / 4,0 / 4,2 + yük hücresi M3 somun cebi. (Kullanıcıya önerildi, henüz yapılmadı.)
