@@ -124,7 +124,7 @@ for ref, (yon, adlar, isim) in PIN_ETIKET.items():
     cy = fp.GetCourtyard(pcbnew.F_CrtYd).BBox()
     pedler = {p.GetNumber(): p.GetPosition() for p in fp.Pads()}
     yatay = yon in ("alt", "ust")              # pinler yatay sirada -> kutular yan yana
-    adim = mm(2.0)
+    adim = (pedler["2"] - pedler["1"]).EuclideanNorm()   # konnektor pin adimi (XH 2,5 mm)
     if yon == "alt":  k0, k1 = cy.GetBottom() + mm(0.1), cy.GetBottom() + mm(0.1 + PE_KUTU)
     if yon == "ust":  k0, k1 = cy.GetTop() - mm(0.1 + PE_KUTU), cy.GetTop() - mm(0.1)
     if yon == "sag":  k0, k1 = cy.GetRight() + mm(0.1), cy.GetRight() + mm(0.1 + 2.6)

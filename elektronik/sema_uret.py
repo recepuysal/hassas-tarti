@@ -155,7 +155,8 @@ def pins(lib_id):
 # ---------------- devre ----------------
 R_FP = "Resistor_SMD:R_0603_1608Metric"
 C_FP = "Capacitor_SMD:C_0603_1608Metric"
-PH = lambda n: f"Connector_JST:JST_PH_B{n}B-PH-K_1x{n:02d}_P2.00mm_Vertical"
+# JST XH 2,5 mm (2 Ara kullanici: kablolar/soketler 2,5 mm; PH 2,0 mm yanlisti)
+PH = lambda n: f"Connector_JST:JST_XH_B{n}B-XH-A_1x{n:02d}_P2.50mm_Vertical"
 
 parcalar = []   # (ref, lib_id, deger, footprint, {pin: net}, (x, y))
 yazilar = []    # (metin, x, y, boyut)

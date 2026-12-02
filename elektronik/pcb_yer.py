@@ -12,7 +12,7 @@ YER = {
     "J1": (62.5, 3.0, 0.0),         # USB: VBUS 62.5, D- 64.5, D+ 66.5, GND 68.5  (D+/D- sirasi ESP'ye gore ters -> D+ via ile)
     "J2": (46.0, 3.0, 0.0),         # pil (2 pin): VBAT_PIL 46, GND 48
     "J3": (29.0, 3.0, 0.0),         # yuk hucresi: GNDA 29, SP 31, SN 33, EXC 35
-    "J4": (3.5, 32.5, 90.0),        # ekran: BL 18.5 ... SCK 28.5, 3V3 30.5, GND 32.5
+    "J4": (3.5, 32.5, 90.0),        # ekran (XH 2,5): GND 32.5, 3V3 30, SCK 27.5 ... BL 15
     "J5": (14.5, 3.0, 0.0),         # dokunmatik 1: 3V3 14.5, T 16.5, GND 18.5
     "J6": (19.0, 46.0, 180.0),      # dokunmatik 2: 3V3 19, T 17, GND 15
     # ===== ESP ust sira cebi (USB hattinin dogusu): 3V3 / EN =====
@@ -35,11 +35,11 @@ YER = {
     "FB2": (31.0, 11.5, 90), "R8": (31.0, 16.0, 90),         # S+ -> AIN_P
     "FB3": (34.0, 11.5, 90), "R9": (34.0, 16.0, 90),         # S- -> AIN_N
     "C10": (32.5, 19.5, 0),
-    "Q2": (38.5, 10.0, 0), "R11": (38.5, 14.0, 0),          # kopru anahtari (EXC -> J3 pin4)
+    "Q2": (40.0, 10.5, 0), "R11": (40.0, 14.0, 0),          # kopru anahtari (EXC -> J3 pin4)
     "Y1": (26.86, 25.5, 0), "C11": (23.4, 29.9, 0), "C12": (31.88, 29.9, 0),   # kristal U5 XTAL pinlerinin hizasinda (yollar ~6 mm)
     # ===== analog besleme: LP2985 (U5 solu) =====
     "U6": (13.5, 15.0, 0), "C17": (10.5, 11.8, 90), "C18": (13.5, 19.0, 0),
-    "C16": (17.8, 14.0, 90), "C15": (17.8, 18.5, 90), "R13": (9.5, 15.0, 90),
+    "C16": (17.8, 14.0, 90), "C15": (17.8, 18.5, 90), "R13": (10.5, 9.0, 0),
     "NT1": (16.0, 19.0, 0), "FB1": (17.0, 22.5, 0), "C13": (17.0, 25.5, 0), "C14": (17.0, 28.0, 0),
     "TP5": (12.0, 31.0, 0),
     # ===== guney serit: buzzer, RESET, BOOT, LED, test noktalari =====
@@ -48,12 +48,12 @@ YER = {
     "D2": (70.0, 41.0, 0), "R7": (70.0, 44.0, 0),
     "TP1": (75.0, 40.0, 0), "TP2": (10.0, 40.0, 0),
     "R23": (47.5, 45.0, 90),                               # buzzer seri direnci (VSYS)
-    # ===== ekran arka isik anahtari: J4 BL pininin (y18,5) hemen ustu, GNDA disi =====
-    "Q4": (3.5, 11.5, 0), "R24": (6.3, 11.5, 90),
+    # ===== ekran arka isik anahtari: J4 BL pininin (y15) ustu, GNDA disi =====
+    "Q4": (4.5, 9.8, 0), "R24": (62.0, 38.6, 0),   # R24 BL_EN pull-up ESP IO38 yaninda
 }
 
 # etiket (referans) konumu, kart koordinati: ust kenardaki konnektorlerin etiketi kenara tasmasin diye solunda
-ETIKET = {"Q4": (3.5, 9.3), "R24": (6.3, 9.3), "U4": (65.5, 30.5), "Y1": (35.4, 25.5), "U5": (24.0, 11.0), "C11": (23.4, 31.4), "C12": (31.88, 31.4), "U1": (64.0, 14.4), "J6": (23.2, 46.0), "J4": (3.5, 35.6), "J5": (10.8, 3.0), "J3": (24.8, 3.0), "J2": (42.3, 3.0), "J1": (58.6, 3.0)}
+ETIKET = {"Q4": (7.3, 9.8), "RS1": (41.3, 12.8), "R11": (40.0, 15.4), "U4": (65.5, 30.5), "Y1": (35.4, 25.5), "U5": (24.0, 11.0), "C11": (23.4, 31.4), "C12": (31.88, 31.4), "U1": (64.0, 14.4), "J6": (23.2, 46.0), "J4": (3.5, 36.4), "J5": (10.8, 3.0), "J3": (24.8, 3.0), "J2": (42.3, 3.0), "J1": (58.6, 3.0)}
 
 # pin etiketleri (serigrafi): konnektorun onunde, her pinin hizasinda kutu icinde pin adi (kullanici ornegi BME688 karti)
 # (yon, pin adlari, konnektor adi); konnektor adi kutularin hemen otesine yazilir

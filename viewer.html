@@ -395,7 +395,7 @@
       <div class="blok" style="background:var(--g-guc)"><b>Güç yönetimi (anahtarsız)</b>Açma: sağ TTP223 (IO2, ext1). Kapama: uzun basma / zaman aşımı → derin uyku. Uykuda IO47 = 0 ile LP2985 kapanır; AD7193 ve köprü tamamen susar. Uyku ~65 µA.<div class="m">AREG_EN · TOUCH2</div></div>
       <div class="blok" style="background:var(--g-isl)"><b>İşlemci katı · ESP32-S3-WROOM-1</b>Yerel USB (IO19/20), RESET + BOOT, durum LED'i (TXD0), Ø12 pasif buzzer (IO1, 2N7002, VSYS + 10 Ω). Ekran SPI BL38 (Q4 P-MOSFET, aktif düşük) CS39 DC40 RST41 MOSI42 SCK RXD0, AD7193 ayrı SPI CS12 SCK13 DIN14 DOUT21, AREG_EN IO47, dokunmatik IO48/IO2, I2C SDA10/SCL11, VBUS_DET IO3, CHRG IO9, STDBY IO46.<div class="m">+3V3 · GND</div></div>
       <div class="blok" style="background:var(--g-olc)"><b>Ölçüm katı · AD7193</b>4,9152 MHz kristal (2×22 pF), ayrı analog LP2985-3.3, oransal referans REFIN1±. Girişte FB + 10k + 100n. Köprü beslemesi AO3401A ile P0'dan anahtarlanır; REFIN1+ köprü beslemesinden. GND–GNDA tek noktada bakır köprü (NetTie).<div class="m">+3V3A · +3V3D · GNDA</div></div>
-      <div class="blok" style="background:var(--g-kon)"><b>Konnektörler · JST-PH 2 mm</b>Yük hücresi 4 pin (E− S+ S− E+), ekran 8 pin, 2× TTP223 3 pin, LiPo 2 pin, USB-C kart 4 pin.</div>
+      <div class="blok" style="background:var(--g-kon)"><b>Konnektörler · JST-XH 2,5 mm</b>Yük hücresi 4 pin (E− S+ S− E+), ekran 8 pin, 2× TTP223 3 pin, LiPo 2 pin, USB-C kart 4 pin.</div>
       <div class="blok" style="background:#eef3ee"><b>PCB · yerleşim taslağı</b>80 × 50 mm, 2 katman, R3 köşe, 4× M3. ESP32 anteni arka kenarda, altı ve çevresi boş (sağ-arka delik bu yüzden 9 mm içeride). Ölçüm katı yük hücresi tarafında, güç katı USB tarafında. DRC: hata yok, yalnızca serigrafi uyarıları. <b style="display:inline">Yollar henüz çizilmedi</b> (hava telleri).<div class="m">tarti.kicad_pcb · pcb_uret.py</div></div>
       <div class="satir" style="gap:6px;margin-top:10px">
         <a class="btn" href="elektronik/tarti.kicad_pcb" download>.kicad_pcb</a><a class="btn" href="elektronik/pcb/tarti_pcb.glb" download="tarti_pcb.glb">3B kart (.glb)</a>
@@ -1173,7 +1173,7 @@ function bomSatirlar(){
   for (const x of elkGrup(semaVeri)) {
     if (/^J/.test(x.r[0])) {
       const pin = (x.k.match(/1x0?(\d+)/) || [, '?'])[1];
-      rows.push({id:'e:' + x.k + x.d, ad:`JST-PH ${pin} pin (kart soketi + kablo)`, acik:`${x.d} · ${x.r.join(', ')}`, adet:x.r.length, tur:'elektronik', kat:'Konnektör', elde:false});   // depoda JST-PH yok
+      rows.push({id:'e:' + x.k + x.d, ad:`JST-XH ${pin} pin (kart soketi + kablo)`, acik:`${x.d} · ${x.r.join(', ')}`, adet:x.r.length, tur:'elektronik', kat:'Konnektör', elde:false});   // depoda JST-XH yok
     } else if (/^NT/.test(x.r[0])) {
       continue;   // NetTie: bakir kopru, parca degil
     } else {
@@ -1192,7 +1192,7 @@ function fiyatKaydet(){
 }
 function fiyatAnahtar(r){
   if (r.ad in fiyatlar.fiyat) return r.ad;
-  if (r.ad.startsWith('JST-PH')) return 'JST-PH';
+  if (r.ad.startsWith('JST-XH')) return 'JST-XH';
   if (/^R_/.test(r.acik)) return '_direnc';
   if (/^C_/.test(r.acik)) return /^(4\.7u|10u)$/.test(r.ad) ? '_kondansator_buyuk' : '_kondansator';
   return r.ad;

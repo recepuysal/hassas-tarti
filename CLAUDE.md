@@ -50,7 +50,7 @@ CAD'de zorlanıyor → modeli biz kodla üretiyoruz, o STEP'i Shapr3D'de açıyo
 
 ## Elektronik kararlar
 - **DEPO ÖNCELİĞİ (kullanıcı kuralı, 30 Kas):** parça seçerken önce depodaki malzemeyi kullan (LabStock envanter dışa aktarımı, ör. `Downloads\labstock-envanter-2026-11-30.xlsx`); yoksa satın alma. Sayfadaki Malzeme tablosunda `ELDE` listesi = depoda olanlar. **Dirençler (0603) depoda tam set** — envanterde kaydı olmasa da her değer var, direnç değerini depoya göre değiştirme.
-  Depoda YOK (satın alınacak): ESP32-S3-WROOM-1, Ø12×9,5 pasif buzzer, 10 nF 0603 (C17), JST-PH konnektörler (pil soketi hariç), USB-C kart.
+  Depoda YOK (satın alınacak): ESP32-S3-WROOM-1, Ø12×9,5 pasif buzzer, 10 nF 0603 (C17), JST-XH 2,5 mm konnektörler (pil soketi hariç), USB-C kart.
   **TP4056 modülünden sökülecek** (kullanıcıda çok var): TP4056 (ESOP-8). HUZZAH32/MCP73831 planı bırakıldı (NTC girişi yok). **INA219 modülünden sökülecek**: INA219 çipi (SOT-23-8) + R100 shunt (2512). HUZZAH32'nin pil monitörü sadece 100k/100k bölücü (IO35) — bizde 1M/1M zaten var. HUZZAH32'nin ESP32-WROOM-32'si S3 değil, kullanılmaz; 4,9152 MHz kristal 1 adet (kılıfı doğrula, şemada HC49-SD).
 - ESP32-S3-WROOM-1; AD7193 + 4,9152 MHz kristal (2×22 pF).
 - Ayrı analog LDO LP2985-3.3 (+3V3A, Cout 4,7 µF — LP2985 ≥2,2 µF ister); oransal referans REFIN2 (P1/REFIN2+ = EXC_P, P0/REFIN2− = GNDA; REFIN1± GNDA'ya) — köprü tarafında olduğu için (PCB); köprü anahtarı AD7193 P3; AIN_P → AIN2, AIN_N → AIN1 (yazılımda işaret); AD7193 SYNC → +3V3D (boşta kalırsa filtre resetlenir); köprü AO3401A ile P0'dan anahtarlı. Giriş filtresi FB(120R 0805) + 10k + 100n. GND–GNDA NetTie (0R yerine).

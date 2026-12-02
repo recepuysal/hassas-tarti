@@ -37,7 +37,7 @@
     "BOOT (tact 5,1x5,1)": 0.15,
     "LED kırmızı": 0.02,
     "120R@100MHz": 0.02,
-    "JST-PH": 0.15,
+    "JST-XH": 0.15,
     "_direnc": 0.005,
     "_kondansator": 0.01,
     "_kondansator_buyuk": 0.03
