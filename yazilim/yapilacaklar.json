@@ -125,7 +125,7 @@
           "bitti": false
         },
         {
-          "metin": "Buzzer geri bildirimi (IO1, LEDC PWM ~2,7 kHz, 2N7002 ile)",
+          "metin": "Buzzer geri bildirimi (IO1 dijital aç/kapa: TMB12A05 AKTİF buzzer, kendi 2,4 kHz osilatörü var — PWM verme; 2N7002 ile)",
           "detay": "Kısa bip: dokunuş / dara · çift bip: mod değişimi · uzun bip: hedefe ulaşıldı · üçlü bip: düşük pil. Ayarlardan ses kapatılabilsin; uykuda IO21 = 0.",
           "bitti": false
         }

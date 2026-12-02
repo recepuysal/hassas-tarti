@@ -50,7 +50,7 @@ CAD'de zorlanıyor → modeli biz kodla üretiyoruz, o STEP'i Shapr3D'de açıyo
 
 ## Elektronik kararlar
 - **DEPO ÖNCELİĞİ (kullanıcı kuralı, 30 Kas):** parça seçerken önce depodaki malzemeyi kullan (LabStock envanter dışa aktarımı, ör. `Downloads\labstock-envanter-2026-11-30.xlsx`); yoksa satın alma. Sayfadaki Malzeme tablosunda `ELDE` listesi = depoda olanlar. **Dirençler (0603) depoda tam set** — envanterde kaydı olmasa da her değer var, direnç değerini depoya göre değiştirme.
-  Depoda YOK (satın alınacak): ESP32-S3-WROOM-1, Ø12×9,5 pasif buzzer, 10 nF 0603 (C17), JST-XH 2,5 mm konnektörler (pil soketi hariç), USB-C kart.
+  Depoda YOK (satın alınacak): ESP32-S3-WROOM-1, Ø12×9,5 aktif buzzer TMB12A05 (Robotistan), 10 nF 0603 (C17), JST-XH 2,5 mm konnektörler (pil soketi hariç), USB-C kart.
   **TP4056 modülünden sökülecek** (kullanıcıda çok var): TP4056 (ESOP-8). HUZZAH32/MCP73831 planı bırakıldı (NTC girişi yok). **INA219 modülünden sökülecek**: INA219 çipi (SOT-23-8) + R100 shunt (2512). HUZZAH32'nin pil monitörü sadece 100k/100k bölücü (IO35) — bizde 1M/1M zaten var. HUZZAH32'nin ESP32-WROOM-32'si S3 değil, kullanılmaz; 4,9152 MHz kristal 1 adet (kılıfı doğrula, şemada HC49-SD).
 - ESP32-S3-WROOM-1; AD7193 + 4,9152 MHz kristal (2×22 pF).
 - Ayrı analog LDO LP2985-3.3 (+3V3A, Cout 4,7 µF — LP2985 ≥2,2 µF ister); oransal referans REFIN2 (P1/REFIN2+ = EXC_P, P0/REFIN2− = GNDA; REFIN1± GNDA'ya) — köprü tarafında olduğu için (PCB); köprü anahtarı AD7193 P3; AIN_P → AIN2, AIN_N → AIN1 (yazılımda işaret); AD7193 SYNC → +3V3D (boşta kalırsa filtre resetlenir); köprü AO3401A ile P0'dan anahtarlı. Giriş filtresi FB(120R 0805) + 10k + 100n. GND–GNDA NetTie (0R yerine).
@@ -66,7 +66,7 @@ CAD'de zorlanıyor → modeli biz kodla üretiyoruz, o STEP'i Shapr3D'de açıyo
 - **Dil kararı AÇIK:** Rust (esp-idf-svc, std — no_std esp-hal değil) mi Arduino/C++ mı, kullanıcı kararsız. Karşılaştırma yazilim/yapilacaklar.json Kurulum'da.
 - OTA güç kesintisi: A/B yuva + otadata çift kopya → eski sürüm korunur; brownout açık; USB-Serial-JTAG (OTG değil) ile her zaman USB kurtarma; isteğe bağlı factory bölümü; iki test maddesi var.
 - **OTA zorunlu** (kullanıcı kararı): iki OTA yuvalı bölüm tablosu + rollback ilk günden; geliştirmede espota, kullanıcıda GitHub Releases + HTTPS; pil <%30 ve USB yoksa güncelleme yok.
-- Buzzer: **Ø12×9,5 yuvarlak pasif manyetik 3 V** (THT, RM7,6; 1 Ara kullanıcı isteği, MLT-5020 bırakıldı) + 2N7002 + 1N4148WS, IO1 LEDC PWM. Besleme VSYS + seri R23 10 Ω (2 Ara: 3V3 rayına darbe binmesin).
+- Buzzer: **Huaneng TMB12A05 aktif manyetik** (2 Ara kullanıcı: Robotistan 23977; datasheet 3–7 V, ≤30 mA, 2,4 kHz, Ø12×9,5, RM 7,6 → footprint Buzzer_12x9.5RM7.6 birebir) + 2N7002 + 1N4148WS. **IO1 = 1 ses / 0 sessiz, PWM yok.** Besleme VSYS (3,4–4,8 V, aralık içinde), R23 0R köprü.
 - Ekran arka ışığı (2 Ara): modülde sürücü olup olmadığı bilinmediğinden Q4 AO3401A üst taraf anahtar (+3V3 → J4 BL), kapı IO38 = BL_EN **aktif düşük** (0 = açık, PWM ters), R24 10k pull-up açılışta/uykuda kapalı tutar. Q4/R24 J4'ün üstünde (GNDA dışı). Boyu 9,5 mm → tarti.py PCB_PAY 8 → 10,5 (kart üst yüzü Z=11, çakışma 0). Sıcaklık telafisi AD7193 dahili sensörüyle (yazılım).
 - Proje sayfasında Kılavuz sekmesi (taslak) var; yazılım davranışı değişince orayı da güncelle.
 - Tuşlar: sol = güç/dara (kısa dara, uzun kapat), sağ = sayaç/mod (kısa başlat/durdur, çift sıfırla, uzun mod).
@@ -94,7 +94,7 @@ CAD'de zorlanıyor → modeli biz kodla üretiyoruz, o STEP'i Shapr3D'de açıyo
    Datasheet kristal kondansatöründen söz etmiyor → C11/C12 22 pF ilk kartta takılı denenir; salınmazsa yazılım iç 4,92 MHz saate
    geçer (MODE CLK1:0 = 10, açılış varsayılanı). Yazılım: BUF=1 (açılış varsayılanı) kalmalı, girişte 10k seri var.
    Pil PCM: pilin üstünde küçük koruma devresi var (2 Ara kullanıcı gözlemi; DW01+8205 tipi beklenir). Kalan: masaüstü .kicad_pro min yol 0,2 → 0,15 (AD_DOUT 1 mm boyun, kullanıcı KiCad'de yapacak);
-   buzzer bobin direnci gelince R23 (10 Ω) gözden geçir. Datasheet/MPN yok → pin kontrolleri tutarlılık düzeyinde.
+   Datasheet/MPN yok → pin kontrolleri tutarlılık düzeyinde.
 3. ESP32-S3 yazılımı — DİL KARARI AÇIK (Rust esp-idf-svc / Arduino C++). Notlar: yazilim/yapilacaklar.json (45+ madde).
 4. 2 kg yük hücresi al; deliklerini ölç (M4, uçtan 5/20 mm varsayım), modele işle.
 5. USB-C kartı şimdilik 4 pinli (CC direnci yok) — sadece USB-A → C kabloyla şarj/yükleme. İleride CC dirençli 6 pinli kart.

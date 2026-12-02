@@ -251,12 +251,13 @@ s = sira(180.34, 157.48, 27.94)
 P("SW1", "Switch:SW_Push", "RESET (tact 5,1x5,1)", "Button_Switch_SMD:SW_SPST_TL3342", {"1": "EN", "2": "GND"}, s())
 P("SW2", "Switch:SW_Push", "BOOT (tact 5,1x5,1)", "Button_Switch_SMD:SW_SPST_TL3342", {"1": "BOOT", "2": "GND"}, s())
 P("D2", "Device:LED", "LED kırmızı", "LED_SMD:LED_0603_1608Metric", {"A": "LED_A", "K": "GND"}, s())
-# buzzer: dokunmatik tuslara sesli geri bildirim (dara, hedef, mod, dusuk pil). IO1 LEDC PWM ~2-4 kHz
-P("BZ1", "Device:Buzzer", "Ø12x9,5 pasif manyetik 3 V", "Buzzer_Beeper:Buzzer_12x9.5RM7.6",
+# buzzer: dokunmatik tuslara sesli geri bildirim (dara, hedef, mod, dusuk pil). AKTIF (dahili osilator, 2,4 kHz):
+# IO1 = 1 ses, 0 sessiz (PWM GEREKMEZ). Huaneng TMB12A05 (Robotistan 23977): 3-7 V, <=30 mA, O12x9,5, RM 7,6, bacak O0,6.
+P("BZ1", "Device:Buzzer", "TMB12A05 aktif 5 V (3-7 V)", "Buzzer_Beeper:Buzzer_12x9.5RM7.6",
   {"+": "BUZ_V", "-": "BUZ_N"}, (182.88, 177.8))
 # buzzer 3V3 LDO'dan degil VSYS'ten (3,4..4,8 V) beslenir: ~100 mA darbeler ESP/AD7193 rayina binmesin.
-# R23 seri direnc 3 V'luk bobini sinirlar (bobin ~16 ohm varsayimi -> ~2,2..3 V). D3 bobin uclarina (flyback).
-R("R23", "10", "VSYS", "BUZ_V", (167.64, 177.8))
+# VSYS 3,4..4,8 V, TMB12A05 calisma araligi 3-7 V icinde -> R23 0R (kopru; ses ayari gerekirse direnc takilir). D3 flyback.
+R("R23", "0", "VSYS", "BUZ_V", (167.64, 177.8))
 P("D3", "Device:D_Small", "1N4148WS", "Diode_SMD:D_SOD-323", {"A": "BUZ_N", "K": "BUZ_V"}, (213.36, 177.8))
 P("Q3", "Transistor_FET:2N7002", "2N7002", "Package_TO_SOT_SMD:SOT-23", {"G": "BUZ", "S": "GND", "D": "BUZ_N"}, (236.22, 177.8))
 R("R17", "100k", "BUZ", "GND", (256.54, 177.8))
